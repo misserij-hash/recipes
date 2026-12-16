@@ -347,11 +347,21 @@
     if (next === 'dark') document.documentElement.dataset.theme = 'dark';
     else delete document.documentElement.dataset.theme;
     const meta = document.getElementById('meta-theme-color');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#1C1917' : '#FBF9F5');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#121D26' : '#FFFCF5');
     try {
       localStorage.setItem(STORAGE_KEYS.theme, next);
     } catch (_) {}
     render();
+  }
+
+  function categoryKey(name) {
+    const low = String(name || '').toLowerCase();
+    if (low.includes('pasta')) return 'pasta';
+    if (low.includes('main')) return 'mains';
+    if (low.includes('curr')) return 'curry';
+    if (low.includes('side')) return 'sides';
+    if (low.includes('bak') || low.includes('sweet')) return 'sweets';
+    return 'pasta';
   }
 
   /* ---------------- Lightbox ---------------- */
@@ -419,14 +429,17 @@
         ${groups.map((g) => {
           const isCollapsed = !forceExpanded && state.collapsedCategories.has(g.name);
           return `
-          <section class="index-group ${isCollapsed ? 'is-collapsed' : ''}" aria-label="${esc(g.name)}">
+          <section class="index-group ${isCollapsed ? 'is-collapsed' : ''}" data-cat="${categoryKey(g.name)}" aria-label="${esc(g.name)}">
             <button
               type="button"
               class="index-group-toggle"
               data-toggle-cat="${esc(g.name)}"
               aria-expanded="${!isCollapsed}"
             >
-              <h2 class="index-group-title">${esc(g.name)}</h2>
+              <span class="index-group-heading">
+                <span class="cat-dot" aria-hidden="true"></span>
+                <h2 class="index-group-title">${esc(g.name)}</h2>
+              </span>
               <span class="index-group-meta">
                 <span class="index-group-count">${g.items.length}</span>
                 ${ICONS.chevron}
@@ -615,7 +628,7 @@
           </div>` : ''}
 
         <div class="recipe-header">
-          <div class="recipe-kicker">${esc(recipe.category)}</div>
+          <div class="recipe-kicker" data-cat="${categoryKey(recipe.category)}">${esc(recipe.category)}</div>
           <h1 class="recipe-title">${esc(recipe.title)}</h1>
           <div class="recipe-meta-row">
             ${recipe.timeLabel ? `<span class="meta-chip is-mono">${esc(recipe.timeLabel)} total</span>` : ''}
@@ -995,7 +1008,7 @@
     loadStorage();
     if (document.documentElement.dataset.theme === 'dark') {
       const meta = document.getElementById('meta-theme-color');
-      if (meta) meta.setAttribute('content', '#1C1917');
+      if (meta) meta.setAttribute('content', '#121D26');
     }
 
     try {
