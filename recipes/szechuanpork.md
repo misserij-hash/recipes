@@ -2,6 +2,7 @@
 title: "Szechuan Pork & Stringbean Stir-Fry"
 order: 21
 category: "Curries, Stir-Fry & Bowls"
+time: 30
 tags: [Asian, Pork, Quick]
 key_ingredients: [ground pork, string beans, Szechuan paste, sweet soy glaze, candied peanuts, ginger rice]
 image: images/szechuanpork.jpg

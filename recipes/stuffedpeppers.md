@@ -2,6 +2,7 @@
 title: Stuffed Peppers with pine nuts and raisins
 order: 13
 category: "Mains, Burgers & Seafood"
+time: 30
 serves: 2
 tags: [Beef, Dinner]
 key_ingredients: [red bell peppers, ground beef, pine nuts, raisins, mozzarella, balsamic arugula]

@@ -142,11 +142,26 @@ def parse_recipe_markdown(path: Path):
     except (ValueError, TypeError):
         order_num = 999
 
+    time_raw = meta.get("time", "")
+    time_minutes = None
+    time_label = ""
+    if time_raw:
+        m_t = re.search(r"(\d+)", str(time_raw))
+        if m_t:
+            time_minutes = int(m_t.group(1))
+            if time_minutes >= 60:
+                hrs, mins = divmod(time_minutes, 60)
+                time_label = f"{hrs}h {mins}m" if mins else f"{hrs}h"
+            else:
+                time_label = f"{time_minutes}m"
+
     return {
         "slug": slug,
         "order": order_num,
         "title": meta.get("title", slug.replace("-", " ").title()),
         "category": meta.get("category", "Uncategorized"),
+        "timeMinutes": time_minutes,
+        "timeLabel": time_label,
         "serves": meta.get("serves", ""),
         "tags": tags,
         "keyIngredients": key_ingredients,

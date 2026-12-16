@@ -2,6 +2,7 @@
 title: "Juicy Lucy Burger w/ Tomato Onion Jam & Potato Wedges"
 order: 20
 category: "Mains, Burgers & Seafood"
+time: 40
 tags: [Beef, Burgers, Dinner]
 key_ingredients: [cheddar-stuffed beef, tomato onion jam, garlic mayo, potato wedges, brioche]
 image: images/juicylucyburger.jpg

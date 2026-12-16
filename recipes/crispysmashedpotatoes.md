@@ -2,6 +2,7 @@
 title: Crispy Smashed Potatoes
 order: 17
 category: "Sides & Snacks"
+time: 45
 serves: 2
 tags: [Vegetarian, Sides, Easy]
 key_ingredients: [fingerling potatoes, olive oil, salt, pepper]

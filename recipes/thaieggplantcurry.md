@@ -2,6 +2,7 @@
 title: Thai Eggplant Curry
 order: 9
 category: "Curries, Stir-Fry & Bowls"
+time: 35
 serves: 2
 tags: [Asian, Curry, Vegetarian]
 key_ingredients: [eggplant, red curry paste, coconut milk, snap peas, ginger rice, cashews]

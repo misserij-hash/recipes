@@ -2,6 +2,7 @@
 title: Seared Steak w/ Butternut Squash Risotto and Parmesan
 order: 4
 category: "Pasta & Risotto"
+time: 45
 serves: 2
 tags: [Risotto, Beef, Dinner]
 key_ingredients: [steak, butternut squash, arborio rice, white wine, spinach, thyme]

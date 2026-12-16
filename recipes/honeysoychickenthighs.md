@@ -2,6 +2,7 @@
 title: Honey Soy Baked Chicken Thighs
 order: 2
 category: "Mains, Burgers & Seafood"
+time: 55
 serves: 4-6
 tags: [Chicken, Dinner, Easy]
 key_ingredients: [chicken thighs, soy sauce, honey, garlic, ginger]

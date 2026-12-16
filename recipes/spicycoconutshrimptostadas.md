@@ -2,6 +2,7 @@
 title: Spicy Coconut Shrimp Tostadas
 order: 15
 category: "Mains, Burgers & Seafood"
+time: 30
 serves: 2
 tags: [Seafood, Quick, Dinner]
 key_ingredients: [shrimp, toasted coconut, pineapple salsa, sriracha mayo, pickled shallot, tortillas]

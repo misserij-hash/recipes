@@ -2,6 +2,7 @@
 title: Rotini with Red Pepper Pesto and Artichokes
 order: 5
 category: "Pasta & Risotto"
+time: 20
 serves: 2
 tags: [Pasta, Vegetarian, Quick]
 key_ingredients: [rotini, roasted red peppers, artichokes, sun-dried tomatoes, pine nuts, spinach]

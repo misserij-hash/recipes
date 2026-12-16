@@ -2,6 +2,7 @@
 title: Thai Steak Curry w/ Peanuts, Bell Pepper, and Scallions
 order: 10
 category: "Curries, Stir-Fry & Bowls"
+time: 40
 serves: 2
 tags: [Asian, Curry, Beef]
 key_ingredients: [steak, red curry paste, coconut milk, bell pepper, peanuts, jasmine rice]

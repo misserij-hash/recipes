@@ -2,6 +2,7 @@
 title: Sweet Corn and Burrata Risotto
 order: 14
 category: "Pasta & Risotto"
+time: 40
 serves: 2
 tags: [Risotto, Vegetarian, Dinner]
 key_ingredients: [sweet corn, burrata, arborio rice, toasted hazelnuts, tarragon, white wine]

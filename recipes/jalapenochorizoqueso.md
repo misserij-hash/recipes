@@ -2,6 +2,7 @@
 title: Roasted Jalapeno and Chorizo Queso
 order: 16
 category: "Sides & Snacks"
+time: 40
 serves: 6-8
 tags: [Pork, Sides, Crowd]
 key_ingredients: [roasted jalapeños, chorizo, Velveeta, tomato, onion]

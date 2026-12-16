@@ -21,6 +21,7 @@ Every recipe lives as a plain Markdown file inside [`recipes/`](recipes/). You c
 ---
 title: My New Dish
 category: Pasta & Risotto
+time: 25
 serves: 2-4
 tags: [Pasta, Quick]
 key_ingredients: [pasta, garlic, olive oil, lemon]

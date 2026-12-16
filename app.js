@@ -12,6 +12,7 @@
   const FILTER_PILLS = [
     { id: 'All', label: 'All' },
     { id: 'Saved', label: 'Saved', isFav: true },
+    { id: 'Quick30', label: '≤ 30m' },
     { id: 'Pasta & Risotto', label: 'Pasta & Risotto' },
     { id: 'Beef', label: 'Beef' },
     { id: 'Pork', label: 'Pork' },
@@ -220,6 +221,7 @@
   function matchesFilter(recipe, filterId) {
     if (filterId === 'All') return true;
     if (filterId === 'Saved') return state.favorites.has(recipe.slug);
+    if (filterId === 'Quick30') return typeof recipe.timeMinutes === 'number' && recipe.timeMinutes <= 30;
     if (filterId === 'Pasta & Risotto') return recipe.category === 'Pasta & Risotto';
     if (filterId === 'Sides & Baking') {
       return recipe.category === 'Sides & Snacks' || recipe.category === 'Baking & Sweets';
@@ -406,19 +408,17 @@
             <ul class="recipe-list">
               ${g.items.map((r) => {
                 const saved = state.favorites.has(r.slug);
-                const badge = primaryTagInfo(r);
                 const preview = (r.keyIngredients || []).join(' · ');
                 return `
                   <li class="recipe-row">
-                    <a href="#/recipe/${encodeURIComponent(r.slug)}" class="recipe-row-link" data-open-recipe="${esc(r.slug)}">
+                    <a href="#/recipe/${encodeURIComponent(r.slug)}" class="recipe-row-link" data-open-recipe="${esc(r.slug)}" title="${esc(r.title)}">
                       <div class="recipe-row-top">
                         <span class="recipe-row-title">${esc(r.title)}</span>
-                        ${badge.label ? `<span class="recipe-tag-badge ${badge.tone}">${esc(badge.label)}</span>` : ''}
                       </div>
                       <p class="recipe-row-ingredients">${esc(preview)}</p>
                     </a>
                     <div class="recipe-row-aside">
-                      ${r.serves ? `<span class="serves-mono" title="Servings">×${esc(r.serves)}</span>` : ''}
+                      ${r.timeLabel ? `<span class="time-mono" title="Prep & cook total">${esc(r.timeLabel)}</span>` : ''}
                       <button
                         type="button"
                         class="star-btn ${saved ? 'is-saved' : ''}"
@@ -591,6 +591,7 @@
           <div class="recipe-kicker">${esc(recipe.category)}</div>
           <h1 class="recipe-title">${esc(recipe.title)}</h1>
           <div class="recipe-meta-row">
+            ${recipe.timeLabel ? `<span class="meta-chip is-mono">${esc(recipe.timeLabel)} total</span>` : ''}
             ${recipe.serves ? `<span class="meta-chip is-mono">${esc(scaleServesLabel(recipe.serves, state.scale))}</span>` : ''}
             ${(recipe.tags || []).map((t) => `<span class="meta-chip">${esc(t)}</span>`).join('')}
           </div>

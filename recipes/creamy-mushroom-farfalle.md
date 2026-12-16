@@ -2,6 +2,7 @@
 title: Creamy Mushroom Farfalle
 order: 7
 category: "Pasta & Risotto"
+time: 25
 serves: 3-4
 tags: [Pasta, Vegetarian, Dinner]
 key_ingredients: [farfalle, maitake/oyster mushrooms, heavy cream, peas, garlic, sage]

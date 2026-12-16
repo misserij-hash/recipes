@@ -2,6 +2,7 @@
 title: "Roasted Cauliflower & Smoky Cinnamon Spices"
 order: 19
 category: "Curries, Stir-Fry & Bowls"
+time: 35
 tags: [Vegetarian, Bowls, Dinner]
 key_ingredients: [cauliflower, roasted chickpeas, carrots, cinnamon paprika, basmati rice, apricots]
 image: images/roastedcauliflower.jpg

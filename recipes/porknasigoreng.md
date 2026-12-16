@@ -2,6 +2,7 @@
 title: Pork Nasi Goreng w/ Spicy Cucumber and Lime
 order: 11
 category: "Curries, Stir-Fry & Bowls"
+time: 40
 serves: 2
 tags: [Asian, Pork, Dinner]
 key_ingredients: [ground pork, jasmine rice, sambal oelek, cucumber, corn, egg, lime]

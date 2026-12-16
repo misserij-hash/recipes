@@ -2,6 +2,7 @@
 title: French Onion Soup Burgers
 order: 3
 category: "Mains, Burgers & Seafood"
+time: 35
 serves: 2
 tags: [Beef, Burgers, Dinner]
 key_ingredients: [ground beef, caramelized onion, beef stock, gruyère, Dijon]

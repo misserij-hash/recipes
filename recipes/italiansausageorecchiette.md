@@ -2,6 +2,7 @@
 title: Orecchiette and Italian Sausage with Summer Squash and Sage Brown Butter
 order: 6
 category: "Pasta & Risotto"
+time: 25
 serves: 2
 tags: [Pasta, Pork, Dinner]
 key_ingredients: [orecchiette, Italian sausage, summer squash, tomatoes, sage brown butter, Parmesan]

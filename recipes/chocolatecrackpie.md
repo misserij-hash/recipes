@@ -2,6 +2,7 @@
 title: Chocolate Crack Pie
 order: 22
 category: "Baking & Sweets"
+time: 50
 tags: [Baking, Dessert, Easy]
 key_ingredients: [semi-sweet chocolate, butter, sugar, eggs, pie crust]
 image: images/chocolatecrackpie.jpg

@@ -2,6 +2,7 @@
 title: Sausage, Broccoli, Cheddar Calzone
 order: 8
 category: "Mains, Burgers & Seafood"
+time: 35
 serves: 2
 tags: [Pork, Comfort, Dinner]
 key_ingredients: [pizza dough, Italian sausage, broccoli, cheddar]

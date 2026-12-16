@@ -2,6 +2,7 @@
 title: Seared Scallop Salad with croutons and creamy basil dressing
 order: 12
 category: "Mains, Burgers & Seafood"
+time: 25
 serves: 2
 tags: [Seafood, Salad, Light]
 key_ingredients: [bay scallops, creamy basil dressing, avocado, corn, grape tomatoes, croutons]

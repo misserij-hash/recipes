@@ -2,6 +2,7 @@
 title: Banana Bread
 order: 23
 category: "Baking & Sweets"
+time: 75
 tags: [Baking, Dessert, Easy]
 key_ingredients: [overripe bananas, brown sugar, butter, flour, eggs]
 image: images/bananabread.jpg

@@ -14,6 +14,8 @@
       "order": 1,
       "title": "Spaghetti w/ Anchovies, Garlic, and Red Pepper",
       "category": "Pasta & Risotto",
+      "timeMinutes": 20,
+      "timeLabel": "20m",
       "serves": "2-4",
       "tags": [
         "Pasta",
@@ -71,6 +73,8 @@
       "order": 4,
       "title": "Seared Steak w/ Butternut Squash Risotto and Parmesan",
       "category": "Pasta & Risotto",
+      "timeMinutes": 45,
+      "timeLabel": "45m",
       "serves": "2",
       "tags": [
         "Risotto",
@@ -155,6 +159,8 @@
       "order": 5,
       "title": "Rotini with Red Pepper Pesto and Artichokes",
       "category": "Pasta & Risotto",
+      "timeMinutes": 20,
+      "timeLabel": "20m",
       "serves": "2",
       "tags": [
         "Pasta",
@@ -234,6 +240,8 @@
       "order": 6,
       "title": "Orecchiette and Italian Sausage with Summer Squash and Sage Brown Butter",
       "category": "Pasta & Risotto",
+      "timeMinutes": 25,
+      "timeLabel": "25m",
       "serves": "2",
       "tags": [
         "Pasta",
@@ -316,6 +324,8 @@
       "order": 7,
       "title": "Creamy Mushroom Farfalle",
       "category": "Pasta & Risotto",
+      "timeMinutes": 25,
+      "timeLabel": "25m",
       "serves": "3-4",
       "tags": [
         "Pasta",
@@ -387,6 +397,8 @@
       "order": 14,
       "title": "Sweet Corn and Burrata Risotto",
       "category": "Pasta & Risotto",
+      "timeMinutes": 40,
+      "timeLabel": "40m",
       "serves": "2",
       "tags": [
         "Risotto",
@@ -472,6 +484,8 @@
       "order": 18,
       "title": "Shrimp Scampi Pasta",
       "category": "Pasta & Risotto",
+      "timeMinutes": 35,
+      "timeLabel": "35m",
       "serves": "4",
       "tags": [
         "Pasta",
@@ -558,6 +572,8 @@
       "order": 2,
       "title": "Honey Soy Baked Chicken Thighs",
       "category": "Mains, Burgers & Seafood",
+      "timeMinutes": 55,
+      "timeLabel": "55m",
       "serves": "4-6",
       "tags": [
         "Chicken",
@@ -610,6 +626,8 @@
       "order": 3,
       "title": "French Onion Soup Burgers",
       "category": "Mains, Burgers & Seafood",
+      "timeMinutes": 35,
+      "timeLabel": "35m",
       "serves": "2",
       "tags": [
         "Beef",
@@ -685,6 +703,8 @@
       "order": 8,
       "title": "Sausage, Broccoli, Cheddar Calzone",
       "category": "Mains, Burgers & Seafood",
+      "timeMinutes": 35,
+      "timeLabel": "35m",
       "serves": "2",
       "tags": [
         "Pork",
@@ -751,6 +771,8 @@
       "order": 12,
       "title": "Seared Scallop Salad with croutons and creamy basil dressing",
       "category": "Mains, Burgers & Seafood",
+      "timeMinutes": 25,
+      "timeLabel": "25m",
       "serves": "2",
       "tags": [
         "Seafood",
@@ -838,6 +860,8 @@
       "order": 13,
       "title": "Stuffed Peppers with pine nuts and raisins",
       "category": "Mains, Burgers & Seafood",
+      "timeMinutes": 30,
+      "timeLabel": "30m",
       "serves": "2",
       "tags": [
         "Beef",
@@ -925,6 +949,8 @@
       "order": 15,
       "title": "Spicy Coconut Shrimp Tostadas",
       "category": "Mains, Burgers & Seafood",
+      "timeMinutes": 30,
+      "timeLabel": "30m",
       "serves": "2",
       "tags": [
         "Seafood",
@@ -1011,6 +1037,8 @@
       "order": 20,
       "title": "Juicy Lucy Burger w/ Tomato Onion Jam & Potato Wedges",
       "category": "Mains, Burgers & Seafood",
+      "timeMinutes": 40,
+      "timeLabel": "40m",
       "serves": "",
       "tags": [
         "Beef",
@@ -1089,6 +1117,8 @@
       "order": 9,
       "title": "Thai Eggplant Curry",
       "category": "Curries, Stir-Fry & Bowls",
+      "timeMinutes": 35,
+      "timeLabel": "35m",
       "serves": "2",
       "tags": [
         "Asian",
@@ -1161,6 +1191,8 @@
       "order": 10,
       "title": "Thai Steak Curry w/ Peanuts, Bell Pepper, and Scallions",
       "category": "Curries, Stir-Fry & Bowls",
+      "timeMinutes": 40,
+      "timeLabel": "40m",
       "serves": "2",
       "tags": [
         "Asian",
@@ -1251,6 +1283,8 @@
       "order": 11,
       "title": "Pork Nasi Goreng w/ Spicy Cucumber and Lime",
       "category": "Curries, Stir-Fry & Bowls",
+      "timeMinutes": 40,
+      "timeLabel": "40m",
       "serves": "2",
       "tags": [
         "Asian",
@@ -1340,6 +1374,8 @@
       "order": 19,
       "title": "Roasted Cauliflower & Smoky Cinnamon Spices",
       "category": "Curries, Stir-Fry & Bowls",
+      "timeMinutes": 35,
+      "timeLabel": "35m",
       "serves": "",
       "tags": [
         "Vegetarian",
@@ -1428,6 +1464,8 @@
       "order": 21,
       "title": "Szechuan Pork & Stringbean Stir-Fry",
       "category": "Curries, Stir-Fry & Bowls",
+      "timeMinutes": 30,
+      "timeLabel": "30m",
       "serves": "",
       "tags": [
         "Asian",
@@ -1500,6 +1538,8 @@
       "order": 16,
       "title": "Roasted Jalapeno and Chorizo Queso",
       "category": "Sides & Snacks",
+      "timeMinutes": 40,
+      "timeLabel": "40m",
       "serves": "6-8",
       "tags": [
         "Pork",
@@ -1558,6 +1598,8 @@
       "order": 17,
       "title": "Crispy Smashed Potatoes",
       "category": "Sides & Snacks",
+      "timeMinutes": 45,
+      "timeLabel": "45m",
       "serves": "2",
       "tags": [
         "Vegetarian",
@@ -1604,6 +1646,8 @@
       "order": 22,
       "title": "Chocolate Crack Pie",
       "category": "Baking & Sweets",
+      "timeMinutes": 50,
+      "timeLabel": "50m",
       "serves": "",
       "tags": [
         "Baking",
@@ -1648,6 +1692,8 @@
       "order": 23,
       "title": "Banana Bread",
       "category": "Baking & Sweets",
+      "timeMinutes": 75,
+      "timeLabel": "1h 15m",
       "serves": "",
       "tags": [
         "Baking",

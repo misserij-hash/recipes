@@ -2,6 +2,7 @@
 title: Shrimp Scampi Pasta
 order: 18
 category: "Pasta & Risotto"
+time: 35
 serves: 4
 tags: [Pasta, Seafood, Dinner]
 key_ingredients: [shrimp, fettuccine, garlic, white wine, lemon, toasted panko, parsley]

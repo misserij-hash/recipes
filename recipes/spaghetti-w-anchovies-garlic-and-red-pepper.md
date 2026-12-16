@@ -2,6 +2,7 @@
 title: Spaghetti w/ Anchovies, Garlic, and Red Pepper
 order: 1
 category: "Pasta & Risotto"
+time: 20
 serves: 2-4
 tags: [Pasta, Seafood, Quick]
 key_ingredients: [spaghetti, anchovies, garlic, capers, red pepper flakes, Parmesan]
