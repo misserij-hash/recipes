@@ -6,6 +6,7 @@
     favorites: 'recipe-index:favorites:v1',
     checks: 'recipe-index:checks:v1',
     steps: 'recipe-index:steps:v1',
+    collapsed: 'recipe-index:collapsed:v1',
     theme: 'recipe-index-theme'
   };
 
@@ -33,6 +34,7 @@
     scale: 1,
     surpriseActive: false,
     favorites: new Set(),
+    collapsedCategories: new Set(),
     checkedIngredients: {},
     doneSteps: {},
     keepAwake: false,
@@ -49,6 +51,10 @@
       if (Array.isArray(favs)) state.favorites = new Set(favs);
     } catch (_) {}
     try {
+      const collapsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.collapsed) || '[]');
+      if (Array.isArray(collapsed)) state.collapsedCategories = new Set(collapsed);
+    } catch (_) {}
+    try {
       const checks = JSON.parse(localStorage.getItem(STORAGE_KEYS.checks) || '{}');
       if (checks && typeof checks === 'object') state.checkedIngredients = checks;
     } catch (_) {}
@@ -61,6 +67,12 @@
   function saveFavorites() {
     try {
       localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify([...state.favorites]));
+    } catch (_) {}
+  }
+
+  function saveCollapsed() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.collapsed, JSON.stringify([...state.collapsedCategories]));
     } catch (_) {}
   }
 
@@ -368,7 +380,8 @@
     moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
     sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
     back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
-    share: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>'
+    share: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>',
+    chevron: '<svg class="index-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>'
   };
 
   /* ---------------- Rendering ---------------- */
@@ -397,15 +410,27 @@
       byCat.get(r.category).push(r);
     }
 
+    const forceExpanded = state.query.trim() !== '';
+
     return `
       <div class="index-sections">
-        ${groups.map((g) => `
-          <section class="index-group" aria-label="${esc(g.name)}">
-            <div class="index-group-header">
+        ${groups.map((g) => {
+          const isCollapsed = !forceExpanded && state.collapsedCategories.has(g.name);
+          return `
+          <section class="index-group ${isCollapsed ? 'is-collapsed' : ''}" aria-label="${esc(g.name)}">
+            <button
+              type="button"
+              class="index-group-toggle"
+              data-toggle-cat="${esc(g.name)}"
+              aria-expanded="${!isCollapsed}"
+            >
               <h2 class="index-group-title">${esc(g.name)}</h2>
-              <span class="index-group-count">${g.items.length}</span>
-            </div>
-            <ul class="recipe-list">
+              <span class="index-group-meta">
+                <span class="index-group-count">${g.items.length}</span>
+                ${ICONS.chevron}
+              </span>
+            </button>
+            <ul class="recipe-list" ${isCollapsed ? 'hidden' : ''}>
               ${g.items.map((r) => {
                 const saved = state.favorites.has(r.slug);
                 const preview = (r.keyIngredients || []).join(' · ');
@@ -430,8 +455,8 @@
                   </li>`;
               }).join('')}
             </ul>
-          </section>
-        `).join('')}
+          </section>`;
+        }).join('')}
       </div>`;
   }
 
@@ -650,10 +675,10 @@
           </section>
         </div>
 
-        <footer class="detail-footer">
-          <div>${sourceHtml}</div>
-          <a class="edit-gh-link" href="https://github.com/${GITHUB_REPO}/blob/main/recipes/${encodeURIComponent(recipe.slug)}.md" target="_blank" rel="noopener noreferrer">Edit recipe on GitHub ↗</a>
-        </footer>
+        ${sourceHtml ? `
+          <footer class="detail-footer">
+            <div>${sourceHtml}</div>
+          </footer>` : ''}
       </article>`;
   }
 
@@ -690,6 +715,16 @@
 
   /* ---------------- Event Binding ---------------- */
 
+  function toggleCategory(catName) {
+    if (state.collapsedCategories.has(catName)) {
+      state.collapsedCategories.delete(catName);
+    } else {
+      state.collapsedCategories.add(catName);
+    }
+    saveCollapsed();
+    updateIndexResultsInPlace();
+  }
+
   function bindIndexListEvents() {
     const resetBtn = document.getElementById('reset-filters-btn') || document.getElementById('empty-reset-btn');
     if (resetBtn) {
@@ -699,6 +734,12 @@
         render();
       });
     }
+
+    document.querySelectorAll('#index-results [data-toggle-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        toggleCategory(btn.dataset.toggleCat);
+      });
+    });
 
     document.querySelectorAll('#index-results [data-toggle-fav]').forEach((btn) => {
       btn.addEventListener('click', (e) => {

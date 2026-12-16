@@ -392,17 +392,31 @@ a {
 .index-sections {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  margin-top: 14px;
+  gap: 16px;
+  margin-top: 12px;
 }
 
-.index-group-header {
+.index-group-toggle {
+  width: calc(100% + 16px);
+  margin: 0 -8px;
+  padding: 8px 8px 7px;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-bottom: 6px;
   border-bottom: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  text-align: left;
+  transition: background-color 0.14s ease;
+}
+
+.index-group-toggle:hover {
+  background: var(--surface-subtle);
+}
+
+.index-group.is-collapsed .index-group-toggle {
+  border-bottom-color: var(--hairline);
+  border-radius: var(--radius-sm);
 }
 
 .index-group-title {
@@ -415,16 +429,42 @@ a {
   color: var(--ink-muted);
 }
 
+.index-group-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 .index-group-count {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--ink-faint);
 }
 
+.index-group-chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--ink-faint);
+  transition: transform 0.18s ease, color 0.14s ease;
+}
+
+.index-group-toggle:hover .index-group-chevron {
+  color: var(--ink-secondary);
+}
+
+.index-group.is-collapsed .index-group-chevron {
+  transform: rotate(-90deg);
+}
+
 .recipe-list {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.recipe-list[hidden] {
+  display: none;
 }
 
 .recipe-row {
@@ -1114,32 +1154,11 @@ a {
 
 /* Detail Footer */
 .detail-footer {
-  margin-top: 36px;
-  padding-top: 18px;
+  margin-top: 32px;
+  padding-top: 16px;
   border-top: 1px solid var(--hairline);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
   font-size: 13px;
   color: var(--ink-muted);
-}
-
-.edit-gh-link {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink-muted);
-  text-decoration: none;
-  padding: 5px 10px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--hairline);
-  background: var(--surface);
-}
-
-.edit-gh-link:hover {
-  color: var(--ink);
-  border-color: var(--hairline-strong);
 }
 
 /* Lightbox */
