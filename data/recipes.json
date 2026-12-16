@@ -1,0 +1,1689 @@
+{
+  "generatedBy": "scripts/build_recipes.py",
+  "count": 23,
+  "categories": [
+    "Pasta & Risotto",
+    "Mains, Burgers & Seafood",
+    "Curries, Stir-Fry & Bowls",
+    "Sides & Snacks",
+    "Baking & Sweets"
+  ],
+  "recipes": [
+    {
+      "slug": "spaghetti-w-anchovies-garlic-and-red-pepper",
+      "order": 1,
+      "title": "Spaghetti w/ Anchovies, Garlic, and Red Pepper",
+      "category": "Pasta & Risotto",
+      "serves": "2-4",
+      "tags": [
+        "Pasta",
+        "Seafood",
+        "Quick"
+      ],
+      "keyIngredients": [
+        "spaghetti",
+        "anchovies",
+        "garlic",
+        "capers",
+        "red pepper flakes",
+        "Parmesan"
+      ],
+      "equipment": "1 pot for pasta, 1 medium pan",
+      "image": "images/spaghetti-w-anchovies-garlic-and-red-pepper.jpg",
+      "sourceLabel": "NYT Cooking",
+      "sourceUrl": "https://cooking.nytimes.com/recipes/12168-midnight-pasta-with-garlic-anchovy-capers-and-red-pepper",
+      "ingredients": [
+        "1 lb spaghetti",
+        "1 tin anchovies",
+        "2 tablespoons capers",
+        "1 tablespoon red pepper flakes",
+        "6 tablespoons olive oil",
+        "8 garlic cloves roughly chopped",
+        "2 tablespoons chopped parsley",
+        "Parmesan for grating"
+      ],
+      "sections": [
+        {
+          "heading": "Pasta",
+          "steps": [
+            "Cook pasta as directed"
+          ]
+        },
+        {
+          "heading": "The Good Stuff",
+          "steps": [
+            "Warm olive oil in medium pan over medium heat; cook garlic for 2 minutes (don’t let it brown).",
+            "Add anchovies, capers, and red pepper and cook for another minute then turn off heat."
+          ]
+        },
+        {
+          "heading": "Finish",
+          "steps": [
+            "Drain pasta, reserving some pasta water.",
+            "pour in garlic mixture, add parsley and parmesan then mix."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "searedsteakwithrisotto",
+      "order": 4,
+      "title": "Seared Steak w/ Butternut Squash Risotto and Parmesan",
+      "category": "Pasta & Risotto",
+      "serves": "2",
+      "tags": [
+        "Risotto",
+        "Beef",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "steak",
+        "butternut squash",
+        "arborio rice",
+        "white wine",
+        "spinach",
+        "thyme"
+      ],
+      "equipment": "2 8” medium pots (1 w/ lid); 10” medium pan",
+      "image": "images/searedsteakwithrisotto.jpg",
+      "sourceLabel": "Plated",
+      "sourceUrl": "",
+      "ingredients": [
+        "2 steaks",
+        "8oz chicken stock",
+        "1 medium butternut squash",
+        "1 clove garlic",
+        "5 sprigs of thyme",
+        "3oz baby spinach",
+        "3/4cup arborio (italian short grain) rice",
+        "1/3cup white wine",
+        "1oz shaved parmesan cheese"
+      ],
+      "sections": [
+        {
+          "heading": "Prep",
+          "steps": [
+            "Cut squash into 1/4 cubes",
+            "Thinly slice garlic",
+            "Strip leaves of half of thyme sprigs (throw out the stems)"
+          ]
+        },
+        {
+          "heading": "Warm Stock",
+          "steps": [
+            "Combine the chicken stock and 1 1/2 cups water in a medium pot. Bring to a boil over medium-high heat, then remove from heat and cover."
+          ]
+        },
+        {
+          "heading": "Saute Squash and Toast Rice",
+          "steps": [
+            "Heat 2 tablespoons butter in a separate medium pot over medium-high heat.",
+            "Once butter is foamy, add squash and garlic; saute until softening 2-3 minutes.",
+            "Add rice and stir frequently until toasted and translucent, another 2-3 minutes",
+            "Reduce heat to medium and add white wine and 1/4 teaspoon salt; simmer until liquid is mostly absorbed, 1-2minutes"
+          ]
+        },
+        {
+          "heading": "Simmer Squash Risotto",
+          "steps": [
+            "Add warmed stock to pot with rice; increase heat to high and bring to a boil",
+            "Once boiling, reduce heat to medium low and simmer, stirring occasionally and mashing squash with a spoon until liquid is mostly absorbed and rice is tender, 18-22 minutes."
+          ]
+        },
+        {
+          "heading": "Sear Steaks",
+          "steps": [
+            "While risotto simmers, pat steaks dry and season with salt and pepper",
+            "Heat 1/2 tablespoon olive oil in a medium pan over medium-high heat",
+            "Once oil is shimmering, add steaks and the rest of the thyme (the whole sprigs) to pan and sear until medium rare, 3-5 minutes per side",
+            "Remove pan from heat and discard thyme; set steaks aside to rest for 5 minutes"
+          ]
+        },
+        {
+          "heading": "Finish Risotto & Plate",
+          "steps": [
+            "Stir in spinach, a tablespoon of butter, parmesan (to your liking), salt, and pepper to combine well.",
+            "Cut steaks into strips and plate over risotto, garnish w/ minced thyme, remaining cheese, and pepper."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "rotiniwithredpepper",
+      "order": 5,
+      "title": "Rotini with Red Pepper Pesto and Artichokes",
+      "category": "Pasta & Risotto",
+      "serves": "2",
+      "tags": [
+        "Pasta",
+        "Vegetarian",
+        "Quick"
+      ],
+      "keyIngredients": [
+        "rotini",
+        "roasted red peppers",
+        "artichokes",
+        "sun-dried tomatoes",
+        "pine nuts",
+        "spinach"
+      ],
+      "equipment": "1 medium pans, 1 pot with lid, blender, olive oil",
+      "image": "images/rotiniwithredpepper.jpg",
+      "sourceLabel": "Plated",
+      "sourceUrl": "",
+      "ingredients": [
+        "3 oz baby spinach",
+        "1 oz sun-dried tomatoes",
+        "1 small jar marinated artichoke hearts",
+        "1 tablespoon pine nuts",
+        "8 oz rotini",
+        "1 clove garlic",
+        "1/4 cup roasted red peppers",
+        "1 oz grated parmesan cheese"
+      ],
+      "sections": [
+        {
+          "heading": "Prep Ingredients",
+          "steps": [
+            "Bring pasta pot to a boil. Cut half of sun-dried tomatoes into thin strips, while the remainder remain whole. Drain artichoke hearts and roughly chop"
+          ]
+        },
+        {
+          "heading": "Toast Pine Nuts",
+          "steps": [
+            "Toast pine nuts in a pan over medium high heat for 2-4 minutes. Set pine nuts aside when done"
+          ]
+        },
+        {
+          "heading": "Cook Rigatoni",
+          "steps": [
+            "Salt pasta water and add pasta until al dente (roughly 7 minutes)",
+            "Reserve 1/2 cup pasta cooking water, then drain and return to pot, off heat"
+          ]
+        },
+        {
+          "heading": "Make red pepper pesto",
+          "steps": [
+            "Combine whole garlic clove, roasted red peppers, whole sun-dried tomatoes, half of toasted pine nuts, 3 tablespoons olive oil, salt and black pepper. Blend until smooth",
+            "(If no blender, just finely chop everything and exclude the olive oil)",
+            "Stir in half of parmesan"
+          ]
+        },
+        {
+          "heading": "Finish pasta",
+          "steps": [
+            "Add spinach to pot with pasta, still off heat and toss to wild the spinach.",
+            "Add red pepper pesto to pot and stir to combine.",
+            "Stir in reserved pasta water, 1 tablespoon at a time, until sauce is silky.",
+            "Fold in artichokes and sun-dried tomato strips."
+          ]
+        },
+        {
+          "heading": "Plate",
+          "steps": [
+            "Divide between two serving bowls, top with remaining pine nuts and parmesan."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "italiansausageorecchiette",
+      "order": 6,
+      "title": "Orecchiette and Italian Sausage with Summer Squash and Sage Brown Butter",
+      "category": "Pasta & Risotto",
+      "serves": "2",
+      "tags": [
+        "Pasta",
+        "Pork",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "orecchiette",
+        "Italian sausage",
+        "summer squash",
+        "tomatoes",
+        "sage brown butter",
+        "Parmesan"
+      ],
+      "equipment": "Medium Pot for Pasta; 12” high-sided pan for veggies and sausage",
+      "image": "images/italiansausageorecchiette.jpg",
+      "sourceLabel": "Plated",
+      "sourceUrl": "",
+      "ingredients": [
+        "8 oz summer squash (or sweet potato if you feel like it)",
+        "2 tomatoes",
+        "8 oz orecchiette (could probably use shells too)",
+        "2 tablespoons butter",
+        "12 oz sweet italian sausage",
+        "1 oz grated / shredded parmesan cheese",
+        "1/8 oz sage"
+      ],
+      "sections": [
+        {
+          "heading": "Prep Ingredients",
+          "steps": [
+            "Bring a large pot of water to boil (for pasta)",
+            "Cut Squash into 1/2 inch half moons (or cubes if using sweet potatoes)",
+            "Roughly chop tomatoes",
+            "Thinly slice sage, discard stems"
+          ]
+        },
+        {
+          "heading": "Cook Pasta",
+          "steps": [
+            "Cook until al dente (8-9min) then drain saving 1 cup pasta water"
+          ]
+        },
+        {
+          "heading": "Cook Veggies",
+          "steps": [
+            "Heat 1 tablespoon butter in pan over medium-high heat",
+            "Add squash (or sweet potato) when butter is foamy. Don’t move it, so it browns, cook for 3 minutes",
+            "Flip squash (or sweet potato), add tomatoes and season w/ salt, cook another 3 minutes or till everything has softened",
+            "Transfer to a bowl and set aside. Use pan for sausage next."
+          ]
+        },
+        {
+          "heading": "Cook Sausage",
+          "steps": [
+            "Wipe pan from veggies clean, add 1 tablespoon butter",
+            "When butter is foamy, add sausage and cook, breaking up, until browned 4-5 minutes",
+            "Stir in sage and season with salt"
+          ]
+        },
+        {
+          "heading": "Season Orecchiette",
+          "steps": [
+            "Add pasta to pan with sausage and reduce heat to medium, cook another 2 minutes",
+            "Add reserved pasta water, 2 tablespoons at a time, stirring until sausage is thick and clings to pasta"
+          ]
+        },
+        {
+          "heading": "Plate",
+          "steps": [
+            "Add veggies and half of cheese to the pan and stir to combine",
+            "Add salt and pepper to taste and finish with cheese in serving bowls."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "creamy-mushroom-farfalle",
+      "order": 7,
+      "title": "Creamy Mushroom Farfalle",
+      "category": "Pasta & Risotto",
+      "serves": "3-4",
+      "tags": [
+        "Pasta",
+        "Vegetarian",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "farfalle",
+        "maitake/oyster mushrooms",
+        "heavy cream",
+        "peas",
+        "garlic",
+        "sage"
+      ],
+      "equipment": "10“ medium pan, pasta pot, salt, pepper",
+      "image": "images/creamy-mushroom-farfalle.jpg",
+      "sourceLabel": "Vegetarian Gastronomy",
+      "sourceUrl": "https://vegetariangastronomy.com",
+      "ingredients": [
+        "1lb farfalle pasta",
+        "2 tablespoons butter",
+        "1 white onion",
+        "1/2lb mushrooms (maitake/oyster)",
+        "1 cup heavy cream",
+        "4 garlic cloves",
+        "1 can peas",
+        "sage",
+        "grated parmegiano"
+      ],
+      "sections": [
+        {
+          "heading": "Prep",
+          "steps": [
+            "Chop onion to smallish pieces, tear/cut mushroom into bite sizes pieces, tear/chop sage"
+          ]
+        },
+        {
+          "heading": "Boil Pasta",
+          "steps": [
+            "Cook pasta as directed. (while pasta cooks do sauce and onion/mushroom/peas)"
+          ]
+        },
+        {
+          "heading": "Sauce",
+          "steps": [
+            "Melt 2 tablespoons butter on medium",
+            "Add garlic and sauté for ~1min"
+          ]
+        },
+        {
+          "heading": "Cook Onion, Mushroom, Peas",
+          "steps": [
+            "Add onion, mushroom, peas and cook through for roughly 6 minutes",
+            "Add 1 cup heavy cream and chopped/ripped sage, simmer for ~5min, continually stirring to thicken"
+          ]
+        },
+        {
+          "heading": "Combine",
+          "steps": [
+            "Mix everything together in pasta pot.",
+            "Add cheese, stir to combine"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "sweetcornrisottowithburrata",
+      "order": 14,
+      "title": "Sweet Corn and Burrata Risotto",
+      "category": "Pasta & Risotto",
+      "serves": "2",
+      "tags": [
+        "Risotto",
+        "Vegetarian",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "sweet corn",
+        "burrata",
+        "arborio rice",
+        "toasted hazelnuts",
+        "tarragon",
+        "white wine"
+      ],
+      "equipment": "olive oil, salt, pepper, 10“ large pot with lid, 8” medium pot",
+      "image": "images/sweetcornrisottowithburrata.jpg",
+      "sourceLabel": "Plated",
+      "sourceUrl": "",
+      "ingredients": [
+        "2 ears corn",
+        "1 vegetable bouillon cube",
+        "2 tablespoons hazelnuts",
+        "1/8 oz tarragon",
+        "1 yellow onion",
+        "3/4 cup arborio rice",
+        "1/4 cup white wine",
+        "3 packets unsalted butter",
+        "1/2 oz grated parmesan cheese",
+        "4 oz burrata"
+      ],
+      "sections": [
+        {
+          "heading": "Prepare ingredients",
+          "steps": [
+            "Shuck corn (discarding husks/silk) and slice off kernels, reserving cobs.",
+            "In a large pot combine bouillon cube, corn cobs, and 3.5 cups water - bring to a boil over medium high heat - then remove pot and cover (until step 3)",
+            "Roughly chop hazelnuts, tarragon, and peel onion and cut into small dice"
+          ]
+        },
+        {
+          "heading": "Saute aromatics and toast rice",
+          "steps": [
+            "Heat 1 tablespoon olive oil in a medium pot over medium high heat. When oil is shimmering, add corn kernels and onion. saute stirring until toasted and translucent, 1-2min.",
+            "Add white wine and simmer until liquid is mostly absorbed, 1-2 minutes."
+          ]
+        },
+        {
+          "heading": "Simmer risotto",
+          "steps": [
+            "Remove and discard corn cobs, then add warm corn broth and 1/2 teaspoon salt to pot with rice.",
+            "Increase heat to high and bring to a boil, then reduce heat to medium high and simmer, stirring occasionally to prevent sticking, until liquid is mostly absorbed and rice is tender, 18-22 minutes more. Reserve pot from broth for next step."
+          ]
+        },
+        {
+          "heading": "Toast hazelnuts",
+          "steps": [
+            "While risotto simmers, return pot from broth to medium high heat with 2 tablespoons olive oil.",
+            "When oil is shimmering, add hazelnuts and pinch of salt and toast - stirring frequently until golden and fragrant, 2-3 minutes.",
+            "Carefully transfer hazelnuts and oil to a small bowl to cool for 5 minutes.",
+            "Once cool, stir in tarragon and set aside until ready to serve"
+          ]
+        },
+        {
+          "heading": "Finish risotto",
+          "steps": [
+            "When rice is tender and liquid is mostly absorbed, remove pot from heat and stir in butter and parmesan until fully combined.",
+            "Season with 1/4 teaspoon salt and pepper as desired."
+          ]
+        },
+        {
+          "heading": "Plate",
+          "steps": [
+            "Divide sweet corn risotto between serving bowls.",
+            "Remove burrata from container, discarding excess liquid, roughly tear burrata atop risotto.",
+            "Drizzle over toasted hazelnuts and tarragon."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "shrimpscampi",
+      "order": 18,
+      "title": "Shrimp Scampi Pasta",
+      "category": "Pasta & Risotto",
+      "serves": "4",
+      "tags": [
+        "Pasta",
+        "Seafood",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "shrimp",
+        "fettuccine",
+        "garlic",
+        "white wine",
+        "lemon",
+        "toasted panko",
+        "parsley"
+      ],
+      "equipment": "Pasta pot, wok/dutch oven",
+      "image": "images/shrimpscampi.jpg",
+      "sourceLabel": "Basically",
+      "sourceUrl": "https://www.bonappetit.com/recipe/shrimp-scampi-pasta",
+      "ingredients": [
+        "1 lb shrimp",
+        "1 lb fettuccine",
+        "1 medium onion",
+        "7 garlic cloves (5 + 2)",
+        "1 stick butter (8tbsp)",
+        "1 cup parsley",
+        "3/4 panko",
+        "2 lemons",
+        "3/4 cup dry white wine",
+        "red pepper flakes",
+        "olive oil, salt, and pepper"
+      ],
+      "sections": [
+        {
+          "heading": "Prep Ingredients",
+          "steps": [
+            "Into one bowl - finely chop onion, grate or mince 5 garlic cloves (if grating, use a microplane), grate 1/2 lemon (or squeeze if no microplane)",
+            "Salt shrimp and let sit till later",
+            "Roughly chop parsley, save for end",
+            "Boil water for pasta"
+          ]
+        },
+        {
+          "heading": "Brown Panko",
+          "steps": [
+            "Heat ¾ cup panko, 2 Tbsp. olive oil, and ¼ tsp. salt in a large Dutch oven over medium, stirring to coat panko.",
+            "Grate remaining 2 garlic cloves into pot and stir to combine. Cook, stirring often, until panko is golden brown, 3–4 minutes. Transfer panko mixture to a small bowl. Let cool. Wipe out any panko stuck to bottom of pot."
+          ]
+        },
+        {
+          "heading": "Cook Shrimp",
+          "steps": [
+            "Heat 2 Tbsp. olive oil in pot over medium-high. Cook shrimp, undisturbed, until golden brown on the underside, 2–3 minutes. Turn with tongs and continue to cook until shrimp is barely cooked through, about 15 seconds longer. When done pick shrimp out to re-use pot for next step."
+          ]
+        },
+        {
+          "heading": "Make Scampi Sauce",
+          "steps": [
+            "To pot used for shrimp - add onion mixture, 4 Tbsp. butter, 1 tsp. salt, and ½ tsp. red pepper flakes to pot and cook over medium-low heat, stirring frequently, until very fragrant and softened but not browned, about 2 minutes.",
+            "Add ¾ cup dry white wine and bring to a simmer. Cook, stirring occasionally, until most of the liquid evaporates, some of the harsh alcohol scent cooks off, and sauce is thick and glossy, 2–3 minutes. Remove from heat while you cook the pasta."
+          ]
+        },
+        {
+          "heading": "Cook Pasta",
+          "steps": [
+            "Drop 1 lb. fettuccine in boiling water and set a timer according to package directions for al dente. Scoop out 1½ cups pasta water for later.",
+            "While pasta cooks, pull off and discard tails of shrimp while pasta cooks, then cut each shrimp into 3 pieces (bite sized)",
+            "Drain pasta and add to pot along with reserved pasta cooking liquid and remaining 4 Tbsp. butter and 2 Tbsp. olive oil. Cook over medium heat, stirring often, until well coated and glossy, about 3 minutes"
+          ]
+        },
+        {
+          "heading": "Finish",
+          "steps": [
+            "Remove pot from heat and stir in shrimp and reserved parsley",
+            "Cut 1 lemon in half and squeeze juice into pot (it should be about 2 Tbsp.), stirring to combine. Taste and adjust seasoning for salt. Cut remaining lemon into wedges for serving",
+            "Divide pasta among bowls. Drizzle with more olive oil. Top with reserved panko mixture. Serve with lemon wedges alongside"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "honeysoychickenthighs",
+      "order": 2,
+      "title": "Honey Soy Baked Chicken Thighs",
+      "category": "Mains, Burgers & Seafood",
+      "serves": "4-6",
+      "tags": [
+        "Chicken",
+        "Dinner",
+        "Easy"
+      ],
+      "keyIngredients": [
+        "chicken thighs",
+        "soy sauce",
+        "honey",
+        "garlic",
+        "ginger"
+      ],
+      "equipment": "1 baking sheet; foil",
+      "image": "images/honeysoychickenthighs.jpg",
+      "sourceLabel": "She Wears Many Hats",
+      "sourceUrl": "https://shewearsmanyhats.com/on-the-dark-side/",
+      "ingredients": [
+        "3 tablespoons olive oil",
+        "3 tablespoons soy sauce",
+        "5 tablespoons honey",
+        "4 cloves of garlic; minced (or sub 1/2 teaspoon garlic powder)",
+        "1/2 teaspoon ground ginger (optional)",
+        "1/2 teaspoon fresh ground pepper",
+        "3 pounds (approximately) chicken thighs (or preferred chicken meat)",
+        "salt and pepper to taste"
+      ],
+      "sections": [
+        {
+          "heading": "Prep",
+          "steps": [
+            "Preheat oven to 425F",
+            "Mix olive oil, soy, honey, garlic, ginger, pepper in a bag with chicken (and put in fridge up to a day). [Alternatively just do this in a bowl same day]"
+          ]
+        },
+        {
+          "heading": "Bake",
+          "steps": [
+            "Place marinated chicken onto the baking sheet; bake for 25min at 425 w/ skin side up.",
+            "Flip chicken (skin side down) for 10min.",
+            "Flip again (skin side up) for another 10min.",
+            "Fin."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "frenchonionsoupburgers",
+      "order": 3,
+      "title": "French Onion Soup Burgers",
+      "category": "Mains, Burgers & Seafood",
+      "serves": "2",
+      "tags": [
+        "Beef",
+        "Burgers",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "ground beef",
+        "caramelized onion",
+        "beef stock",
+        "gruyère",
+        "Dijon"
+      ],
+      "equipment": "2 medium pans, 1 w/ lid",
+      "image": "images/frenchonionsoupburgers.jpg",
+      "sourceLabel": "Plated",
+      "sourceUrl": "",
+      "ingredients": [
+        "12 oz ground beef",
+        "8 oz beef stock",
+        "2 buns (ciabatta, regular hamburger buns, or whatever)",
+        "2 slices swiss or gruyere",
+        "2 tablespoons dijon mustard",
+        "1 yellow onion",
+        "2 tablespoon butter",
+        "1 tablespoon flour",
+        "olive oil, salt, pepper"
+      ],
+      "sections": [
+        {
+          "heading": "Caramelize Onions",
+          "steps": [
+            "Heat butter in medium pan over medium-high heat. When butter is foamy, add onion, stirring occasionally, until onion is light bright and softened about 6 minutes.",
+            "Add 1 tablespoon water and reduce heat to medium. Cook stirring continuously, until golden brown and very soft, 5 minutes more."
+          ]
+        },
+        {
+          "heading": "Form Burgers",
+          "steps": [
+            "While onion cooks, season beef w/ salt and pepper. Using hands, mix well, then form into 1/2 inch thick patties. Create a dimple on the top of each burger."
+          ]
+        },
+        {
+          "heading": "Make Onion Gravy",
+          "steps": [
+            "Add flour to pan with onion over medium heat and cook, stirring vigorously, until flour is no longer visible, about 2 minutes.",
+            "Add beef stock and bring to a boil over high heat, then reduce heat to medium high and simmer, stirring occasionally, until gravy is thickened and reduced by 2/3, 2-3 minutes.",
+            "Remove pan from heat and season w/ salt and pepper."
+          ]
+        },
+        {
+          "heading": "Sear Burgers",
+          "steps": [
+            "Heat 1 teaspoon olive oil in a separate medium pan.",
+            "Once shimmering, add burgers and sear, without flipping, until browned on bottom, about 4 minutes.",
+            "Flip and continue searing until browned and medium rare, 3-4 minutes.",
+            "Spoon onion gravy over burgers, then top with cheese. Cover pan and cook until cheese is melted, 1-2 minutes."
+          ]
+        },
+        {
+          "heading": "Plate Burgers",
+          "steps": [
+            "Put buns cut side down onto pan from burgers to toast over medium heat, 2 minutes.",
+            "Spread mustard over cut sides.",
+            "Top bun bottoms with french onion soup burgers, then add remaining gravy."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "sbccalzone",
+      "order": 8,
+      "title": "Sausage, Broccoli, Cheddar Calzone",
+      "category": "Mains, Burgers & Seafood",
+      "serves": "2",
+      "tags": [
+        "Pork",
+        "Comfort",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "pizza dough",
+        "Italian sausage",
+        "broccoli",
+        "cheddar"
+      ],
+      "equipment": "baking sheet; large pan,",
+      "image": "images/sbccalzone.jpg",
+      "sourceLabel": "Plated",
+      "sourceUrl": "",
+      "ingredients": [
+        "12 oz pizza dough",
+        "6 oz sweet italian sausage",
+        "8 oz broccoli florets",
+        "4 oz shredded cheddar cheese",
+        "2 tablespoons flour",
+        "1 parchment paper"
+      ],
+      "sections": [
+        {
+          "heading": "Cook Sausage",
+          "steps": [
+            "Pre-heat oven to 450 degrees",
+            "Remove pizza dough from bag and let soften at room temperature",
+            "Heat 2 tablespoons olive oil in a large pan over medium-high heat; when oil is shimmering, add sausage and cook (breaking up) 4-5 minutes",
+            "Keep sausage in pan, but remove from heat"
+          ]
+        },
+        {
+          "heading": "Make filling",
+          "steps": [
+            "While sausage cooks, line a baking sheet w/ parchment paper and set aside",
+            "Roughly chop broccoli and add to pan w/ sausage, still off heat",
+            "Add cheddar, salt, and pepper and stir to combine in still warm pan"
+          ]
+        },
+        {
+          "heading": "Assemble calzones",
+          "steps": [
+            "Sprinkle flour onto a clean, dry surface",
+            "Divide pizza dough into 2 equal pieces and roll each into a circular shape (using heels of your hands/rolling pin) about 1/8 inch thick",
+            "Transfer dough circles to prepared baking sheet and pile filling onto 1 half of each dough circle, then fold dough over filling. Pinch and roll edges tightly, use a fork to help seal"
+          ]
+        },
+        {
+          "heading": "Bake Calzones",
+          "steps": [
+            "Cut a 1 inch slit on top of each calzone for steam to escape",
+            "Drizzle a little bit of olive oil over the top of each calzone",
+            "Transfer to bottom half of oven, bake until golden brown and crisp, 12-15 minutes"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "searedscallopsalad",
+      "order": 12,
+      "title": "Seared Scallop Salad with croutons and creamy basil dressing",
+      "category": "Mains, Burgers & Seafood",
+      "serves": "2",
+      "tags": [
+        "Seafood",
+        "Salad",
+        "Light"
+      ],
+      "keyIngredients": [
+        "bay scallops",
+        "creamy basil dressing",
+        "avocado",
+        "corn",
+        "grape tomatoes",
+        "croutons"
+      ],
+      "equipment": "10” medium pan, blender/food processor, olive oil, salt and pepper",
+      "image": "images/searedscallopsalad.jpg",
+      "sourceLabel": "Plated",
+      "sourceUrl": "",
+      "ingredients": [
+        "1/4 pint grape tomatoes",
+        "1/8 oz basil",
+        "1 scallion",
+        "1 ear corn",
+        "1 clove garlic",
+        "2 oz sour cream",
+        "1 tablespoon apple cider vinegar",
+        "1 big slice of bread",
+        "10 oz bay scallops",
+        "1 avocado",
+        "3 oz mixed lettuce"
+      ],
+      "sections": [
+        {
+          "heading": "Prep Ingredients",
+          "steps": [
+            "Halve tomatoes, pick basil leaves discarding stems.",
+            "Trim and discard scallion root - then thinly slice whites and light greens and mince dark greens, keeping seperate.",
+            "Shuck corn, slice off kernels. Mince garlic."
+          ]
+        },
+        {
+          "heading": "Make creamy basil dressing",
+          "steps": [
+            "In a blender, combine sour cream, apple cider vinegar, basil scallion whites and light greens, half of garlic, 1 tablespoon olive oil, salt and pepper as desired.",
+            "Transfer to a large bowl (big enough for salad) and set aside.",
+            "(if no blender, mince basil, scallion whites and light greens, and half of garlic as finely as possible, then combine w/ rest of dressing)"
+          ]
+        },
+        {
+          "heading": "Toast croutons",
+          "steps": [
+            "Tear or cut bread into 1 inch pieces. Heat 1 tablespoon olive oil in a medium pan over medium-high heat.",
+            "When oil is shimmering, add bread and toast, stirring, until light golden and crisp, 4-5minutes. Add remaining garlic and cook, stirring, until fragrant, 1 minute more.",
+            "Transfer to a plate and season w/ salt and pepper. Wipe pan clean for the next step."
+          ]
+        },
+        {
+          "heading": "Sear scallops",
+          "steps": [
+            "Pat scallops dry with paper towel and season w/ salt.",
+            "Return pan from croutons to medium-high heat with 2 teaspoon olive oil. When oil is shimmering, add scallops and sear, without stirring, 2 minutes (to keep from sticking to the pan).",
+            "Then, stir scallops and continue cooking until opaque and cooked through, 1 minute more. Remove pan from heat."
+          ]
+        },
+        {
+          "heading": "Finish scallops and toss salad",
+          "steps": [
+            "Using a slotted spoon to leave excess moisture behind, transfer scallops to a medium bowl, add half of scallion dark greens and toss to coat.",
+            "Halve avocado and discard pit, carefully scoop out flesh, discarding skin, then thinly slice.",
+            "Pat mixed lettuces dry with paper towel and add to bowl with creamy basil dressing, along with tomatoes, corn, croutons, and remaining scallion dark greens. toss to coat."
+          ]
+        },
+        {
+          "heading": "Plate",
+          "steps": [
+            "Divide salad and seared scallops between roomy serving bowls.",
+            "Top with avocado and season with salt and pepper."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "stuffedpeppers",
+      "order": 13,
+      "title": "Stuffed Peppers with pine nuts and raisins",
+      "category": "Mains, Burgers & Seafood",
+      "serves": "2",
+      "tags": [
+        "Beef",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "red bell peppers",
+        "ground beef",
+        "pine nuts",
+        "raisins",
+        "mozzarella",
+        "balsamic arugula"
+      ],
+      "equipment": "large frying pan, baking sheet, aluminum, olive oil, salt and pepper",
+      "image": "images/stuffedpeppers.jpg",
+      "sourceLabel": "Plated",
+      "sourceUrl": "",
+      "ingredients": [
+        "2 red bell peppers",
+        "3 oz baby arugula",
+        "1 lemon",
+        "1 yellow onion",
+        "1 clove garlic",
+        "1/4 cup pine nuts",
+        "12 oz ground beef",
+        "2 tablespoons tomato paste",
+        "3 tablespoons raisins",
+        "2 oz shredded mozz",
+        "3 oz balsamic glaze"
+      ],
+      "sections": [
+        {
+          "heading": "Prep Ingredients",
+          "steps": [
+            "Preheat oven 450F.",
+            "Halve bell peppers lengthwise, discarding seeds and stems. Halve lemon, peel onion, half and thinly slice. thinly slice garlic."
+          ]
+        },
+        {
+          "heading": "Roast bell peppers and pine nuts",
+          "steps": [
+            "Rub bell peppers all over with olive oil, salt, and pepper. Then place cut side down on a baking sheet, spacing apart.",
+            "Place pine nuts on a separate baking sheet, spacing apart. Roast bell peppers for 3 minutes.",
+            "Then add pine nuts and continue roasting until bell peppers are slightly softened and pine nuts are toasted 2-4 minutes more.",
+            "Pat beef dry."
+          ]
+        },
+        {
+          "heading": "Cook beef",
+          "steps": [
+            "Heat 1 tablespoon olive oil in a large pan over medium high heat.",
+            "When oil is shimmering, add onion and garlic and cook, stirring, until beginning to soften, 3minutes.",
+            "Add beef and season with salt and pepper. Cook breaking up until browned about 5 minutes more.",
+            "Remove pan from heat and transfer beef to a large bowl"
+          ]
+        },
+        {
+          "heading": "Stuff and bake peppers",
+          "steps": [
+            "To bowl with beef add tomato paste, raisins, and half of toasted pine nuts and stir to combine",
+            "Flip bell peppers cut side up on baking sheet and add beef filling, dividing evenly.",
+            "Sprinkle over mozz. Return to oven and bake until cheese is melted and bubbling, 5-7 minutes."
+          ]
+        },
+        {
+          "heading": "Make balsamic arugula salad",
+          "steps": [
+            "While stuffed peppers bake, place arugula in a separate large bowl.",
+            "Drizzle half of balsamic glaze and juice of 1/2 lemon.",
+            "Season with salt and pepper and desired, toss to coat."
+          ]
+        },
+        {
+          "heading": "Plate",
+          "steps": [
+            "Add peppers to serviing plates w/ salad.",
+            "Garnish remaining toasted pine nuts."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "spicycoconutshrimptostadas",
+      "order": 15,
+      "title": "Spicy Coconut Shrimp Tostadas",
+      "category": "Mains, Burgers & Seafood",
+      "serves": "2",
+      "tags": [
+        "Seafood",
+        "Quick",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "shrimp",
+        "toasted coconut",
+        "pineapple salsa",
+        "sriracha mayo",
+        "pickled shallot",
+        "tortillas"
+      ],
+      "equipment": "olive oil, salt, pepper, 10“ medium pan, aluminum foil, baking sheet",
+      "image": "images/spicycoconutshrimptostadas.jpg",
+      "sourceLabel": "Plated",
+      "sourceUrl": "",
+      "ingredients": [
+        "1/8 oz cilantro",
+        "1 lime",
+        "2 mini sweet peppers",
+        "4 oz pineapple",
+        "1 shallot",
+        "1/3 cup shredded coconut",
+        "6 corn tortillas",
+        "10 oz shrimp",
+        "3 packets mayo",
+        "2 oz sriracha"
+      ],
+      "sections": [
+        {
+          "heading": "Prepare ingredients",
+          "steps": [
+            "Preheat oven to 425",
+            "Chop cilantro leaves and stems, half lime, halve mini peppers (discarding stems and seeds) then mince.",
+            "Drain pineapple and roughly chop.",
+            "peel shallot, mince, and place in a large bowl w/ juice of the lime and pinch of salt. set aside till step 3"
+          ]
+        },
+        {
+          "heading": "Toast coconut",
+          "steps": [
+            "Place shredded coconut in a medium pan over medium heat. Toast stirring frequently to prevent burning, until golden, 3-5 minutes.",
+            "Transfer to a plate and set aside - wipe pan clean and reserve off heat for step 4."
+          ]
+        },
+        {
+          "heading": "Bake Tostadas",
+          "steps": [
+            "Line a baking sheet w/ foil. Add tortillas in a single layer and rub each w/ olive oil and season w/ pinch of salt.",
+            "Bake flipping tostadas halfway through until golden and crisp, 10-12 minutes.",
+            "Meanwhile, to bowl with pickled shallot, add lime zest, mini peppers, pineapple, and half of cilantro. Toss to combine then set aside."
+          ]
+        },
+        {
+          "heading": "Cook shrimp",
+          "steps": [
+            "Pat shrimp dry w/ paper towel and season w/ pinch of salt and pepper.",
+            "Place pan from coconut over medium high heat w/ 2 teaspoons olive oil. When oil is shimmering, add shrimp and cook - stirring occasionally - 4-6 minutes.",
+            "Transfer shrimp to a cutting board when done to cool."
+          ]
+        },
+        {
+          "heading": "Finish coconut shrimp",
+          "steps": [
+            "In a medium bowl, whisk together mayo and sriracha to combine.",
+            "Roughly chop seared shrimp, then place in a separate bowl.",
+            "Transfer half of sriracha mayo to bowl with shrimp and toss to coat, fold in toasted coconut."
+          ]
+        },
+        {
+          "heading": "Plate",
+          "steps": [
+            "Divide tostadas between serving plates.",
+            "Top w/ sriracha slaw, spicy coconut shrimp and pineapple and sweet pepper salsa. Garnish w/ cilantro."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "juicylucyburger",
+      "order": 20,
+      "title": "Juicy Lucy Burger w/ Tomato Onion Jam & Potato Wedges",
+      "category": "Mains, Burgers & Seafood",
+      "serves": "",
+      "tags": [
+        "Beef",
+        "Burgers",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "cheddar-stuffed beef",
+        "tomato onion jam",
+        "garlic mayo",
+        "potato wedges",
+        "brioche"
+      ],
+      "equipment": "",
+      "image": "images/juicylucyburger.jpg",
+      "sourceLabel": "HelloFresh",
+      "sourceUrl": "https://www.hellofresh.com/recipes/juicy-lucy-burger-5dfd02222719f6376847b7aa",
+      "ingredients": [
+        "12 oz Yukon Gold potatoes",
+        "2 tablespoon fry seasoning (could use old bay)",
+        "2 cloves garlic",
+        "1 red onion",
+        "1 roma tomato",
+        "5 tablespoons balsamic vinegar",
+        "1 oz ground beef",
+        "1/2 cup cheddar cheese",
+        "2 brioche buns",
+        "2 tablespoons mayonnaise",
+        "2 tablespoons sour cream",
+        "2 tablespoons ketchup"
+      ],
+      "sections": [
+        {
+          "heading": "Potatoes",
+          "steps": [
+            "Adjust rack to top position and preheat oven to 425 degrees. Wash and dry all produce. Cut potatoes into ½-inch-thick wedges. Toss on a baking sheet with a drizzle of oil, salt, pepper, and half the Fry Seasoning (you’ll use the rest later). Wrap garlic in a small piece of foil; place on same sheet. Roast, flipping potatoes halfway through, until tender and garlic is soft, 20-25 minutes.",
+            "TIP: If garlic is done before potatoes, remove from baking sheet and continue roasting potatoes."
+          ]
+        },
+        {
+          "heading": "Cook Tomato Onion",
+          "steps": [
+            "Meanwhile, halve, peel, and thinly slice onion. Dice tomato. Heat a drizzle of oil in a large pan over medium heat. Add onion and cook, stirring, until softened, 4-5 minutes. Season with salt and pepper.",
+            "Stir in tomato, half the vinegar (use all for 4 servings), and 1 tsp sugar (2 tsp for 4). Cook, stirring, until soft and jammy, 4-5 minutes.",
+            "Season with salt and pepper. Turn off heat; remove from pan and set aside. Wipe out pan."
+          ]
+        },
+        {
+          "heading": "Form & Cook Burgers",
+          "steps": [
+            "In a medium bowl, combine beef and remaining Fry Seasoning. Form into two wide, roughly ½-inch-thick rounds (four rounds for 4 servings).",
+            "Divide cheddar between centers of each round. Fold edges of meat around cheddar, shaping and sealing to create cheesestuffed patties.",
+            "Season all over with salt and pepper.",
+            "Heat a drizzle of oil in pan used for jam over medium-high heat. Add patties and cook to desired doneness, 3-5 minutes per side."
+          ]
+        },
+        {
+          "heading": "Toast Buns and Make Garlic Mayo",
+          "steps": [
+            "While patties cook, halve buns; toast until golden brown.",
+            "Once garlic is done roasting, open foil and mash with a fork until smooth. In a small bowl, combine mayonnaise, sour cream, and mashed garlic. Season with salt and pepper."
+          ]
+        },
+        {
+          "heading": "Finish",
+          "steps": [
+            "Spread buns with ketchup and a thin layer of sauce. Fill with patties and top with tomato onion jam.",
+            "Divide burgers and potatoes between plates. Serve with any remaining sauce on the side for dipping."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "thaieggplantcurry",
+      "order": 9,
+      "title": "Thai Eggplant Curry",
+      "category": "Curries, Stir-Fry & Bowls",
+      "serves": "2",
+      "tags": [
+        "Asian",
+        "Curry",
+        "Vegetarian"
+      ],
+      "keyIngredients": [
+        "eggplant",
+        "red curry paste",
+        "coconut milk",
+        "snap peas",
+        "ginger rice",
+        "cashews"
+      ],
+      "equipment": "6”small pot w/ lid, 12” pan; 12” high-sided pan",
+      "image": "images/thaieggplantcurry.jpg",
+      "sourceLabel": "Plated",
+      "sourceUrl": "",
+      "ingredients": [
+        "1/2 oz ginger",
+        "3/4 cup jasmine rice",
+        "1 red bell pepper",
+        "2 eggplants",
+        "1/2 oz basil",
+        "3 tablespoons roasted salted cashews",
+        "1 shallot",
+        "1 tablespoon red curry paste",
+        "1/4 cup gluten free soy sauce",
+        "3 oz honey",
+        "1 can (5.5oz) coconut milk",
+        "6 oz sugar snap peas"
+      ],
+      "sections": [
+        {
+          "heading": "Cook Rice",
+          "steps": [
+            "Trim and discard skin of ginger",
+            "In a small pot, combine rice, whole skinned ginger knob, 1.25 cup water, salt and bring to boil over high heat",
+            "Stir once, reduce heat to medium-low, cover and simmer until water is evaporated, 10-12minutes",
+            "Remove pot and let stand, still covered, for 10 minutes",
+            "Fluff rice with a fork, then cover to keep warm until ready to serve"
+          ]
+        },
+        {
+          "heading": "Prep Ingredients",
+          "steps": [
+            "While rice cooks, half beel pepper lengthwise, discarding seeds and stem. Cut into 1/4 strips.",
+            "Quarter eggplants lengthwise and cut crosswise into 1/4 inch pieces.",
+            "Roughly chop of tear basil leaves, discarding stems.",
+            "Roughly chop cashews",
+            "Peel shallow and thinly slice into rings"
+          ]
+        },
+        {
+          "heading": "Saute Eggplant",
+          "steps": [
+            "Heat 2 tablespoons canola oil in a large pan over medium-high heat",
+            "When oil is shimmering, add eggplant and saute until tender, 8-10 minutes",
+            "Season w/ salt and pepper; remove pan from heat",
+            "Meanwhile, in a small bowl, whisk curry paste, soy sauce, honey, and coconut milk"
+          ]
+        }
+      ],
+      "notes": [
+        "Migration note: the original jmisseri.com page accidentally had calzone baking steps pasted at the end after whisking the curry sauce. Finish by sautéing the bell pepper, shallot, and snap peas, tossing back with the eggplant and whisked curry sauce to simmer until thickened, and serving over the ginger rice with basil and cashews."
+      ]
+    },
+    {
+      "slug": "thaisteakcurry",
+      "order": 10,
+      "title": "Thai Steak Curry w/ Peanuts, Bell Pepper, and Scallions",
+      "category": "Curries, Stir-Fry & Bowls",
+      "serves": "2",
+      "tags": [
+        "Asian",
+        "Curry",
+        "Beef"
+      ],
+      "keyIngredients": [
+        "steak",
+        "red curry paste",
+        "coconut milk",
+        "bell pepper",
+        "peanuts",
+        "jasmine rice"
+      ],
+      "equipment": "2 medium pans, 1 pot with lid, blender, canola oil",
+      "image": "images/thaisteakcurry.jpg",
+      "sourceLabel": "Plated",
+      "sourceUrl": "",
+      "ingredients": [
+        "2 steaks",
+        "1/2 cup jasmine rice",
+        "1 red bell pepper",
+        "1 yellow onion",
+        "2 scallions",
+        "2 cloves garlic",
+        "2 tablespoons peanuts",
+        "1 tablespoon red curry paste",
+        "1 can coconut milk",
+        "1 tablespoon canola oil"
+      ],
+      "sections": [
+        {
+          "heading": "Cook Rice",
+          "steps": [
+            "Bring to boil rice, 3/4 cup water, 1/4 teaspoon salt. Stir once, reduce heat to medium low, cover and simmer until water is fully absorbed, 10-12minutes. Let stand for 10 minutes.",
+            "Fluff rice with fork then cover again to keep warm"
+          ]
+        },
+        {
+          "heading": "Prepare ingredients",
+          "steps": [
+            "Halve bell pepper lengthwise, discarding seeds and stem, cut into 1/4 inch pieces",
+            "Roughly chop peanuts (can instead leave them in a bag and crush with the bottom of a pan).",
+            "Peel onion, halve, and roughly chop 1 half; thinly slice the other half",
+            "Trim and discard scallion roots and thinly slice crosswise on a diagonal (keeping whites and light greens separate from darks.",
+            "Mince garlic."
+          ]
+        },
+        {
+          "heading": "Make curry sauce",
+          "steps": [
+            "Heat 2 teaspoons canola oil in a medium pan over medium heat.",
+            "When oil is shimmering, add garlic, chopped onion, scallion whites and light greens, and half of peanuts. Cook stirring until softened 1-2 minutes.",
+            "Transfer everything to blender, add curry paste and coconut milk, blend until smooth. Set sauce aside until end.",
+            "(if no blender, just finely add curry paste to aromatics in pan and stir to combine, then stir in coconut milk)"
+          ]
+        },
+        {
+          "heading": "Sear Steaks",
+          "steps": [
+            "Pat steaks dry with paper towel and season with salt and black pepper.",
+            "Heat 1/2 tablespoon canola oil in a medium pan over medium high heat.",
+            "When oil is simmering add steaks and sear until browned 5min each side.",
+            "Transfer steaks to a plate and let rest for 5 minutes, then cut into 1/4 inch slices."
+          ]
+        },
+        {
+          "heading": "Finish rice",
+          "steps": [
+            "Return pan from aromatics to medium high heat with 1 tablespoon canola oil. When shimmering, add bell pepper and sliced onion, saute for 5-7 minutes.",
+            "Transfer vegetables to pot with rice and stir to combine. Season with salt and pepper."
+          ]
+        },
+        {
+          "heading": "Plate Thai steak curry",
+          "steps": [
+            "Add curry sauce to pan from vegetables.",
+            "Bring to boil over high heat, then reduce heat to medium and cook, stirring, until slightly thickened 1-2minutes.",
+            "Season with salt and pepper.",
+            "Top rice with sliced steak and curry sauce. Garnish with scallion dark greens and peanuts."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "porknasigoreng",
+      "order": 11,
+      "title": "Pork Nasi Goreng w/ Spicy Cucumber and Lime",
+      "category": "Curries, Stir-Fry & Bowls",
+      "serves": "2",
+      "tags": [
+        "Asian",
+        "Pork",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "ground pork",
+        "jasmine rice",
+        "sambal oelek",
+        "cucumber",
+        "corn",
+        "egg",
+        "lime"
+      ],
+      "equipment": "1 smalish rice potw/ lid, 1 big pan, canola oil, salt and pepper",
+      "image": "images/porknasigoreng.jpg",
+      "sourceLabel": "Plated",
+      "sourceUrl": "",
+      "ingredients": [
+        "1/2 cup jasmine rice",
+        "10oz ground pork",
+        "1/2 cup corn",
+        "1 egg",
+        "1 smallish cucumber",
+        "1 lime",
+        "1 scallion",
+        "2 cloves garlic",
+        "2 oz soy sauce",
+        "2 oz honey",
+        "4 oz chili paste (aka[sambal oelek](https://www.amazon.com/Sambal-Oelek-Chilli-Paste-18oz/dp/B000JMDHCC?th=1))"
+      ],
+      "sections": [
+        {
+          "heading": "Cook rice",
+          "steps": [
+            "in small pot, combine rice, 3/4 cup water, and 1/4 teaspoon salt; bring to boil over high heat",
+            "Stir once, reduce eat to medium low, cover pot, simmer until water is fully absorbed 10-12min.",
+            "Remove pot from heat and let stand, still covered, for 10min. Fluff rice w/ a fork, then set aside uncovered to release steam (need to do this to help fry it later)"
+          ]
+        },
+        {
+          "heading": "Cook pork",
+          "steps": [
+            "While rice cooks, heat 2 teaspoons canola oil in a large nonstick pan over med-high heat.",
+            "When oil is shimmering, add pork and season w/ little bit of salt and pepper. Cook, breaking up meat until cooked through and no longer pink about 5min.",
+            "Transfer pork to large bowl and set aside, discard excess fat."
+          ]
+        },
+        {
+          "heading": "Prep other ingredients",
+          "steps": [
+            "While pork cooks, halve cucumber then cut into 1/4 inch half moons. Halve lime, cut remainder into wedges for serving. Roughly chop cilantro, discarding stems. Trim and discard scallion roots and thinly slice - keeping whites and light greens separate. Mince garlic."
+          ]
+        },
+        {
+          "heading": "Saute vegetables",
+          "steps": [
+            "Return pan from pork to medium high heat w/ 2 teaspoons canola oil. When oil is shimmering, add corn, garlic, and scallion whites and light greens.",
+            "Saute, stirring, until fragrant and beginning to caramelize 3-5min seasoning w/ a little bit of salt.",
+            "Remove pan from heat"
+          ]
+        },
+        {
+          "heading": "Finish nasi goreng",
+          "steps": [
+            "Return pan from vegetables to medium-high heat w/ 2 tablespoons canola oil.",
+            "When oil is shimmering, add rice and press down into a single layer.",
+            "Cook without moving, until golden on bottom 3-4min.",
+            "Add soy sauce, honey, vegetables, and pork. Stir to combine. Cook, stirring 2 minutes.",
+            "Add egg and scramble, stirring constantly, 1-2min then remove from heat.",
+            "Add juice from 1/2 of lime"
+          ]
+        },
+        {
+          "heading": "Plate",
+          "steps": [
+            "Add salt and pepper to taste.",
+            "In a medium bowl, stir together cucumber and sambal. Transfer to serving plates, top w/ spicy cucumber, cilantro, and scallion dark greens. Serve with lime wedges for squeezing over."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "roastedcauliflower",
+      "order": 19,
+      "title": "Roasted Cauliflower & Smoky Cinnamon Spices",
+      "category": "Curries, Stir-Fry & Bowls",
+      "serves": "",
+      "tags": [
+        "Vegetarian",
+        "Bowls",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "cauliflower",
+        "roasted chickpeas",
+        "carrots",
+        "cinnamon paprika",
+        "basmati rice",
+        "apricots"
+      ],
+      "equipment": "",
+      "image": "images/roastedcauliflower.jpg",
+      "sourceLabel": "HelloFresh",
+      "sourceUrl": "",
+      "ingredients": [
+        "13 oz chickpeas (1 can)",
+        "10 oz cauliflower florets",
+        "6 oz carrots",
+        "2 scallions",
+        "1 lemon",
+        "1 cup basmati rice",
+        "2 tbp smoky cinnamon paprika spice",
+        "8 tbsp sour cream",
+        "2 tsp hot sauce",
+        "2 oz dried apricots"
+      ],
+      "sections": [
+        {
+          "heading": "Prep",
+          "steps": [
+            "Preheat oven to 425, will be using top rack",
+            "Drain and rinse chickpeas, pat as dry as possible to roast better",
+            "Cut cauliflower into bite sized pieces and carrots on a diagonal to 1/2inch thick slices",
+            "Thinly slice scallion, zest and quarter lemon"
+          ]
+        },
+        {
+          "heading": "Cook Rice",
+          "steps": [
+            "Heat a drizzle of olive oil in a small pot over med-high heat",
+            "Add scallion whites and cook 1min until fragrant.",
+            "Add rice, 3/4cup of water, and a big punch of salt.",
+            "Bring to boil, then cover and reduce to a low simmer",
+            "Cook until rice is tender, 15-18min. Keep covered off heat until ready to serve."
+          ]
+        },
+        {
+          "heading": "Roast",
+          "steps": [
+            "Toss chickpeas, cauliflower, and carrots on a baking sheet w/ cinnamon paprika spice, a large drizzle of olive oil, and some salt.",
+            "Roast on top rack until chickpeas are lightly browned and veggies softened, 20-22minutes.",
+            "Remove from oven and squeeze lemon juice over mixture."
+          ]
+        },
+        {
+          "heading": "Make Crema",
+          "steps": [
+            "In a small bowl, combine sour cream and hot sauce to taste.",
+            "Add 1tsp of water at a time until mixture can be drizzled",
+            "Season with salt and pepper."
+          ]
+        },
+        {
+          "heading": "Finish Rice",
+          "steps": [
+            "Fluff rice with a fork, stir in 1 tablespoon of butter, apricots, and lemon zest to taste.",
+            "Taste and season with salt and pepper"
+          ]
+        },
+        {
+          "heading": "Serve",
+          "steps": [
+            "Divide rice between bowls, top with cauliflower, carrots, chickpeas, and crema.",
+            "Garnish with scallion greens, service with remaining lemon wedges."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "szechuanpork",
+      "order": 21,
+      "title": "Szechuan Pork & Stringbean Stir-Fry",
+      "category": "Curries, Stir-Fry & Bowls",
+      "serves": "",
+      "tags": [
+        "Asian",
+        "Pork",
+        "Quick"
+      ],
+      "keyIngredients": [
+        "ground pork",
+        "string beans",
+        "Szechuan paste",
+        "sweet soy glaze",
+        "candied peanuts",
+        "ginger rice"
+      ],
+      "equipment": "",
+      "image": "images/szechuanpork.jpg",
+      "sourceLabel": "HelloFresh",
+      "sourceUrl": "https://www.hellofresh.com/recipes/szechuan-pork-green-bean-stir-fry-5df683de39b70a23332c458a",
+      "ingredients": [
+        "1 thumb ginger",
+        "6 oz stringbeans",
+        "1 scallion",
+        "1 cup jasmine rice",
+        "1/2 oz peanuts",
+        "10oz ground pork",
+        "2 tablespoon szechuan paste",
+        "4 tablespoon sweet soy glaze"
+      ],
+      "sections": [
+        {
+          "heading": "Prep",
+          "steps": [
+            "Peel and mince (or grate) ginger. Trim stringbeans, cut into 2 inch pieces. Trim and thinly slice scallion, separating whites from greens."
+          ]
+        },
+        {
+          "heading": "Cook Rice",
+          "steps": [
+            "Melt 1 tablespoon butter in a small pot over medium high heat. Add half the ginger, cook stirring until fragrant 1 minute.",
+            "Stir in rice, 1and1/2 cups water, and a big pinch of salt. Bring to a boil, then cover and reduce to a low simmer. Cook until rice is tender, 15-18minutes. Keep covered off heat until ready to serve."
+          ]
+        },
+        {
+          "heading": "Cook beans and coat peanuts",
+          "steps": [
+            "Place strinbeans in a medium microwavable bowl with a splash of water, cover with plastic wrap. Microwave until tender 1-2 minutes. Drain.",
+            "Heat a large pan over medium high heat. Add peanuts, 1 teaspoon sugar, and 2 tablespoon water. Cook stirring until water has evaporated and peanuts are coated and lightly toasted, 3-5minutes. Turn off heat, transfer peanuts to a small bowl. Wash out pan."
+          ]
+        },
+        {
+          "heading": "Cook Pork",
+          "steps": [
+            "Heat a large drizzle of oil in pan used for peanuts over medium high heat.",
+            "Add pork and cook, breaking up meat until browned 4-6minutes."
+          ]
+        },
+        {
+          "heading": "Finish Stir Fry",
+          "steps": [
+            "Stir stringbeans, scallion whites, remaining ginger, and 1 teaspoon sugar into pan with pork. Cook scraping up any browned bits from bottom of pan until ginger is fragrant and pork is cooked through 1-2minutes more.",
+            "Stir in szechuan paste, sweet soy glaze, and 1/4 cup water. Cook, stirring until everything is coated 1-2minutes.",
+            "Fluff rice with a fork and season w/ salt and pepper. Divide between bowls and spoon stirfry over rice, season w/ salt and pepper. Sprinkle with scallion greens and peanuts."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "jalapenochorizoqueso",
+      "order": 16,
+      "title": "Roasted Jalapeno and Chorizo Queso",
+      "category": "Sides & Snacks",
+      "serves": "6-8",
+      "tags": [
+        "Pork",
+        "Sides",
+        "Crowd"
+      ],
+      "keyIngredients": [
+        "roasted jalapeños",
+        "chorizo",
+        "Velveeta",
+        "tomato",
+        "onion"
+      ],
+      "equipment": "baking sheet; heavy skillet",
+      "image": "images/jalapenochorizoqueso.jpg",
+      "sourceLabel": "Chrissy Teigen’s ‘Cravings’",
+      "sourceUrl": "",
+      "ingredients": [
+        "6 large jalapenos",
+        "1 tablespoon vegetable oil",
+        "1/2 pound ground chorizo",
+        "3/4 cup diced onion (1 medium)",
+        "3/4 cup diced tomato (2 plum or 1 large beefsteak)",
+        "1 pound velveeta cheese"
+      ],
+      "sections": [
+        {
+          "heading": "Prep",
+          "steps": [
+            "Pre-heat oven to 500 degrees",
+            "Halve and seed 5 of the jalapenos",
+            "Dice onion and tomato"
+          ]
+        },
+        {
+          "heading": "Roast Jalapeno",
+          "steps": [
+            "Toss jalapeño w/ vegetable oil in a bowl; then arrange on baking sheet skin side up",
+            "Roast until very dark, about 15 minutes; then let cool",
+            "Finely chop roasted jalapeno, mince the last unroasted jalapeno"
+          ]
+        },
+        {
+          "heading": "Cook Chorizo",
+          "steps": [
+            "In a heavy skillet, cook chorizo and onion over medium-high heat 7-9 minutes",
+            "Stir in the tomato and roasted jalapenos, then add velveeta and reduce heat to medium-low 2-3 minutes",
+            "Add the raw jalapeno and stir until the mixture is smooth"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "crispysmashedpotatoes",
+      "order": 17,
+      "title": "Crispy Smashed Potatoes",
+      "category": "Sides & Snacks",
+      "serves": "2",
+      "tags": [
+        "Vegetarian",
+        "Sides",
+        "Easy"
+      ],
+      "keyIngredients": [
+        "fingerling potatoes",
+        "olive oil",
+        "salt",
+        "pepper"
+      ],
+      "equipment": "1 baking sheet",
+      "image": "images/crispysmashedpotatoes.jpg",
+      "sourceLabel": "How Sweet Eats",
+      "sourceUrl": "https://www.howsweeteats.com/2019/05/crispy-smashed-potatoes/",
+      "ingredients": [
+        "Small bag of small / fingerling potatoes",
+        "olive oil",
+        "salt and pepper"
+      ],
+      "sections": [
+        {
+          "heading": "Prep",
+          "steps": [
+            "Preheat oven to 450F",
+            "Place the potatoes in a large pot and fill it with cold water. Bring the water to a boil until they are fork tender (10ish minutes). Strain the potatoes and let them cool slightly."
+          ]
+        },
+        {
+          "heading": "Bake",
+          "steps": [
+            "Drizzle olive oil lightly on the baking sheet and dump potatoes onto baking sheet, mixing to ensure potatoes are covered.",
+            "Using the bottom of a glass (or whatever you want) smash potatoes as flat as possible, without destroying them. [the flatter they are they crispier they will be and will cook more evenly]",
+            "Drizzle a little bit more olive oil and spinkle salt and pepper to taste.",
+            "Place the sheet in the oven and roast the potatoes for 25 to 30 minutes, until golden and crispy. Remove and serve immediately."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "chocolatecrackpie",
+      "order": 22,
+      "title": "Chocolate Crack Pie",
+      "category": "Baking & Sweets",
+      "serves": "",
+      "tags": [
+        "Baking",
+        "Dessert",
+        "Easy"
+      ],
+      "keyIngredients": [
+        "semi-sweet chocolate",
+        "butter",
+        "sugar",
+        "eggs",
+        "pie crust"
+      ],
+      "equipment": "",
+      "image": "images/chocolatecrackpie.jpg",
+      "sourceLabel": "The Kitchen Is My Playground",
+      "sourceUrl": "https://www.thekitchenismyplayground.com/2015/07/chocolate-crack-pie.html",
+      "ingredients": [
+        "1 (4 oz.) bar semi-sweet baking chocolate",
+        "1/2 cup butter",
+        "1 cup granulated sugar",
+        "2 large eggs",
+        "1 pie crust for a bottom-crust-only pie {Make your own or store-bought. If using a store-bought frozen crust that comes already in a foil pan, use 'regular' not 'deep dish.'}",
+        "whipped cream for serving {optional}"
+      ],
+      "sections": [
+        {
+          "heading": "Super Simple Recipe",
+          "steps": [
+            "Lightly spray an 8inch pie plate with non-stick cooking spray. Fit pie crust into the bottom and up sides of pie plate; set aside.",
+            "Melt butter and chocolate together in a small saucepan over very low heat, stirring frequently. Remove from heat and immediately add sugar; stir until well combined. Allow to stand about 3 minutes to cool slightly.",
+            "Place eggs in a mixing bowl; beat lightly with a fork or whisk. Add chocolate mixture and whisk until well combined.",
+            "Bake at 350 degrees on the bottom oven rack for 30 minutes. Move to top oven rack and bake for 10 minutes more. Cool to room temperature.",
+            "Serve with a dollop of whipped cream, if desired."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "bananabread",
+      "order": 23,
+      "title": "Banana Bread",
+      "category": "Baking & Sweets",
+      "serves": "",
+      "tags": [
+        "Baking",
+        "Dessert",
+        "Easy"
+      ],
+      "keyIngredients": [
+        "overripe bananas",
+        "brown sugar",
+        "butter",
+        "flour",
+        "eggs"
+      ],
+      "equipment": "",
+      "image": "images/bananabread.jpg",
+      "sourceLabel": "Allrecipes",
+      "sourceUrl": "https://www.allrecipes.com/recipe/20144/banana-banana-bread/",
+      "ingredients": [
+        "2 cups flour",
+        "3 or 4 overripe bananas",
+        "3/4 cup brown sugar",
+        "1/2 cup butter (whole stick)",
+        "2 eggs, beaten",
+        "1 teaspoon baking soda or 3 teaspoons baking powder"
+      ],
+      "sections": [
+        {
+          "heading": "Super Simple Recipe",
+          "steps": [
+            "Preheat oven to 350 degrees F (175 degrees C). Lightly grease a 9x5 inch loaf pan.",
+            "In a large bowl, combine flour, baking soda and salt. In a separate bowl, cream together butter and brown sugar. Stir in eggs and mashed bananas until well blended. Stir banana mixture into flour mixture; stir just to moisten. Pour batter into prepared loaf pan.",
+            "Bake in preheated oven for 60 to 65 minutes, until a toothpick inserted into center of the loaf comes out clean. Let bread cool in pan for 10 minutes, then turn out onto a wire rack."
+          ]
+        }
+      ],
+      "notes": []
+    }
+  ]
+}
