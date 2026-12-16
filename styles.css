@@ -300,6 +300,10 @@ a {
   font-size: 13px;
 }
 
+.search-clear[hidden] {
+  display: none;
+}
+
 .search-clear:hover {
   background: var(--surface-subtle);
   color: var(--ink);
