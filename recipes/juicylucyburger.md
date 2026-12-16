@@ -5,6 +5,8 @@ category: "Mains, Burgers & Seafood"
 time: 40
 tags: [Beef, Burgers, Dinner]
 key_ingredients: [cheddar-stuffed beef, tomato onion jam, garlic mayo, potato wedges, brioche]
+wine: "Malbec or Cabernet Sauvignon"
+wine_note: "Bold dark berry fruit and firm structure stand up to cheddar-stuffed beef and sweet-tangy tomato onion jam."
 image: images/juicylucyburger.jpg
 source_label: HelloFresh
 source_url: https://www.hellofresh.com/recipes/juicy-lucy-burger-5dfd02222719f6376847b7aa

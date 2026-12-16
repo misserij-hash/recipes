@@ -7,6 +7,8 @@ serves: 2
 tags: [Asian, Pork, Dinner]
 key_ingredients: [ground pork, jasmine rice, sambal oelek, cucumber, corn, egg, lime]
 equipment: 1 smalish rice potw/ lid, 1 big pan, canola oil, salt and pepper
+wine: "Off-Dry German Riesling or Sparkling Rosé"
+wine_note: "Crisp bubbles or bright limey acidity cool the sambal heat and lift the sweet-salty pork fried rice."
 image: images/porknasigoreng.jpg
 source_label: Plated
 ---

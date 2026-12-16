@@ -166,6 +166,8 @@ def parse_recipe_markdown(path: Path):
         "tags": tags,
         "keyIngredients": key_ingredients,
         "equipment": meta.get("equipment", ""),
+        "wine": meta.get("wine", ""),
+        "wineNote": meta.get("wine_note", ""),
         "image": image,
         "sourceLabel": meta.get("source_label", ""),
         "sourceUrl": meta.get("source_url", ""),

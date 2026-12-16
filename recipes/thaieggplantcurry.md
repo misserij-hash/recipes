@@ -7,6 +7,8 @@ serves: 2
 tags: [Asian, Curry, Vegetarian]
 key_ingredients: [eggplant, red curry paste, coconut milk, snap peas, ginger rice, cashews]
 equipment: 6”small pot w/ lid, 12” pan; 12” high-sided pan
+wine: "Off-Dry Riesling or Gewürztraminer"
+wine_note: "Aromatic stone fruit and a hint of sweetness tame red curry heat and pair effortlessly with coconut milk."
 image: images/thaieggplantcurry.jpg
 source_label: Plated
 ---

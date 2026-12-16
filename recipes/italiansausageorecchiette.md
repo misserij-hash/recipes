@@ -7,6 +7,8 @@ serves: 2
 tags: [Pasta, Pork, Dinner]
 key_ingredients: [orecchiette, Italian sausage, summer squash, tomatoes, sage brown butter, Parmesan]
 equipment: Medium Pot for Pasta; 12” high-sided pan for veggies and sausage
+wine: "Chianti Classico or Barbera d’Asti"
+wine_note: "Lively cherry acidity slices right through sweet Italian sausage and sage brown butter."
 image: images/italiansausageorecchiette.jpg
 source_label: Plated
 ---

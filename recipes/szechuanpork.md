@@ -5,6 +5,8 @@ category: "Curries, Stir-Fry & Bowls"
 time: 30
 tags: [Asian, Pork, Quick]
 key_ingredients: [ground pork, string beans, Szechuan paste, sweet soy glaze, candied peanuts, ginger rice]
+wine: "Kabinett Riesling or Chilled Beaujolais (Gamay)"
+wine_note: "Low-tannin fruit and brisk acidity calm the Szechuan heat and match the sweet soy glaze and ginger."
 image: images/szechuanpork.jpg
 source_label: HelloFresh
 source_url: https://www.hellofresh.com/recipes/szechuan-pork-green-bean-stir-fry-5df683de39b70a23332c458a

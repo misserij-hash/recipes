@@ -7,6 +7,8 @@ serves: 2
 tags: [Pork, Comfort, Dinner]
 key_ingredients: [pizza dough, Italian sausage, broccoli, cheddar]
 equipment: baking sheet; large pan,
+wine: "Montepulciano d’Abruzzo or Zinfandel"
+wine_note: "Juicy, medium-bodied red with enough fruit and spice for Italian sausage, sharp cheddar, and baked crust."
 image: images/sbccalzone.jpg
 source_label: Plated
 ---

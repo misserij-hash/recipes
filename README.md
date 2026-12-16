@@ -26,6 +26,8 @@ serves: 2-4
 tags: [Pasta, Quick]
 key_ingredients: [pasta, garlic, olive oil, lemon]
 equipment: 1 pot, 1 skillet
+wine: Vermentino or Pinot Grigio
+wine_note: Crisp Italian white that brightens garlic and lemon.
 image: images/my-new-dish.jpg
 source_label: NYT Cooking
 source_url: https://cooking.nytimes.com/...

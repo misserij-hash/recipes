@@ -7,6 +7,8 @@ serves: 2
 tags: [Beef, Dinner]
 key_ingredients: [red bell peppers, ground beef, pine nuts, raisins, mozzarella, balsamic arugula]
 equipment: large frying pan, baking sheet, aluminum, olive oil, salt and pepper
+wine: "Valpolicella Ripasso or Garnacha"
+wine_note: "Ripe, gently spiced red fruit bridges savory ground beef, sweet raisins, pine nuts, and balsamic glaze."
 image: images/stuffedpeppers.jpg
 source_label: Plated
 ---

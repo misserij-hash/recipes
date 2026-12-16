@@ -26,6 +26,10 @@
   --terracotta-ink: hsl(17, 56%, 38%);
   --terracotta-solid: hsl(17, 54%, 48%);
 
+  --wine-bg: hsl(350, 26%, 94%);
+  --wine-border: hsl(350, 22%, 84%);
+  --wine-ink: hsl(348, 38%, 34%);
+
   --gold-star: hsl(36, 82%, 48%);
   --pill-active-bg: hsl(24, 10%, 11%);
   --pill-active-ink: hsl(38, 42%, 97%);
@@ -70,6 +74,10 @@
   --terracotta-border: hsl(18, 28%, 30%);
   --terracotta-ink: hsl(19, 64%, 72%);
   --terracotta-solid: hsl(18, 56%, 54%);
+
+  --wine-bg: hsl(348, 18%, 16%);
+  --wine-border: hsl(348, 18%, 27%);
+  --wine-ink: hsl(348, 42%, 74%);
 
   --gold-star: hsl(40, 88%, 58%);
   --pill-active-bg: hsl(36, 24%, 93%);
@@ -841,22 +849,28 @@ a {
   font-size: 11.5px;
 }
 
-/* Equipment Bar */
+/* Equipment & Wine Pairing Callouts */
+.detail-callouts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
 .equipment-bar {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  padding: 11px 14px;
+  padding: 10px 14px;
   border-radius: var(--radius-md);
   background: var(--surface-subtle);
   border: 1px solid var(--hairline);
-  margin-bottom: 20px;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .equipment-label {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -866,6 +880,48 @@ a {
 
 .equipment-text {
   color: var(--ink);
+}
+
+.wine-card {
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  background: var(--wine-bg);
+  border: 1px solid var(--wine-border);
+}
+
+.wine-label-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--wine-ink);
+}
+
+.wine-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.wine-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.wine-note {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
 }
 
 /* Mobile Segmented Switcher (Hidden on wide desktop spread) */

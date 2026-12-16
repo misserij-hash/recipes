@@ -7,6 +7,8 @@ serves: 2
 tags: [Seafood, Salad, Light]
 key_ingredients: [bay scallops, creamy basil dressing, avocado, corn, grape tomatoes, croutons]
 equipment: 10” medium pan, blender/food processor, olive oil, salt and pepper
+wine: "Sancerre or Albariño"
+wine_note: "Crisp citrus and subtle herbal notes complement sweet seared scallops, creamy basil dressing, and avocado."
 image: images/searedscallopsalad.jpg
 source_label: Plated
 ---

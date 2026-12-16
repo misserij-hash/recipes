@@ -7,6 +7,8 @@ serves: 2
 tags: [Pasta, Vegetarian, Quick]
 key_ingredients: [rotini, roasted red peppers, artichokes, sun-dried tomatoes, pine nuts, spinach]
 equipment: 1 medium pans, 1 pot with lid, blender, olive oil
+wine: "Sauvignon Blanc or Grüner Veltliner"
+wine_note: "Zesty, herbal acidity handles tangy marinated artichokes and sweet roasted red peppers effortlessly."
 image: images/rotiniwithredpepper.jpg
 source_label: Plated
 ---

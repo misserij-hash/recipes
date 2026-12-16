@@ -7,6 +7,8 @@ serves: 2
 tags: [Seafood, Quick, Dinner]
 key_ingredients: [shrimp, toasted coconut, pineapple salsa, sriracha mayo, pickled shallot, tortillas]
 equipment: olive oil, salt, pepper, 10“ medium pan, aluminum foil, baking sheet
+wine: "Albariño or Crisp Pinot Gris"
+wine_note: "Bright, lime-kissed acidity refreshes the palate alongside sriracha heat, toasted coconut, and pineapple."
 image: images/spicycoconutshrimptostadas.jpg
 source_label: Plated
 ---

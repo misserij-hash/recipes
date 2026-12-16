@@ -7,6 +7,8 @@ serves: 4
 tags: [Pasta, Seafood, Dinner]
 key_ingredients: [shrimp, fettuccine, garlic, white wine, lemon, toasted panko, parsley]
 equipment: Pasta pot, wok/dutch oven
+wine: "Alto Adige Pinot Grigio or Muscadet"
+wine_note: "Zippy, lemony dry white that lifts the garlic-butter sauce and echoes the white wine in the pan."
 image: images/shrimpscampi.jpg
 source_label: Basically
 source_url: https://www.bonappetit.com/recipe/shrimp-scampi-pasta

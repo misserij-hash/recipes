@@ -5,6 +5,8 @@ category: "Curries, Stir-Fry & Bowls"
 time: 35
 tags: [Vegetarian, Bowls, Dinner]
 key_ingredients: [cauliflower, roasted chickpeas, carrots, cinnamon paprika, basmati rice, apricots]
+wine: "Chenin Blanc or Dry Provence Rosé"
+wine_note: "Vibrant orchard fruit and crisp acidity complement smoky cinnamon spices, apricots, and spicy crema."
 image: images/roastedcauliflower.jpg
 source_label: HelloFresh
 ---

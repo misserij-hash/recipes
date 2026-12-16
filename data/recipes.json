@@ -31,6 +31,8 @@
         "Parmesan"
       ],
       "equipment": "1 pot for pasta, 1 medium pan",
+      "wine": "Vermentino or Pinot Grigio",
+      "wineNote": "Crisp, saline Italian white that cuts the anchovy richness and cools the red pepper flakes.",
       "image": "images/spaghetti-w-anchovies-garlic-and-red-pepper.jpg",
       "sourceLabel": "NYT Cooking",
       "sourceUrl": "https://cooking.nytimes.com/recipes/12168-midnight-pasta-with-garlic-anchovy-capers-and-red-pepper",
@@ -90,6 +92,8 @@
         "thyme"
       ],
       "equipment": "2 8” medium pots (1 w/ lid); 10” medium pan",
+      "wine": "Oregon Pinot Noir or Barbera d’Alba",
+      "wineNote": "Bright acidity and earthy red fruit balance the creamy squash risotto and seared steak.",
       "image": "images/searedsteakwithrisotto.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
@@ -176,6 +180,8 @@
         "spinach"
       ],
       "equipment": "1 medium pans, 1 pot with lid, blender, olive oil",
+      "wine": "Sauvignon Blanc or Grüner Veltliner",
+      "wineNote": "Zesty, herbal acidity handles tangy marinated artichokes and sweet roasted red peppers effortlessly.",
       "image": "images/rotiniwithredpepper.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
@@ -257,6 +263,8 @@
         "Parmesan"
       ],
       "equipment": "Medium Pot for Pasta; 12” high-sided pan for veggies and sausage",
+      "wine": "Chianti Classico or Barbera d’Asti",
+      "wineNote": "Lively cherry acidity slices right through sweet Italian sausage and sage brown butter.",
       "image": "images/italiansausageorecchiette.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
@@ -341,6 +349,8 @@
         "sage"
       ],
       "equipment": "10“ medium pan, pasta pot, salt, pepper",
+      "wine": "Chablis (Unoaked Chardonnay) or Pinot Noir",
+      "wineNote": "Mineral-driven white cuts through heavy cream, while a silky Pinot echoes earthy mushrooms and sage.",
       "image": "images/creamy-mushroom-farfalle.jpg",
       "sourceLabel": "Vegetarian Gastronomy",
       "sourceUrl": "https://vegetariangastronomy.com",
@@ -414,6 +424,8 @@
         "white wine"
       ],
       "equipment": "olive oil, salt, pepper, 10“ large pot with lid, 8” medium pot",
+      "wine": "White Burgundy (Mâcon-Villages) or Soave Classico",
+      "wineNote": "Subtle creamy texture with crisp citrus acidity mirrors sweet corn, toasted hazelnuts, and burrata.",
       "image": "images/sweetcornrisottowithburrata.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
@@ -502,6 +514,8 @@
         "parsley"
       ],
       "equipment": "Pasta pot, wok/dutch oven",
+      "wine": "Alto Adige Pinot Grigio or Muscadet",
+      "wineNote": "Zippy, lemony dry white that lifts the garlic-butter sauce and echoes the white wine in the pan.",
       "image": "images/shrimpscampi.jpg",
       "sourceLabel": "Basically",
       "sourceUrl": "https://www.bonappetit.com/recipe/shrimp-scampi-pasta",
@@ -588,6 +602,8 @@
         "ginger"
       ],
       "equipment": "1 baking sheet; foil",
+      "wine": "Off-Dry Riesling or Dry Rosé",
+      "wineNote": "Juicy stone fruit and crisp acidity balance the sweet-savory honey and soy glaze.",
       "image": "images/honeysoychickenthighs.jpg",
       "sourceLabel": "She Wears Many Hats",
       "sourceUrl": "https://shewearsmanyhats.com/on-the-dark-side/",
@@ -642,6 +658,8 @@
         "Dijon"
       ],
       "equipment": "2 medium pans, 1 w/ lid",
+      "wine": "Côtes du Rhône or Syrah",
+      "wineNote": "Peppery, plush dark fruit stands up to seared beef, rich onion gravy, and melted Gruyère.",
       "image": "images/frenchonionsoupburgers.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
@@ -718,6 +736,8 @@
         "cheddar"
       ],
       "equipment": "baking sheet; large pan,",
+      "wine": "Montepulciano d’Abruzzo or Zinfandel",
+      "wineNote": "Juicy, medium-bodied red with enough fruit and spice for Italian sausage, sharp cheddar, and baked crust.",
       "image": "images/sbccalzone.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
@@ -788,6 +808,8 @@
         "croutons"
       ],
       "equipment": "10” medium pan, blender/food processor, olive oil, salt and pepper",
+      "wine": "Sancerre or Albariño",
+      "wineNote": "Crisp citrus and subtle herbal notes complement sweet seared scallops, creamy basil dressing, and avocado.",
       "image": "images/searedscallopsalad.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
@@ -876,6 +898,8 @@
         "balsamic arugula"
       ],
       "equipment": "large frying pan, baking sheet, aluminum, olive oil, salt and pepper",
+      "wine": "Valpolicella Ripasso or Garnacha",
+      "wineNote": "Ripe, gently spiced red fruit bridges savory ground beef, sweet raisins, pine nuts, and balsamic glaze.",
       "image": "images/stuffedpeppers.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
@@ -966,6 +990,8 @@
         "tortillas"
       ],
       "equipment": "olive oil, salt, pepper, 10“ medium pan, aluminum foil, baking sheet",
+      "wine": "Albariño or Crisp Pinot Gris",
+      "wineNote": "Bright, lime-kissed acidity refreshes the palate alongside sriracha heat, toasted coconut, and pineapple.",
       "image": "images/spicycoconutshrimptostadas.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
@@ -1053,6 +1079,8 @@
         "brioche"
       ],
       "equipment": "",
+      "wine": "Malbec or Cabernet Sauvignon",
+      "wineNote": "Bold dark berry fruit and firm structure stand up to cheddar-stuffed beef and sweet-tangy tomato onion jam.",
       "image": "images/juicylucyburger.jpg",
       "sourceLabel": "HelloFresh",
       "sourceUrl": "https://www.hellofresh.com/recipes/juicy-lucy-burger-5dfd02222719f6376847b7aa",
@@ -1134,6 +1162,8 @@
         "cashews"
       ],
       "equipment": "6”small pot w/ lid, 12” pan; 12” high-sided pan",
+      "wine": "Off-Dry Riesling or Gewürztraminer",
+      "wineNote": "Aromatic stone fruit and a hint of sweetness tame red curry heat and pair effortlessly with coconut milk.",
       "image": "images/thaieggplantcurry.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
@@ -1208,6 +1238,8 @@
         "jasmine rice"
       ],
       "equipment": "2 medium pans, 1 pot with lid, blender, canola oil",
+      "wine": "Chilled Beaujolais (Gamay) or Dry Lambrusco",
+      "wineNote": "Juicy, low-tannin red served slightly chilled handles both seared steak and spicy coconut curry.",
       "image": "images/thaisteakcurry.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
@@ -1301,6 +1333,8 @@
         "lime"
       ],
       "equipment": "1 smalish rice potw/ lid, 1 big pan, canola oil, salt and pepper",
+      "wine": "Off-Dry German Riesling or Sparkling Rosé",
+      "wineNote": "Crisp bubbles or bright limey acidity cool the sambal heat and lift the sweet-salty pork fried rice.",
       "image": "images/porknasigoreng.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
@@ -1391,6 +1425,8 @@
         "apricots"
       ],
       "equipment": "",
+      "wine": "Chenin Blanc or Dry Provence Rosé",
+      "wineNote": "Vibrant orchard fruit and crisp acidity complement smoky cinnamon spices, apricots, and spicy crema.",
       "image": "images/roastedcauliflower.jpg",
       "sourceLabel": "HelloFresh",
       "sourceUrl": "",
@@ -1481,6 +1517,8 @@
         "ginger rice"
       ],
       "equipment": "",
+      "wine": "Kabinett Riesling or Chilled Beaujolais (Gamay)",
+      "wineNote": "Low-tannin fruit and brisk acidity calm the Szechuan heat and match the sweet soy glaze and ginger.",
       "image": "images/szechuanpork.jpg",
       "sourceLabel": "HelloFresh",
       "sourceUrl": "https://www.hellofresh.com/recipes/szechuan-pork-green-bean-stir-fry-5df683de39b70a23332c458a",
@@ -1554,6 +1592,8 @@
         "onion"
       ],
       "equipment": "baking sheet; heavy skillet",
+      "wine": "",
+      "wineNote": "",
       "image": "images/jalapenochorizoqueso.jpg",
       "sourceLabel": "Chrissy Teigen’s ‘Cravings’",
       "sourceUrl": "",
@@ -1613,6 +1653,8 @@
         "pepper"
       ],
       "equipment": "1 baking sheet",
+      "wine": "",
+      "wineNote": "",
       "image": "images/crispysmashedpotatoes.jpg",
       "sourceLabel": "How Sweet Eats",
       "sourceUrl": "https://www.howsweeteats.com/2019/05/crispy-smashed-potatoes/",
@@ -1662,6 +1704,8 @@
         "pie crust"
       ],
       "equipment": "",
+      "wine": "",
+      "wineNote": "",
       "image": "images/chocolatecrackpie.jpg",
       "sourceLabel": "The Kitchen Is My Playground",
       "sourceUrl": "https://www.thekitchenismyplayground.com/2015/07/chocolate-crack-pie.html",
@@ -1708,6 +1752,8 @@
         "eggs"
       ],
       "equipment": "",
+      "wine": "",
+      "wineNote": "",
       "image": "images/bananabread.jpg",
       "sourceLabel": "Allrecipes",
       "sourceUrl": "https://www.allrecipes.com/recipe/20144/banana-banana-bread/",

@@ -7,6 +7,8 @@ serves: 2
 tags: [Risotto, Beef, Dinner]
 key_ingredients: [steak, butternut squash, arborio rice, white wine, spinach, thyme]
 equipment: 2 8” medium pots (1 w/ lid); 10” medium pan
+wine: "Oregon Pinot Noir or Barbera d’Alba"
+wine_note: "Bright acidity and earthy red fruit balance the creamy squash risotto and seared steak."
 image: images/searedsteakwithrisotto.jpg
 source_label: Plated
 ---

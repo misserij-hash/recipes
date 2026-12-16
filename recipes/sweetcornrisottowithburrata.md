@@ -7,6 +7,8 @@ serves: 2
 tags: [Risotto, Vegetarian, Dinner]
 key_ingredients: [sweet corn, burrata, arborio rice, toasted hazelnuts, tarragon, white wine]
 equipment: olive oil, salt, pepper, 10“ large pot with lid, 8” medium pot
+wine: "White Burgundy (Mâcon-Villages) or Soave Classico"
+wine_note: "Subtle creamy texture with crisp citrus acidity mirrors sweet corn, toasted hazelnuts, and burrata."
 image: images/sweetcornrisottowithburrata.jpg
 source_label: Plated
 ---

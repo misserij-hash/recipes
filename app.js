@@ -250,6 +250,8 @@
         r.title,
         r.category,
         r.equipment,
+        r.wine,
+        r.wineNote,
         r.sourceLabel,
         ...(r.tags || []),
         ...(r.keyIngredients || []),
@@ -622,10 +624,27 @@
           </div>
         </div>
 
-        ${recipe.equipment ? `
-          <div class="equipment-bar">
-            <span class="equipment-label">Equipment</span>
-            <span class="equipment-text">${esc(recipe.equipment)}</span>
+        ${(recipe.equipment || recipe.wine) ? `
+          <div class="detail-callouts">
+            ${recipe.equipment ? `
+              <div class="equipment-bar">
+                <span class="equipment-label">Equipment</span>
+                <span class="equipment-text">${esc(recipe.equipment)}</span>
+              </div>` : ''}
+            ${recipe.wine ? `
+              <aside class="wine-card" aria-label="Wine pairing">
+                <div class="wine-label-row">
+                  <svg class="wine-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 22h8"/>
+                    <path d="M12 15v7"/>
+                    <path d="M7 2h10l-1 7a4 4 0 0 1-8 0L7 2z"/>
+                    <path d="M7.6 7h8.8"/>
+                  </svg>
+                  <span>Wine Pairing</span>
+                </div>
+                <p class="wine-name">${esc(recipe.wine)}</p>
+                ${recipe.wineNote ? `<p class="wine-note">${esc(recipe.wineNote)}</p>` : ''}
+              </aside>` : ''}
           </div>` : ''}
 
         <div class="mobile-tabs" role="tablist" aria-label="Recipe sections">

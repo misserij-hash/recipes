@@ -7,6 +7,8 @@ serves: 2
 tags: [Asian, Curry, Beef]
 key_ingredients: [steak, red curry paste, coconut milk, bell pepper, peanuts, jasmine rice]
 equipment: 2 medium pans, 1 pot with lid, blender, canola oil
+wine: "Chilled Beaujolais (Gamay) or Dry Lambrusco"
+wine_note: "Juicy, low-tannin red served slightly chilled handles both seared steak and spicy coconut curry."
 image: images/thaisteakcurry.jpg
 source_label: Plated
 ---

@@ -7,6 +7,8 @@ serves: 2
 tags: [Beef, Burgers, Dinner]
 key_ingredients: [ground beef, caramelized onion, beef stock, gruyère, Dijon]
 equipment: 2 medium pans, 1 w/ lid
+wine: "Côtes du Rhône or Syrah"
+wine_note: "Peppery, plush dark fruit stands up to seared beef, rich onion gravy, and melted Gruyère."
 image: images/frenchonionsoupburgers.jpg
 source_label: Plated
 ---

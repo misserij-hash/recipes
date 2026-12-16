@@ -7,6 +7,8 @@ serves: 2-4
 tags: [Pasta, Seafood, Quick]
 key_ingredients: [spaghetti, anchovies, garlic, capers, red pepper flakes, Parmesan]
 equipment: 1 pot for pasta, 1 medium pan
+wine: "Vermentino or Pinot Grigio"
+wine_note: "Crisp, saline Italian white that cuts the anchovy richness and cools the red pepper flakes."
 image: images/spaghetti-w-anchovies-garlic-and-red-pepper.jpg
 source_label: NYT Cooking
 source_url: https://cooking.nytimes.com/recipes/12168-midnight-pasta-with-garlic-anchovy-capers-and-red-pepper

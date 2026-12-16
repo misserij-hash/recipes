@@ -7,6 +7,8 @@ serves: 3-4
 tags: [Pasta, Vegetarian, Dinner]
 key_ingredients: [farfalle, maitake/oyster mushrooms, heavy cream, peas, garlic, sage]
 equipment: 10“ medium pan, pasta pot, salt, pepper
+wine: "Chablis (Unoaked Chardonnay) or Pinot Noir"
+wine_note: "Mineral-driven white cuts through heavy cream, while a silky Pinot echoes earthy mushrooms and sage."
 image: images/creamy-mushroom-farfalle.jpg
 source_label: Vegetarian Gastronomy
 source_url: https://vegetariangastronomy.com

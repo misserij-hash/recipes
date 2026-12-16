@@ -7,6 +7,8 @@ serves: 4-6
 tags: [Chicken, Dinner, Easy]
 key_ingredients: [chicken thighs, soy sauce, honey, garlic, ginger]
 equipment: 1 baking sheet; foil
+wine: "Off-Dry Riesling or Dry Rosé"
+wine_note: "Juicy stone fruit and crisp acidity balance the sweet-savory honey and soy glaze."
 image: images/honeysoychickenthighs.jpg
 source_label: She Wears Many Hats
 source_url: https://shewearsmanyhats.com/on-the-dark-side/
