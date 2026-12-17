@@ -1,4 +1,4 @@
-const CACHE_NAME = 'recipe-index-v10';
+const CACHE_NAME = 'recipe-index-v11';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,10 +6,10 @@ const APP_SHELL = [
   './app.js',
   './manifest.json',
   './data/recipes.json',
-  './icons/favicon-64.png',
-  './icons/app-icon-180.png',
-  './icons/app-icon-192.png',
-  './icons/app-icon-512.png'
+  './icons/favicon-64.png?v=2',
+  './icons/app-icon-180.png?v=2',
+  './icons/app-icon-192.png?v=2',
+  './icons/app-icon-512.png?v=2'
 ];
 
 self.addEventListener('install', (event) => {
