@@ -1,5 +1,5 @@
 ---
-title: Seared Steak w/ Butternut Squash Risotto and Parmesan
+title: "Steak & Butternut Squash Risotto"
 order: 4
 category: "Pasta & Risotto"
 time: 45

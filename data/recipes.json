@@ -12,7 +12,7 @@
     {
       "slug": "spaghetti-w-anchovies-garlic-and-red-pepper",
       "order": 1,
-      "title": "Spaghetti w/ Anchovies, Garlic, and Red Pepper",
+      "title": "Anchovy, Garlic & Chili Spaghetti",
       "category": "Pasta & Risotto",
       "timeMinutes": 20,
       "timeLabel": "20m",
@@ -73,7 +73,7 @@
     {
       "slug": "searedsteakwithrisotto",
       "order": 4,
-      "title": "Seared Steak w/ Butternut Squash Risotto and Parmesan",
+      "title": "Steak & Butternut Squash Risotto",
       "category": "Pasta & Risotto",
       "timeMinutes": 45,
       "timeLabel": "45m",
@@ -161,7 +161,7 @@
     {
       "slug": "rotiniwithredpepper",
       "order": 5,
-      "title": "Rotini with Red Pepper Pesto and Artichokes",
+      "title": "Red Pepper Pesto Rotini",
       "category": "Pasta & Risotto",
       "timeMinutes": 20,
       "timeLabel": "20m",
@@ -244,7 +244,7 @@
     {
       "slug": "italiansausageorecchiette",
       "order": 6,
-      "title": "Orecchiette and Italian Sausage with Summer Squash and Sage Brown Butter",
+      "title": "Sausage & Squash Orecchiette",
       "category": "Pasta & Risotto",
       "timeMinutes": 25,
       "timeLabel": "25m",
@@ -789,7 +789,7 @@
     {
       "slug": "searedscallopsalad",
       "order": 12,
-      "title": "Seared Scallop Salad with croutons and creamy basil dressing",
+      "title": "Seared Scallop & Basil Salad",
       "category": "Mains, Burgers & Seafood",
       "timeMinutes": 25,
       "timeLabel": "25m",
@@ -880,7 +880,7 @@
     {
       "slug": "stuffedpeppers",
       "order": 13,
-      "title": "Stuffed Peppers with pine nuts and raisins",
+      "title": "Stuffed Peppers w/ Pine Nuts",
       "category": "Mains, Burgers & Seafood",
       "timeMinutes": 30,
       "timeLabel": "30m",
@@ -1061,11 +1061,11 @@
     {
       "slug": "juicylucyburger",
       "order": 20,
-      "title": "Juicy Lucy Burger w/ Tomato Onion Jam & Potato Wedges",
+      "title": "Juicy Lucy Burger & Wedges",
       "category": "Mains, Burgers & Seafood",
       "timeMinutes": 40,
       "timeLabel": "40m",
-      "serves": "",
+      "serves": "2",
       "tags": [
         "Beef",
         "Burgers",
@@ -1091,7 +1091,7 @@
         "1 red onion",
         "1 roma tomato",
         "5 tablespoons balsamic vinegar",
-        "1 oz ground beef",
+        "10 oz ground beef",
         "1/2 cup cheddar cheese",
         "2 brioche buns",
         "2 tablespoons mayonnaise",
@@ -1195,31 +1195,44 @@
         {
           "heading": "Prep Ingredients",
           "steps": [
-            "While rice cooks, half beel pepper lengthwise, discarding seeds and stem. Cut into 1/4 strips.",
+            "While rice cooks, halve bell pepper lengthwise, discarding seeds and stem. Cut into 1/4 inch strips.",
             "Quarter eggplants lengthwise and cut crosswise into 1/4 inch pieces.",
-            "Roughly chop of tear basil leaves, discarding stems.",
-            "Roughly chop cashews",
-            "Peel shallow and thinly slice into rings"
+            "Roughly chop or tear basil leaves, discarding stems.",
+            "Roughly chop cashews.",
+            "Peel shallot and thinly slice into rings."
           ]
         },
         {
           "heading": "Saute Eggplant",
           "steps": [
-            "Heat 2 tablespoons canola oil in a large pan over medium-high heat",
-            "When oil is shimmering, add eggplant and saute until tender, 8-10 minutes",
-            "Season w/ salt and pepper; remove pan from heat",
-            "Meanwhile, in a small bowl, whisk curry paste, soy sauce, honey, and coconut milk"
+            "Heat 2 tablespoons canola oil in a large pan over medium-high heat.",
+            "When oil is shimmering, add eggplant and saute until tender, 8-10 minutes.",
+            "Season w/ salt and pepper; transfer eggplant to a plate.",
+            "Meanwhile, in a small bowl, whisk curry paste, soy sauce, honey, and coconut milk."
+          ]
+        },
+        {
+          "heading": "Simmer Curry",
+          "steps": [
+            "Return pan to medium-high heat with 1 tablespoon canola oil. Add bell pepper, shallot, and sugar snap peas and saute until crisp-tender, 3-4 minutes.",
+            "Return sautéed eggplant to the pan and pour in the whisked curry sauce.",
+            "Bring to a boil, then reduce heat to medium and simmer until sauce is slightly thickened and veggies are glossy, 4-5 minutes. Season with salt and pepper to taste."
+          ]
+        },
+        {
+          "heading": "Plate",
+          "steps": [
+            "Remove ginger knob from rice and divide ginger rice between bowls.",
+            "Spoon eggplant curry over rice and garnish with torn basil and chopped cashews."
           ]
         }
       ],
-      "notes": [
-        "Migration note: the original jmisseri.com page accidentally had calzone baking steps pasted at the end after whisking the curry sauce. Finish by sautéing the bell pepper, shallot, and snap peas, tossing back with the eggplant and whisked curry sauce to simmer until thickened, and serving over the ginger rice with basil and cashews."
-      ]
+      "notes": []
     },
     {
       "slug": "thaisteakcurry",
       "order": 10,
-      "title": "Thai Steak Curry w/ Peanuts, Bell Pepper, and Scallions",
+      "title": "Thai Steak & Peanut Curry",
       "category": "Curries, Stir-Fry & Bowls",
       "timeMinutes": 40,
       "timeLabel": "40m",
@@ -1313,7 +1326,7 @@
     {
       "slug": "porknasigoreng",
       "order": 11,
-      "title": "Pork Nasi Goreng w/ Spicy Cucumber and Lime",
+      "title": "Pork Nasi Goreng",
       "category": "Curries, Stir-Fry & Bowls",
       "timeMinutes": 40,
       "timeLabel": "40m",
@@ -1406,7 +1419,7 @@
     {
       "slug": "roastedcauliflower",
       "order": 19,
-      "title": "Roasted Cauliflower & Smoky Cinnamon Spices",
+      "title": "Spiced Roasted Cauliflower Bowl",
       "category": "Curries, Stir-Fry & Bowls",
       "timeMinutes": 35,
       "timeLabel": "35m",
@@ -1498,7 +1511,7 @@
     {
       "slug": "szechuanpork",
       "order": 21,
-      "title": "Szechuan Pork & Stringbean Stir-Fry",
+      "title": "Szechuan Pork Stir-Fry",
       "category": "Curries, Stir-Fry & Bowls",
       "timeMinutes": 30,
       "timeLabel": "30m",
@@ -1574,7 +1587,7 @@
     {
       "slug": "jalapenochorizoqueso",
       "order": 16,
-      "title": "Roasted Jalapeno and Chorizo Queso",
+      "title": "Jalapeño & Chorizo Queso",
       "category": "Sides & Snacks",
       "timeMinutes": 40,
       "timeLabel": "40m",

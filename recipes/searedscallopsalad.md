@@ -1,5 +1,5 @@
 ---
-title: Seared Scallop Salad with croutons and creamy basil dressing
+title: "Seared Scallop & Basil Salad"
 order: 12
 category: "Mains, Burgers & Seafood"
 time: 25

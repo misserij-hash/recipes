@@ -1,5 +1,5 @@
 ---
-title: Roasted Jalapeno and Chorizo Queso
+title: "Jalapeño & Chorizo Queso"
 order: 16
 category: "Sides & Snacks"
 time: 40

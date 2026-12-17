@@ -1,5 +1,5 @@
 ---
-title: Rotini with Red Pepper Pesto and Artichokes
+title: Red Pepper Pesto Rotini
 order: 5
 category: "Pasta & Risotto"
 time: 20

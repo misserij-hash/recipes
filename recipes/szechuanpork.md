@@ -1,5 +1,5 @@
 ---
-title: "Szechuan Pork & Stringbean Stir-Fry"
+title: Szechuan Pork Stir-Fry
 order: 21
 category: "Curries, Stir-Fry & Bowls"
 time: 30

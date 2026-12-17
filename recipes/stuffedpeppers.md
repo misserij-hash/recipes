@@ -1,5 +1,5 @@
 ---
-title: Stuffed Peppers with pine nuts and raisins
+title: Stuffed Peppers w/ Pine Nuts
 order: 13
 category: "Mains, Burgers & Seafood"
 time: 30

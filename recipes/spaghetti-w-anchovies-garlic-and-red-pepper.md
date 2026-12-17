@@ -1,5 +1,5 @@
 ---
-title: Spaghetti w/ Anchovies, Garlic, and Red Pepper
+title: "Anchovy, Garlic & Chili Spaghetti"
 order: 1
 category: "Pasta & Risotto"
 time: 20

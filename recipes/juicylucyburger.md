@@ -1,8 +1,9 @@
 ---
-title: "Juicy Lucy Burger w/ Tomato Onion Jam & Potato Wedges"
+title: "Juicy Lucy Burger & Wedges"
 order: 20
 category: "Mains, Burgers & Seafood"
 time: 40
+serves: 2
 tags: [Beef, Burgers, Dinner]
 key_ingredients: [cheddar-stuffed beef, tomato onion jam, garlic mayo, potato wedges, brioche]
 wine: "Malbec or Cabernet Sauvignon"
@@ -19,7 +20,7 @@ source_url: https://www.hellofresh.com/recipes/juicy-lucy-burger-5dfd02222719f63
 - 1 red onion
 - 1 roma tomato
 - 5 tablespoons balsamic vinegar
-- 1 oz ground beef
+- 10 oz ground beef
 - 1/2 cup cheddar cheese
 - 2 brioche buns
 - 2 tablespoons mayonnaise

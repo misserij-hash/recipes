@@ -361,15 +361,17 @@ a {
   color: var(--ink);
 }
 
-/* Scrollable Filter Pills on mobile, wrapped cleanly on desktop */
+/* Scrollable Filter Pills on mobile with soft right fade, wrapped cleanly on desktop */
 .filter-strip {
   display: flex;
   align-items: center;
   gap: 6px;
   overflow-x: auto;
-  padding: 2px 1px;
+  padding: 2px 26px 2px 1px;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 84%, transparent 100%);
 }
 
 .filter-strip::-webkit-scrollbar {
@@ -380,6 +382,9 @@ a {
   .filter-strip {
     flex-wrap: wrap;
     overflow-x: visible;
+    padding: 2px 1px;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
@@ -1367,7 +1372,7 @@ a {
   left: 50%;
   bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
-  z-index: 70;
+  z-index: 80;
   padding: 10px 16px;
   border-radius: var(--radius-pill);
   background: var(--ink);
@@ -1381,3 +1386,437 @@ a {
 .toast[hidden] {
   display: none;
 }
+
+body.has-timers {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+body.has-timers .toast {
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ==========================================================================
+   Header Grocery List Button & Index Sort Toolbar
+   ========================================================================== */
+
+.grocery-header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  min-height: 34px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.grocery-header-btn:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.grocery-header-btn.has-items {
+  background: var(--equip-bg);
+  border-color: var(--equip-border);
+  color: var(--equip-ink);
+}
+
+.grocery-count-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--equip-ink);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .grocery-count-dot {
+  color: hsl(208, 34%, 11%);
+}
+
+@media (max-width: 400px) {
+  .brand-title {
+    font-size: 1.38rem;
+  }
+
+  .surprise-btn,
+  .grocery-header-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .surprise-label-extra {
+    display: none;
+  }
+}
+
+.index-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 2px 0;
+}
+
+.index-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  min-width: 0;
+}
+
+.sort-toggle {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline);
+  background: var(--surface-subtle);
+  flex-shrink: 0;
+}
+
+.sort-btn {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.sort-btn.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.quickest-list {
+  margin-top: 8px;
+}
+
+.row-cat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.row-cat-dot[data-cat="pasta"] { background: var(--cat-pasta); }
+.row-cat-dot[data-cat="mains"] { background: var(--cat-mains); }
+.row-cat-dot[data-cat="curry"] { background: var(--cat-curry); }
+.row-cat-dot[data-cat="sides"] { background: var(--cat-sides); }
+.row-cat-dot[data-cat="sweets"] { background: var(--cat-sweets); }
+
+.site-footer {
+  justify-content: center;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Grocery List CTA (Recipe Detail) & Grocery List View (#/grocery)
+   ========================================================================== */
+
+.grocery-cta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  font-size: 12.5px;
+  transition: all 0.15s ease;
+}
+
+.grocery-cta-bar.is-added {
+  background: var(--sage-bg);
+  border-color: var(--sage-border);
+  color: var(--sage-ink);
+}
+
+.grocery-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 12.5px;
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+.grocery-cta-bar.is-added .grocery-cta-btn {
+  color: var(--sage-ink);
+}
+
+.grocery-cta-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.grocery-cta-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sage-ink);
+  text-decoration: underline;
+}
+
+.grocery-cta-remove {
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-decoration: underline;
+}
+
+.grocery-wrap {
+  max-width: var(--max-index);
+  margin: 0 auto;
+  padding: 18px 16px 72px;
+}
+
+@media (min-width: 640px) {
+  .grocery-wrap {
+    padding: 28px 28px 84px;
+  }
+}
+
+.grocery-header {
+  margin-bottom: 16px;
+}
+
+.grocery-sub {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.grocery-recipe-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+.grocery-recipe-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--equip-border);
+  background: var(--equip-bg);
+  color: var(--equip-ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.grocery-recipe-chip a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.grocery-recipe-chip a:hover {
+  text-decoration: underline;
+}
+
+.grocery-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: var(--equip-ink);
+  font-size: 12px;
+}
+
+.grocery-chip-remove:hover {
+  background: hsla(0, 0%, 0%, 0.08);
+}
+
+.grocery-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.grocery-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+  border-bottom: 1.5px solid var(--hairline-strong);
+}
+
+.grocery-group-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.grocery-group-title:hover {
+  text-decoration: underline;
+}
+
+.grocery-group-scale {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Inline Step Timer Chips & Floating Countdown Dock
+   ========================================================================== */
+
+.inline-timer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  margin: 0 1px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--amber-border);
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  vertical-align: baseline;
+  transition: transform 0.12s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.inline-timer-chip:hover {
+  background: var(--amber-solid);
+  border-color: var(--amber-solid);
+  color: #fff;
+}
+
+.inline-timer-chip:active {
+  transform: scale(0.95);
+}
+
+.timer-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 520px);
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timer-dock[hidden] {
+  display: none;
+}
+
+.timer-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1.5px solid var(--amber-border);
+  box-shadow: var(--shadow-lg);
+}
+
+.timer-card.is-done {
+  background: var(--terracotta-bg);
+  border-color: var(--terracotta-solid);
+  animation: timer-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes timer-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 hsla(11, 88%, 54%, 0.35), var(--shadow-lg); }
+  50% { box-shadow: 0 0 0 6px hsla(11, 88%, 54%, 0), var(--shadow-lg); }
+}
+
+.timer-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.timer-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timer-readout {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-card.is-done .timer-readout {
+  color: var(--terracotta-ink);
+}
+
+.timer-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.timer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.12s ease;
+}
+
+.timer-btn:hover {
+  background: var(--surface-hover);
+}
+
+.timer-btn.is-primary {
+  background: var(--terracotta-solid);
+  border-color: var(--terracotta-solid);
+  color: #fff;
+}
+

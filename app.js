@@ -1,12 +1,13 @@
 (() => {
   'use strict';
 
-  const GITHUB_REPO = 'misserij-hash/recipes';
   const STORAGE_KEYS = {
     favorites: 'recipe-index:favorites:v1',
     checks: 'recipe-index:checks:v1',
     steps: 'recipe-index:steps:v1',
     collapsed: 'recipe-index:collapsed:v1',
+    grocery: 'recipe-index:grocery:v1',
+    sort: 'recipe-index:sort:v1',
     theme: 'recipe-index-theme'
   };
 
@@ -29,6 +30,8 @@
     categories: [],
     query: '',
     filter: 'All',
+    sortMode: 'grouped', // 'grouped' | 'quickest'
+    view: 'index',       // 'index' | 'recipe' | 'grocery'
     activeSlug: null,
     mobileTab: 'ingredients',
     scale: 1,
@@ -37,11 +40,15 @@
     collapsedCategories: new Set(),
     checkedIngredients: {},
     doneSteps: {},
+    grocery: { items: [], checked: {} },
+    timers: [],
     keepAwake: false,
     wakeLock: null
   };
 
   let toastTimer = null;
+  let timerInterval = null;
+  let nextTimerId = 1;
 
   /* ---------------- Storage Helpers ---------------- */
 
@@ -61,6 +68,19 @@
     try {
       const steps = JSON.parse(localStorage.getItem(STORAGE_KEYS.steps) || '{}');
       if (steps && typeof steps === 'object') state.doneSteps = steps;
+    } catch (_) {}
+    try {
+      const g = JSON.parse(localStorage.getItem(STORAGE_KEYS.grocery) || '{}');
+      if (g && Array.isArray(g.items)) {
+        state.grocery = {
+          items: g.items.filter((x) => x && typeof x.slug === 'string'),
+          checked: g.checked && typeof g.checked === 'object' ? g.checked : {}
+        };
+      }
+    } catch (_) {}
+    try {
+      const sort = localStorage.getItem(STORAGE_KEYS.sort);
+      if (sort === 'grouped' || sort === 'quickest') state.sortMode = sort;
     } catch (_) {}
   }
 
@@ -88,7 +108,19 @@
     } catch (_) {}
   }
 
-  /* ---------------- Text & Fraction Utilities ---------------- */
+  function saveGrocery() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.grocery, JSON.stringify(state.grocery));
+    } catch (_) {}
+  }
+
+  function saveSort() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.sort, state.sortMode);
+    } catch (_) {}
+  }
+
+  /* ---------------- Text, Fraction & Step Formatting ---------------- */
 
   function esc(str) {
     return String(str || '')
@@ -107,7 +139,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       el.hidden = true;
-    }, 2300);
+    }, 2400);
   }
 
   function parseNumberToken(token) {
@@ -122,7 +154,6 @@
 
   function formatNumber(val) {
     if (!Number.isFinite(val) || val <= 0) return '';
-    // Snap cleanly to common culinary fractions (1/8, 1/4, 1/3, 1/2, 2/3, 3/4)
     const whole = Math.floor(val + 1e-6);
     const rem = val - whole;
     const fractions = [
@@ -158,7 +189,6 @@
   }
 
   function formatInlineMarkup(raw) {
-    // 1. Protect markdown links [text](url)
     const linkTokens = [];
     let text = String(raw || '').replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, (_, label, url) => {
       const idx = linkTokens.length;
@@ -167,18 +197,60 @@
     });
 
     text = esc(text);
-
-    // 2. Softly emphasize inline personal notes in {braces} or [brackets]
     text = text.replace(/(\{[^}]+\}|\[[^\]]+\])/g, '<span class="inline-note">$1</span>');
-
-    // 3. Restore links
     text = text.replace(/@@LINK_(\d+)@@/g, (_, idx) => linkTokens[Number(idx)] || '');
     return text;
   }
 
+  function formatStepHtml(raw, sectionHeading) {
+    const baseHtml = formatInlineMarkup(raw);
+    const durationRe = /(~?\d+(?:\.\d+)?)(?:\s*(?:-|–|to)\s*(\d+(?:\.\d+)?))?\s*(?:ish\s*)?(minutes?|mins?|min|seconds?|secs?|sec|hours?|hrs?|hr)\b/gi;
+    // Only process text chunks outside HTML tags
+    return baseHtml
+      .split(/(<[^>]+>)/g)
+      .map((part) => {
+        if (part.startsWith('<')) return part;
+        return part.replace(durationRe, (fullMatch, lowStr, highStr, unitStr) => {
+          const low = parseFloat(lowStr.replace('~', ''));
+          if (!Number.isFinite(low) || low <= 0) return fullMatch;
+          const unit = unitStr.toLowerCase();
+          let multiplier = 60;
+          if (unit.startsWith('sec')) multiplier = 1;
+          else if (unit.startsWith('h')) multiplier = 3600;
+          const secs = Math.round(low * multiplier);
+          if (secs < 10 || secs > 4 * 3600) return fullMatch;
+          const labelPrefix = sectionHeading ? `${sectionHeading} · ` : '';
+          const cleanDisplay = fullMatch.replace(/(\d)(min|sec|hr)/i, '$1 $2');
+          const timerLabel = `${labelPrefix}${cleanDisplay}`;
+          return `<button type="button" class="inline-timer-chip" data-start-timer-sec="${secs}" data-start-timer-label="${esc(timerLabel)}" title="Start ${esc(cleanDisplay)} timer">⏱ ${cleanDisplay}</button>`;
+        });
+      })
+      .join('');
+  }
+
+  function formatIngredientPlain(raw, scale) {
+    const str = String(raw || '').trim().replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+    const leadingRange = str.match(/^(\d+(?:\.\d+)?)\s*(or|-|–)\s*(\d+(?:\.\d+)?)\b(.*)$/i);
+    if (leadingRange) {
+      const a = parseFloat(leadingRange[1]);
+      const b = parseFloat(leadingRange[3]);
+      const lead = scale === 1
+        ? `${leadingRange[1]} ${leadingRange[2]} ${leadingRange[3]}`
+        : `${formatNumber(a * scale)} ${leadingRange[2]} ${formatNumber(b * scale)}`;
+      return `${lead}${leadingRange[4]}`;
+    }
+    const m = str.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)(\s*(?:lb|lbs|oz\.?|cups?|tbsp\.?|tsp\.?|tablespoons?|teaspoons?|cloves?|cans?|ears?|jars?|sprigs?|slices?|packets?|fillets?|heads?|sticks?|thumb)\b\.?)?(.*)$/i);
+    if (!m) return str;
+    const baseVal = parseNumberToken(m[1]);
+    if (baseVal === null) return str;
+    const qtyDisplay = scale === 1 ? formatNumber(baseVal) : formatNumber(baseVal * scale);
+    const unitClean = (m[2] || '').trim();
+    const qtyUnit = unitClean ? `${qtyDisplay} ${unitClean}` : qtyDisplay;
+    return `${qtyUnit}${m[3] || ''}`;
+  }
+
   function formatIngredientHtml(raw, scale) {
     const str = String(raw || '').trim();
-    // Skip scaling when leading pattern is "3 or 4 ..." or "1 (4 oz.) ..."
     const leadingRange = str.match(/^(\d+(?:\.\d+)?)\s*(or|-|–)\s*(\d+(?:\.\d+)?)\b(.*)$/i);
     if (leadingRange) {
       const a = parseFloat(leadingRange[1]);
@@ -189,11 +261,8 @@
       return `<span class="qty-strong">${esc(lead)}</span>${formatInlineMarkup(leadingRange[4])}`;
     }
 
-    // Match leading mixed fraction, fraction, or decimal (e.g. "1 1/2", "3/4", "10", "4.5")
     const m = str.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)(\s*(?:lb|lbs|oz\.?|cups?|tbsp\.?|tsp\.?|tablespoons?|teaspoons?|cloves?|cans?|ears?|jars?|sprigs?|slices?|packets?|fillets?|heads?|sticks?|thumb)\b\.?)?(.*)$/i);
-    if (!m) {
-      return formatInlineMarkup(str);
-    }
+    if (!m) return formatInlineMarkup(str);
 
     const baseVal = parseNumberToken(m[1]);
     if (baseVal === null) return formatInlineMarkup(str);
@@ -219,13 +288,267 @@
     return `Serves ${serves} (${scale}×)`;
   }
 
-  function primaryTagInfo(recipe) {
-    const tags = recipe.tags || [];
-    const pick = tags.find((t) => !['Dinner'].includes(t)) || tags[0] || '';
-    let tone = 'tone-neutral';
-    if (['Quick', 'Easy', 'Vegetarian', 'Salad', 'Light'].includes(pick)) tone = 'tone-sage';
-    else if (['Pasta', 'Risotto', 'Curry', 'Burgers', 'Baking', 'Asian'].includes(pick)) tone = 'tone-terra';
-    return { label: pick, tone };
+  function categoryKey(name) {
+    const low = String(name || '').toLowerCase();
+    if (low.includes('pasta')) return 'pasta';
+    if (low.includes('main')) return 'mains';
+    if (low.includes('curr')) return 'curry';
+    if (low.includes('side')) return 'sides';
+    if (low.includes('bak') || low.includes('sweet')) return 'sweets';
+    return 'pasta';
+  }
+
+  /* ---------------- Cooking Timers Engine ---------------- */
+
+  function formatCountdown(secs) {
+    const s = Math.max(0, Math.ceil(secs));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const rem = s % 60;
+    const mm = String(mins).padStart(2, '0');
+    const ss = String(rem).padStart(2, '0');
+    return hrs > 0 ? `${hrs}:${mm}:${ss}` : `${mm}:${ss}`;
+  }
+
+  function playChime() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = [523.25, 659.25, 783.99]; // C5 -> E5 -> G5
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        const t = ctx.currentTime + i * 0.16;
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(0.18, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.45);
+      });
+    } catch (_) {}
+    try {
+      if (navigator.vibrate) navigator.vibrate([180, 100, 180]);
+    } catch (_) {}
+  }
+
+  function startTimer(seconds, label) {
+    if (state.timers.length >= 3) {
+      state.timers.shift();
+    }
+    const id = nextTimerId++;
+    state.timers.push({
+      id,
+      label: label || 'Kitchen Timer',
+      totalSeconds: seconds,
+      remainingSeconds: seconds,
+      endAt: Date.now() + seconds * 1000,
+      running: true,
+      done: false
+    });
+    ensureTimerLoop();
+    renderTimers();
+    showToast(`Timer started · ${formatCountdown(seconds)}`);
+  }
+
+  function ensureTimerLoop() {
+    if (timerInterval) return;
+    timerInterval = setInterval(() => {
+      if (!state.timers.length) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        return;
+      }
+      const now = Date.now();
+      let changed = false;
+      for (const t of state.timers) {
+        if (!t.running || t.done) continue;
+        const left = Math.max(0, Math.ceil((t.endAt - now) / 1000));
+        if (left !== t.remainingSeconds) {
+          t.remainingSeconds = left;
+          changed = true;
+        }
+        if (left <= 0) {
+          t.remainingSeconds = 0;
+          t.running = false;
+          t.done = true;
+          changed = true;
+          playChime();
+          showToast(`Timer done: ${t.label}`);
+        }
+      }
+      if (changed) renderTimers();
+    }, 350);
+  }
+
+  function toggleTimerRunning(id) {
+    const t = state.timers.find((x) => x.id === id);
+    if (!t) return;
+    if (t.done) {
+      t.remainingSeconds = t.totalSeconds;
+      t.done = false;
+      t.running = true;
+      t.endAt = Date.now() + t.remainingSeconds * 1000;
+    } else if (t.running) {
+      t.remainingSeconds = Math.max(0, Math.ceil((t.endAt - Date.now()) / 1000));
+      t.running = false;
+    } else {
+      t.running = true;
+      t.endAt = Date.now() + t.remainingSeconds * 1000;
+    }
+    ensureTimerLoop();
+    renderTimers();
+  }
+
+  function addMinuteToTimer(id) {
+    const t = state.timers.find((x) => x.id === id);
+    if (!t) return;
+    t.done = false;
+    t.remainingSeconds += 60;
+    t.totalSeconds = Math.max(t.totalSeconds, t.remainingSeconds);
+    if (t.running) {
+      t.endAt = Date.now() + t.remainingSeconds * 1000;
+    }
+    ensureTimerLoop();
+    renderTimers();
+  }
+
+  function resetTimer(id) {
+    const t = state.timers.find((x) => x.id === id);
+    if (!t) return;
+    t.done = false;
+    t.running = false;
+    t.remainingSeconds = t.totalSeconds;
+    renderTimers();
+  }
+
+  function dismissTimer(id) {
+    state.timers = state.timers.filter((x) => x.id !== id);
+    if (!state.timers.length && timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    renderTimers();
+  }
+
+  function renderTimers() {
+    const dock = document.getElementById('timer-dock');
+    if (!dock) return;
+    if (!state.timers.length) {
+      dock.hidden = true;
+      dock.innerHTML = '';
+      document.body.classList.remove('has-timers');
+      return;
+    }
+    document.body.classList.add('has-timers');
+    dock.hidden = false;
+    dock.innerHTML = state.timers
+      .map((t) => `
+        <div class="timer-card ${t.done ? 'is-done' : ''}" data-timer-id="${t.id}">
+          <div class="timer-info">
+            <div class="timer-label">${esc(t.label)}</div>
+            <div class="timer-readout">${t.done ? 'Done!' : formatCountdown(t.remainingSeconds)}</div>
+          </div>
+          <div class="timer-controls">
+            <button type="button" class="timer-btn is-primary" data-timer-toggle="${t.id}" aria-label="${t.running ? 'Pause timer' : 'Start timer'}">
+              ${t.done ? '↺' : t.running ? '⏸' : '▶'}
+            </button>
+            <button type="button" class="timer-btn" data-timer-add="${t.id}" aria-label="Add 1 minute">+1m</button>
+            ${!t.done ? `<button type="button" class="timer-btn" data-timer-reset="${t.id}" aria-label="Reset timer">↺</button>` : ''}
+            <button type="button" class="timer-btn" data-timer-dismiss="${t.id}" aria-label="Dismiss timer">✕</button>
+          </div>
+        </div>
+      `)
+      .join('');
+
+    dock.querySelectorAll('[data-timer-toggle]').forEach((b) => {
+      b.addEventListener('click', () => toggleTimerRunning(Number(b.dataset.timerToggle)));
+    });
+    dock.querySelectorAll('[data-timer-add]').forEach((b) => {
+      b.addEventListener('click', () => addMinuteToTimer(Number(b.dataset.timerAdd)));
+    });
+    dock.querySelectorAll('[data-timer-reset]').forEach((b) => {
+      b.addEventListener('click', () => resetTimer(Number(b.dataset.timerReset)));
+    });
+    dock.querySelectorAll('[data-timer-dismiss]').forEach((b) => {
+      b.addEventListener('click', () => dismissTimer(Number(b.dataset.timerDismiss)));
+    });
+  }
+
+  /* ---------------- Grocery List Helpers ---------------- */
+
+  function getGroceryEntry(slug) {
+    return state.grocery.items.find((x) => x.slug === slug) || null;
+  }
+
+  function addOrUpdateGrocery(slug, scale) {
+    const existing = getGroceryEntry(slug);
+    if (existing) {
+      existing.scale = scale;
+      showToast(`Updated Grocery List (${scale}×)`);
+    } else {
+      state.grocery.items.push({ slug, scale });
+      showToast('Added to Grocery List');
+    }
+    saveGrocery();
+    render();
+  }
+
+  function removeFromGrocery(slug) {
+    state.grocery.items = state.grocery.items.filter((x) => x.slug !== slug);
+    Object.keys(state.grocery.checked).forEach((k) => {
+      if (k.startsWith(`${slug}:`)) delete state.grocery.checked[k];
+    });
+    saveGrocery();
+    showToast('Removed from Grocery List');
+    render();
+  }
+
+  function toggleGroceryItemCheck(slug, idx) {
+    const key = `${slug}:${idx}`;
+    state.grocery.checked[key] = !state.grocery.checked[key];
+    saveGrocery();
+    render();
+  }
+
+  function clearCheckedGrocery() {
+    state.grocery.checked = {};
+    saveGrocery();
+    render();
+  }
+
+  function clearAllGrocery() {
+    state.grocery = { items: [], checked: {} };
+    saveGrocery();
+    showToast('Grocery list cleared');
+    render();
+  }
+
+  async function copyGroceryListText() {
+    const lines = [];
+    for (const entry of state.grocery.items) {
+      const recipe = state.recipes.find((r) => r.slug === entry.slug);
+      if (!recipe) continue;
+      const scaleTag = entry.scale !== 1 ? ` (${entry.scale}×)` : '';
+      lines.push(`${recipe.title}${scaleTag}`);
+      (recipe.ingredients || []).forEach((ing, idx) => {
+        const done = !!state.grocery.checked[`${entry.slug}:${idx}`];
+        lines.push(`${done ? '[x]' : '[ ]'} ${formatIngredientPlain(ing, entry.scale)}`);
+      });
+      lines.push('');
+    }
+    const text = lines.join('\n').trim();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Grocery list copied');
+    } catch (_) {
+      showToast('Could not access clipboard');
+    }
   }
 
   /* ---------------- Filtering & Routing ---------------- */
@@ -264,10 +587,21 @@
     });
   }
 
-  function parseHash() {
+  function applyRouteFromHash() {
     const h = window.location.hash || '';
+    if (h === '#/grocery') {
+      state.view = 'grocery';
+      state.activeSlug = null;
+      return;
+    }
     const m = h.match(/^#\/recipe\/([^/?#]+)/);
-    return m ? decodeURIComponent(m[1]) : null;
+    if (m) {
+      state.view = 'recipe';
+      state.activeSlug = decodeURIComponent(m[1]);
+      return;
+    }
+    state.view = 'index';
+    state.activeSlug = null;
   }
 
   function navigateToRecipe(slug, { surprise = false } = {}) {
@@ -278,7 +612,21 @@
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;
     } else {
+      state.view = 'recipe';
       state.activeSlug = slug;
+      render();
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function navigateToGrocery() {
+    state.surpriseActive = false;
+    releaseWakeLock();
+    if (window.location.hash !== '#/grocery') {
+      window.location.hash = '#/grocery';
+    } else {
+      state.view = 'grocery';
+      state.activeSlug = null;
       render();
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -290,6 +638,7 @@
     if (window.location.hash) {
       history.pushState(null, '', window.location.pathname + window.location.search);
     }
+    state.view = 'index';
     state.activeSlug = null;
     render();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -354,16 +703,6 @@
     render();
   }
 
-  function categoryKey(name) {
-    const low = String(name || '').toLowerCase();
-    if (low.includes('pasta')) return 'pasta';
-    if (low.includes('main')) return 'mains';
-    if (low.includes('curr')) return 'curry';
-    if (low.includes('side')) return 'sides';
-    if (low.includes('bak') || low.includes('sweet')) return 'sweets';
-    return 'pasta';
-  }
-
   /* ---------------- Lightbox ---------------- */
 
   function openLightbox(src, title) {
@@ -386,17 +725,43 @@
 
   const ICONS = {
     search: '<svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>',
-    sparkle: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></svg>',
+    sparkle: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></svg>',
+    bag: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
     starOutline: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
     starFilled: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-    moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
-    sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+    moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
     back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
     share: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>',
     chevron: '<svg class="index-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>'
   };
 
   /* ---------------- Rendering ---------------- */
+
+  function renderRecipeRowHtml(r, { showCatDot = false } = {}) {
+    const saved = state.favorites.has(r.slug);
+    const preview = (r.keyIngredients || []).join(' · ');
+    return `
+      <li class="recipe-row">
+        <a href="#/recipe/${encodeURIComponent(r.slug)}" class="recipe-row-link" data-open-recipe="${esc(r.slug)}" title="${esc(r.title)}">
+          <div class="recipe-row-top">
+            ${showCatDot ? `<span class="row-cat-dot" data-cat="${categoryKey(r.category)}" aria-hidden="true"></span>` : ''}
+            <span class="recipe-row-title">${esc(r.title)}</span>
+          </div>
+          <p class="recipe-row-ingredients">${esc(preview)}</p>
+        </a>
+        <div class="recipe-row-aside">
+          ${r.timeLabel ? `<span class="time-mono" title="Prep & cook total">${esc(r.timeLabel)}</span>` : ''}
+          <button
+            type="button"
+            class="star-btn ${saved ? 'is-saved' : ''}"
+            data-toggle-fav="${esc(r.slug)}"
+            aria-label="${saved ? 'Remove from saved' : 'Save recipe'}"
+            aria-pressed="${saved}"
+          >${saved ? ICONS.starFilled : ICONS.starOutline}</button>
+        </div>
+      </li>`;
+  }
 
   function renderIndexListMarkup(filtered) {
     if (!filtered.length) {
@@ -408,6 +773,21 @@
           <h2>No matching recipes</h2>
           <p>${esc(emptyMsg)}</p>
           <button type="button" id="empty-reset-btn" class="btn-secondary">Show all ${state.recipes.length} recipes</button>
+        </div>`;
+    }
+
+    if (state.sortMode === 'quickest') {
+      const sorted = [...filtered].sort((a, b) => {
+        const ta = typeof a.timeMinutes === 'number' ? a.timeMinutes : 9999;
+        const tb = typeof b.timeMinutes === 'number' ? b.timeMinutes : 9999;
+        if (ta !== tb) return ta - tb;
+        return a.title.localeCompare(b.title);
+      });
+      return `
+        <div class="quickest-list">
+          <ul class="recipe-list">
+            ${sorted.map((r) => renderRecipeRowHtml(r, { showCatDot: true })).join('')}
+          </ul>
         </div>`;
     }
 
@@ -446,48 +826,35 @@
               </span>
             </button>
             <ul class="recipe-list" ${isCollapsed ? 'hidden' : ''}>
-              ${g.items.map((r) => {
-                const saved = state.favorites.has(r.slug);
-                const preview = (r.keyIngredients || []).join(' · ');
-                return `
-                  <li class="recipe-row">
-                    <a href="#/recipe/${encodeURIComponent(r.slug)}" class="recipe-row-link" data-open-recipe="${esc(r.slug)}" title="${esc(r.title)}">
-                      <div class="recipe-row-top">
-                        <span class="recipe-row-title">${esc(r.title)}</span>
-                      </div>
-                      <p class="recipe-row-ingredients">${esc(preview)}</p>
-                    </a>
-                    <div class="recipe-row-aside">
-                      ${r.timeLabel ? `<span class="time-mono" title="Prep & cook total">${esc(r.timeLabel)}</span>` : ''}
-                      <button
-                        type="button"
-                        class="star-btn ${saved ? 'is-saved' : ''}"
-                        data-toggle-fav="${esc(r.slug)}"
-                        aria-label="${saved ? 'Remove from saved' : 'Save recipe'}"
-                        aria-pressed="${saved}"
-                      >${saved ? ICONS.starFilled : ICONS.starOutline}</button>
-                    </div>
-                  </li>`;
-              }).join('')}
+              ${g.items.map((r) => renderRecipeRowHtml(r)).join('')}
             </ul>
           </section>`;
         }).join('')}
       </div>`;
   }
 
-  function renderResultsMetaMarkup(filtered) {
+  function renderToolbarMarkup(filtered) {
     const isFiltering = state.query.trim() !== '' || state.filter !== 'All';
-    if (!isFiltering) return '';
+    const countLabel = isFiltering
+      ? `${filtered.length} of ${state.recipes.length}`
+      : `${state.recipes.length} recipes`;
     return `
-      <div class="results-meta">
-        <span>Showing ${filtered.length} of ${state.recipes.length} recipes</span>
-        <button type="button" id="reset-filters-btn" class="results-reset">Reset</button>
+      <div class="index-toolbar">
+        <div class="index-toolbar-left">
+          <span>${esc(countLabel)}</span>
+          ${isFiltering ? '<button type="button" id="reset-filters-btn" class="results-reset">Reset</button>' : ''}
+        </div>
+        <div class="sort-toggle" role="group" aria-label="Sort recipes">
+          <button type="button" class="sort-btn ${state.sortMode === 'grouped' ? 'is-active' : ''}" data-sort="grouped" aria-pressed="${state.sortMode === 'grouped'}">Grouped</button>
+          <button type="button" class="sort-btn ${state.sortMode === 'quickest' ? 'is-active' : ''}" data-sort="quickest" aria-pressed="${state.sortMode === 'quickest'}">Quickest</button>
+        </div>
       </div>`;
   }
 
   function renderIndexView() {
     const filtered = getFilteredRecipes();
     const isDark = document.documentElement.dataset.theme === 'dark';
+    const groceryCount = state.grocery.items.length;
 
     document.title = 'Recipe Index — Kitchen Reference';
 
@@ -507,11 +874,16 @@
             <h1 class="brand-title">Recipe Index</h1>
           </div>
           <div class="header-actions">
+            <a href="#/grocery" id="grocery-btn" class="grocery-header-btn ${groceryCount ? 'has-items' : ''}" aria-label="Grocery List (${groceryCount} recipes)">
+              ${ICONS.bag}
+              <span>List</span>
+              ${groceryCount ? `<span class="grocery-count-dot">${groceryCount}</span>` : ''}
+            </a>
             <button type="button" id="surprise-btn" class="surprise-btn" title="Pick a random recipe">
               ${ICONS.sparkle}
-              <span>Surprise Me</span>
+              <span>Surprise<span class="surprise-label-extra"> Me</span></span>
             </button>
-            <button type="button" id="theme-btn" class="icon-btn" aria-label="${isDark ? 'Switch to light paper theme' : 'Switch to dark theme'}" title="Toggle theme">
+            <button type="button" id="theme-btn" class="icon-btn" aria-label="${isDark ? 'Switch to light theme' : 'Switch to dark theme'}" title="Toggle theme">
               ${isDark ? ICONS.sun : ICONS.moon}
             </button>
           </div>
@@ -527,23 +899,22 @@
               autocomplete="off"
               autocorrect="off"
               spellcheck="false"
-              placeholder="Search dish, ingredient, or tag…"
+              placeholder="Search dish, ingredient, or wine…"
               value="${esc(state.query)}"
-              aria-label="Search recipes and ingredients"
+              aria-label="Search recipes, ingredients, and wine pairings"
             />
             <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" ${state.query ? '' : 'hidden'}>✕</button>
           </div>
           <nav class="filter-strip" aria-label="Filter recipes">
             ${pillsHtml}
           </nav>
-          <div id="results-meta-slot">${renderResultsMetaMarkup(filtered)}</div>
+          <div id="results-meta-slot">${renderToolbarMarkup(filtered)}</div>
         </div>
 
         <div id="index-results">${renderIndexListMarkup(filtered)}</div>
 
         <footer class="site-footer">
           <span>${state.recipes.length} recipes · Offline ready</span>
-          <a href="https://github.com/${GITHUB_REPO}/tree/main/recipes" target="_blank" rel="noopener noreferrer">Add / edit on GitHub ↗</a>
         </footer>
       </main>`;
   }
@@ -555,6 +926,7 @@
     const checkedCount = Object.values(checksMap).filter(Boolean).length;
     const totalSteps = (recipe.sections || []).reduce((acc, s) => acc + s.steps.length, 0);
     const doneStepsCount = Object.values(stepsMap).filter(Boolean).length;
+    const groceryEntry = getGroceryEntry(recipe.slug);
 
     document.title = `${recipe.title} — Recipe Index`;
 
@@ -581,7 +953,7 @@
             return `
               <li class="step-card ${isDone ? 'is-done' : ''}" data-done-step="${key}" role="checkbox" aria-checked="${isDone}" tabindex="0">
                 <span class="step-num" aria-hidden="true">${isDone ? '✓' : localIdx + 1}</span>
-                <p class="step-text">${formatInlineMarkup(stepText)}</p>
+                <p class="step-text">${formatStepHtml(stepText, sec.heading || recipe.title)}</p>
               </li>`;
           }).join('')}
         </ol>
@@ -593,6 +965,25 @@
       : recipe.sourceLabel
         ? `Source: ${esc(recipe.sourceLabel)}`
         : '';
+
+    const scaleDiffers = groceryEntry && groceryEntry.scale !== state.scale;
+    const groceryCtaHtml = groceryEntry
+      ? `
+        <div class="grocery-cta-bar is-added">
+          <span class="grocery-cta-btn">✓ In Grocery List (${groceryEntry.scale}×)</span>
+          <span class="grocery-cta-links">
+            ${scaleDiffers ? `<button type="button" id="grocery-update-btn" class="grocery-cta-link">Update to ${state.scale}×</button>` : ''}
+            <a href="#/grocery" id="grocery-open-link" class="grocery-cta-link">View list</a>
+            <button type="button" id="grocery-remove-btn" class="grocery-cta-remove">Remove</button>
+          </span>
+        </div>`
+      : `
+        <div class="grocery-cta-bar">
+          <button type="button" id="grocery-add-btn" class="grocery-cta-btn">
+            ${ICONS.bag}
+            <span>+ Add to Grocery List${state.scale !== 1 ? ` (${state.scale}×)` : ''}</span>
+          </button>
+        </div>`;
 
     return `
       <header class="detail-topbar">
@@ -682,6 +1073,7 @@
                 </div>
               </div>
             </div>
+            ${groceryCtaHtml}
             <ul class="ingredients-list">
               ${ingredientsHtml}
             </ul>
@@ -691,7 +1083,7 @@
             <div class="pane-header">
               <h2 class="pane-heading">Instructions</h2>
               <div class="pane-tools">
-                ${doneStepsCount > 0 ? '<button type="button" id="clear-steps-btn" class="reset-link">Reset steps</button>' : '<span class="serves-mono">Tap step to dim</span>'}
+                ${doneStepsCount > 0 ? '<button type="button" id="clear-steps-btn" class="reset-link">Reset steps</button>' : '<span class="serves-mono">Tap time for timer</span>'}
               </div>
             </div>
             <div class="steps-sections">
@@ -714,6 +1106,86 @@
       </article>`;
   }
 
+  function renderGroceryView() {
+    document.title = 'Grocery List — Recipe Index';
+
+    const resolved = state.grocery.items
+      .map((entry) => ({
+        entry,
+        recipe: state.recipes.find((r) => r.slug === entry.slug)
+      }))
+      .filter((x) => x.recipe);
+
+    let totalItems = 0;
+    let checkedItems = 0;
+    resolved.forEach(({ entry, recipe }) => {
+      (recipe.ingredients || []).forEach((_, idx) => {
+        totalItems++;
+        if (state.grocery.checked[`${entry.slug}:${idx}`]) checkedItems++;
+      });
+    });
+
+    const bodyHtml = !resolved.length
+      ? `
+        <div class="empty-state">
+          <h2>Your grocery list is empty</h2>
+          <p>Open any recipe and tap <strong>+ Add to Grocery List</strong> to build a combined shopping list across multiple meals.</p>
+          <button type="button" id="grocery-browse-btn" class="btn-secondary">Browse recipes</button>
+        </div>`
+      : `
+        <div class="grocery-recipe-pills">
+          ${resolved.map(({ entry, recipe }) => `
+            <span class="grocery-recipe-chip">
+              <a href="#/recipe/${encodeURIComponent(recipe.slug)}" data-open-recipe="${esc(recipe.slug)}">${esc(recipe.title)}${entry.scale !== 1 ? ` (${entry.scale}×)` : ''}</a>
+              <button type="button" class="grocery-chip-remove" data-remove-grocery="${esc(recipe.slug)}" aria-label="Remove ${esc(recipe.title)}">✕</button>
+            </span>
+          `).join('')}
+        </div>
+
+        <div class="grocery-groups">
+          ${resolved.map(({ entry, recipe }) => `
+            <section class="grocery-group" aria-label="${esc(recipe.title)}">
+              <div class="grocery-group-head">
+                <a href="#/recipe/${encodeURIComponent(recipe.slug)}" class="grocery-group-title" data-open-recipe="${esc(recipe.slug)}">${esc(recipe.title)}</a>
+                <span class="grocery-group-scale">${entry.scale !== 1 ? `${entry.scale}× · ` : ''}${recipe.ingredients.length} items</span>
+              </div>
+              <ul class="ingredients-list">
+                ${(recipe.ingredients || []).map((line, idx) => {
+                  const isChecked = !!state.grocery.checked[`${entry.slug}:${idx}`];
+                  return `
+                    <li class="ingredient-item ${isChecked ? 'is-checked' : ''}" data-gcheck-slug="${esc(entry.slug)}" data-gcheck-idx="${idx}" role="checkbox" aria-checked="${isChecked}" tabindex="0">
+                      <span class="check-box" aria-hidden="true">${isChecked ? '✓' : ''}</span>
+                      <span class="ingredient-text">${formatIngredientHtml(line, entry.scale)}</span>
+                    </li>`;
+                }).join('')}
+              </ul>
+            </section>
+          `).join('')}
+        </div>`;
+
+    return `
+      <header class="detail-topbar">
+        <div class="detail-topbar-inner">
+          <a href="./" id="back-to-index" class="back-btn">${ICONS.back}<span>Index</span></a>
+          <div class="detail-actions">
+            ${resolved.length ? `
+              <button type="button" id="grocery-copy-btn" class="awake-btn">Copy list</button>
+              ${checkedItems > 0 ? '<button type="button" id="grocery-uncheck-btn" class="awake-btn">Uncheck</button>' : ''}
+              <button type="button" id="grocery-clear-all-btn" class="awake-btn">Clear all</button>
+            ` : ''}
+          </div>
+        </div>
+      </header>
+
+      <main class="grocery-wrap">
+        <div class="grocery-header">
+          <h1 class="brand-title">Grocery List</h1>
+          <p class="grocery-sub">${resolved.length ? `${resolved.length} ${resolved.length === 1 ? 'recipe' : 'recipes'} · ${checkedItems} of ${totalItems} checked` : 'Multi-recipe shopping checklist'}</p>
+        </div>
+        ${bodyHtml}
+      </main>`;
+  }
+
   function render() {
     const app = document.getElementById('app');
     if (!app) return;
@@ -723,13 +1195,20 @@
     const selStart = preserveSearch ? activeEl.selectionStart : null;
     const selEnd = preserveSearch ? activeEl.selectionEnd : null;
 
-    if (state.activeSlug) {
+    if (state.view === 'grocery') {
+      app.innerHTML = renderGroceryView();
+      bindGroceryEvents();
+      return;
+    }
+
+    if (state.view === 'recipe' && state.activeSlug) {
       const recipe = state.recipes.find((r) => r.slug === state.activeSlug);
       if (recipe) {
         app.innerHTML = renderDetailView(recipe);
         bindDetailEvents(recipe);
         return;
       }
+      state.view = 'index';
       state.activeSlug = null;
     }
 
@@ -767,6 +1246,16 @@
       });
     }
 
+    document.querySelectorAll('#results-meta-slot [data-sort]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.sort;
+        if (next === state.sortMode) return;
+        state.sortMode = next;
+        saveSort();
+        updateIndexResultsInPlace();
+      });
+    });
+
     document.querySelectorAll('#index-results [data-toggle-cat]').forEach((btn) => {
       btn.addEventListener('click', () => {
         toggleCategory(btn.dataset.toggleCat);
@@ -796,12 +1285,21 @@
     const resultsEl = document.getElementById('index-results');
     const clearBtn = document.getElementById('search-clear');
     if (clearBtn) clearBtn.hidden = !state.query;
-    if (metaSlot) metaSlot.innerHTML = renderResultsMetaMarkup(filtered);
+    if (metaSlot) metaSlot.innerHTML = renderToolbarMarkup(filtered);
     if (resultsEl) resultsEl.innerHTML = renderIndexListMarkup(filtered);
     bindIndexListEvents();
   }
 
   function bindIndexEvents() {
+    const groceryBtn = document.getElementById('grocery-btn');
+    if (groceryBtn) {
+      groceryBtn.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        navigateToGrocery();
+      });
+    }
+
     const searchInput = document.getElementById('search-input');
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
@@ -831,14 +1329,10 @@
     });
 
     const surpriseBtn = document.getElementById('surprise-btn');
-    if (surpriseBtn) {
-      surpriseBtn.addEventListener('click', pickSurpriseRecipe);
-    }
+    if (surpriseBtn) surpriseBtn.addEventListener('click', pickSurpriseRecipe);
 
     const themeBtn = document.getElementById('theme-btn');
-    if (themeBtn) {
-      themeBtn.addEventListener('click', toggleTheme);
-    }
+    if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
 
     bindIndexListEvents();
   }
@@ -902,6 +1396,23 @@
       });
     });
 
+    const addBtn = document.getElementById('grocery-add-btn');
+    if (addBtn) addBtn.addEventListener('click', () => addOrUpdateGrocery(recipe.slug, state.scale));
+
+    const updateBtn = document.getElementById('grocery-update-btn');
+    if (updateBtn) updateBtn.addEventListener('click', () => addOrUpdateGrocery(recipe.slug, state.scale));
+
+    const removeBtn = document.getElementById('grocery-remove-btn');
+    if (removeBtn) removeBtn.addEventListener('click', () => removeFromGrocery(recipe.slug));
+
+    const openListLink = document.getElementById('grocery-open-link');
+    if (openListLink) {
+      openListLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateToGrocery();
+      });
+    }
+
     document.querySelectorAll('[data-check-ing]').forEach((item) => {
       const toggle = () => {
         const idx = item.dataset.checkIng;
@@ -925,6 +1436,16 @@
       });
     }
 
+    // Inline step timers — stopPropagation so clicking timer doesn't dim the step
+    document.querySelectorAll('[data-start-timer-sec]').forEach((chip) => {
+      chip.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const secs = Number(chip.dataset.startTimerSec);
+        const label = chip.dataset.startTimerLabel;
+        if (Number.isFinite(secs) && secs > 0) startTimer(secs, label);
+      });
+    });
+
     document.querySelectorAll('[data-done-step]').forEach((card) => {
       const toggle = () => {
         const idx = card.dataset.doneStep;
@@ -947,6 +1468,48 @@
         render();
       });
     }
+  }
+
+  function bindGroceryEvents() {
+    const backBtn = document.getElementById('back-to-index');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateHome();
+      });
+    }
+
+    const browseBtn = document.getElementById('grocery-browse-btn');
+    if (browseBtn) browseBtn.addEventListener('click', navigateHome);
+
+    const copyBtn = document.getElementById('grocery-copy-btn');
+    if (copyBtn) copyBtn.addEventListener('click', copyGroceryListText);
+
+    const uncheckBtn = document.getElementById('grocery-uncheck-btn');
+    if (uncheckBtn) uncheckBtn.addEventListener('click', clearCheckedGrocery);
+
+    const clearAllBtn = document.getElementById('grocery-clear-all-btn');
+    if (clearAllBtn) clearAllBtn.addEventListener('click', clearAllGrocery);
+
+    document.querySelectorAll('[data-remove-grocery]').forEach((btn) => {
+      btn.addEventListener('click', () => removeFromGrocery(btn.dataset.removeGrocery));
+    });
+
+    document.querySelectorAll('[data-open-recipe]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        navigateToRecipe(link.dataset.openRecipe);
+      });
+    });
+
+    document.querySelectorAll('[data-gcheck-slug]').forEach((item) => {
+      const toggle = () => toggleGroceryItemCheck(item.dataset.gcheckSlug, item.dataset.gcheckIdx);
+      item.addEventListener('click', toggle);
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+    });
   }
 
   function toggleFavorite(slug) {
@@ -975,12 +1538,12 @@
   /* ---------------- Global Listeners & Boot ---------------- */
 
   window.addEventListener('hashchange', () => {
-    const slug = parseHash();
-    if (!slug) {
+    const prevView = state.view;
+    applyRouteFromHash();
+    if (state.view !== 'recipe' && prevView === 'recipe') {
       state.surpriseActive = false;
       releaseWakeLock();
     }
-    state.activeSlug = slug;
     render();
   });
 
@@ -1017,7 +1580,7 @@
       const data = await resp.json();
       state.recipes = data.recipes || [];
       state.categories = data.categories || [];
-      state.activeSlug = parseHash();
+      applyRouteFromHash();
       render();
     } catch (err) {
       const app = document.getElementById('app');

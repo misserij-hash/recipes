@@ -1,5 +1,5 @@
 ---
-title: "Roasted Cauliflower & Smoky Cinnamon Spices"
+title: Spiced Roasted Cauliflower Bowl
 order: 19
 category: "Curries, Stir-Fry & Bowls"
 time: 35

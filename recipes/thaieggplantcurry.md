@@ -37,17 +37,23 @@ source_label: Plated
 5. Fluff rice with a fork, then cover to keep warm until ready to serve
 
 ### Prep Ingredients
-1. While rice cooks, half beel pepper lengthwise, discarding seeds and stem. Cut into 1/4 strips.
+1. While rice cooks, halve bell pepper lengthwise, discarding seeds and stem. Cut into 1/4 inch strips.
 2. Quarter eggplants lengthwise and cut crosswise into 1/4 inch pieces.
-3. Roughly chop of tear basil leaves, discarding stems.
-4. Roughly chop cashews
-5. Peel shallow and thinly slice into rings
+3. Roughly chop or tear basil leaves, discarding stems.
+4. Roughly chop cashews.
+5. Peel shallot and thinly slice into rings.
 
 ### Saute Eggplant
-1. Heat 2 tablespoons canola oil in a large pan over medium-high heat
-2. When oil is shimmering, add eggplant and saute until tender, 8-10 minutes
-3. Season w/ salt and pepper; remove pan from heat
-4. Meanwhile, in a small bowl, whisk curry paste, soy sauce, honey, and coconut milk
+1. Heat 2 tablespoons canola oil in a large pan over medium-high heat.
+2. When oil is shimmering, add eggplant and saute until tender, 8-10 minutes.
+3. Season w/ salt and pepper; transfer eggplant to a plate.
+4. Meanwhile, in a small bowl, whisk curry paste, soy sauce, honey, and coconut milk.
 
-## Notes
-- Migration note: the original jmisseri.com page accidentally had calzone baking steps pasted at the end after whisking the curry sauce. Finish by sautéing the bell pepper, shallot, and snap peas, tossing back with the eggplant and whisked curry sauce to simmer until thickened, and serving over the ginger rice with basil and cashews.
+### Simmer Curry
+1. Return pan to medium-high heat with 1 tablespoon canola oil. Add bell pepper, shallot, and sugar snap peas and saute until crisp-tender, 3-4 minutes.
+2. Return sautéed eggplant to the pan and pour in the whisked curry sauce.
+3. Bring to a boil, then reduce heat to medium and simmer until sauce is slightly thickened and veggies are glossy, 4-5 minutes. Season with salt and pepper to taste.
+
+### Plate
+1. Remove ginger knob from rice and divide ginger rice between bowls.
+2. Spoon eggplant curry over rice and garnish with torn basil and chopped cashews.

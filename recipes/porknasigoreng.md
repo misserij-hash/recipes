@@ -1,5 +1,5 @@
 ---
-title: Pork Nasi Goreng w/ Spicy Cucumber and Lime
+title: Pork Nasi Goreng
 order: 11
 category: "Curries, Stir-Fry & Bowls"
 time: 40

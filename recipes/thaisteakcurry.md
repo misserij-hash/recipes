@@ -1,5 +1,5 @@
 ---
-title: Thai Steak Curry w/ Peanuts, Bell Pepper, and Scallions
+title: "Thai Steak & Peanut Curry"
 order: 10
 category: "Curries, Stir-Fry & Bowls"
 time: 40
