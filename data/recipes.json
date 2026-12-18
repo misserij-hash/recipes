@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/build_recipes.py",
-  "count": 31,
+  "count": 39,
   "categories": [
     "Pasta & Risotto",
     "Mains, Burgers & Seafood",
@@ -720,6 +720,66 @@
       "notes": [
         "Don't rush browning the tomato paste—caramelizing its sugars until brick-red is what creates slow-simmered depth without canned tomatoes.",
         "Easy upgrade: crisp up diced pancetta at the start before softening the onion, or swap the red pepper flakes for 1 tablespoon chopped Calabrian chilies."
+      ]
+    },
+    {
+      "slug": "gochujang-pasta",
+      "order": 39,
+      "title": "Gochujang Pasta",
+      "category": "Pasta & Risotto",
+      "timeMinutes": 15,
+      "timeLabel": "15m",
+      "serves": "2",
+      "tags": [
+        "Trader Joe's",
+        "Pasta",
+        "Asian",
+        "Vegetarian",
+        "Quick",
+        "Easy",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "spaghetti",
+        "gochujang",
+        "heavy whipping cream",
+        "Parmesan",
+        "crushed garlic cubes"
+      ],
+      "equipment": "Pasta pot, skillet",
+      "wine": "Dry Lambrusco or Off-Dry Riesling",
+      "wineNote": "Lively acidity and a touch of fruit cut through the creamy Parmesan sauce while cooling spicy-savory gochujang.",
+      "image": "images/gochujang-pasta.jpg",
+      "sourceLabel": "Trader Joe's 5 Items or Less",
+      "sourceUrl": "",
+      "ingredients": [
+        "2 tablespoons gochujang",
+        "1/2 cup heavy whipping cream",
+        "1/4 cup grated Parmesan cheese, plus more for topping",
+        "4 oz dry spaghetti",
+        "3 crushed garlic cubes (frozen)",
+        "1 tablespoon olive oil",
+        "Crushed red pepper (optional)"
+      ],
+      "sections": [
+        {
+          "heading": "Cook Pasta",
+          "steps": [
+            "Bring a pot of salted water to a boil. Add the spaghetti and cook for 11-12 minutes, then drain, reserving 3/4 cup pasta water."
+          ]
+        },
+        {
+          "heading": "Make Sauce & Toss",
+          "steps": [
+            "Heat 1 tablespoon olive oil in a skillet, add the crushed garlic cubes, and cook for 1-2 minutes.",
+            "Add the gochujang to the skillet and sauté for 2-3 minutes. Then add the grated Parmesan, heavy whipping cream, and 1/4 cup pasta water, and stir to combine.",
+            "Add the cooked spaghetti, toss it in the sauce, and continue adding reserved pasta water until you reach your desired consistency. Turn the heat down to low and let simmer for 2 minutes, then serve topped with extra grated Parmesan and crushed red pepper (optional)."
+          ]
+        }
+      ],
+      "notes": [
+        "This recipe moves fast, so have your ingredients measured out and your cheese grated beforehand.",
+        "Great on its own, or customized with your favorite veggie, leafy green, or protein."
       ]
     },
     {
@@ -1548,6 +1608,239 @@
       ]
     },
     {
+      "slug": "5-minute-chicken-sandwich",
+      "order": 32,
+      "title": "5 Minute Chicken Sandwich",
+      "category": "Mains, Burgers & Seafood",
+      "timeMinutes": 5,
+      "timeLabel": "5m",
+      "serves": "4",
+      "tags": [
+        "Trader Joe's",
+        "Air Fryer",
+        "Chicken",
+        "Quick",
+        "Easy"
+      ],
+      "keyIngredients": [
+        "Just Chicken",
+        "vegan kale cashew basil pesto",
+        "Unexpected Cheddar",
+        "Roma tomatoes",
+        "ciabatta rolls"
+      ],
+      "equipment": "Air fryer (or oven)",
+      "wine": "Vermentino or Sauvignon Blanc",
+      "wineNote": "Herbal, citrus-driven white mirrors the basil-kale pesto and cuts through melted Unexpected Cheddar.",
+      "image": "images/5-minute-chicken-sandwich.jpg",
+      "sourceLabel": "Trader Joe's 5 Items or Less",
+      "sourceUrl": "",
+      "ingredients": [
+        "8 oz Just Chicken, fully cooked chicken",
+        "8 oz Vegan Kale, Cashew & Basil Pesto",
+        "2 Roma tomatoes, sliced",
+        "Shredded Unexpected Cheddar cheese",
+        "4 ciabatta rolls",
+        "Salt & pepper",
+        "Garlic powder"
+      ],
+      "sections": [
+        {
+          "heading": "Assemble & Air Fry",
+          "steps": [
+            "Slice the ciabatta rolls in half and spread a layer of pesto on the inside of both halves.",
+            "On the inside of the bottom half, add slices of chicken and shredded Unexpected Cheddar.",
+            "Place both halves in a preheated air fryer and air fry at 400F for 2-3 minutes until the cheese is melted."
+          ]
+        },
+        {
+          "heading": "Finish",
+          "steps": [
+            "Season the tomato slices with garlic powder, salt, and pepper.",
+            "Remove the ciabatta rolls from the air fryer, add the seasoned tomato slices, close up, and serve immediately."
+          ]
+        }
+      ],
+      "notes": [
+        "Non-Air-Fryer Method: Heat the ciabatta rolls with the chicken and cheese in the oven at 400F for 3-4 minutes."
+      ]
+    },
+    {
+      "slug": "ciabatta-cheesesteak",
+      "order": 33,
+      "title": "Ciabatta Cheesesteak",
+      "category": "Mains, Burgers & Seafood",
+      "timeMinutes": 20,
+      "timeLabel": "20m",
+      "serves": "2",
+      "tags": [
+        "Trader Joe's",
+        "Beef",
+        "Quick",
+        "Easy",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "shaved beef steak",
+        "green bell pepper",
+        "white onion",
+        "provolone cheese",
+        "ciabatta rolls"
+      ],
+      "equipment": "Large skillet with lid, oven",
+      "wine": "Cabernet Franc or Malbec",
+      "wineNote": "Savory dark fruit and a subtle herbal note echo sautéed bell peppers, seared steak, and melted provolone.",
+      "image": "images/ciabatta-cheesesteak.jpg",
+      "sourceLabel": "Trader Joe's 5 Items or Less",
+      "sourceUrl": "",
+      "ingredients": [
+        "1 green bell pepper, sliced",
+        "1 white onion, sliced",
+        "1 lb shaved beef steak",
+        "4-6 slices provolone cheese",
+        "4 ciabatta rolls",
+        "2 tablespoons olive oil",
+        "Salt & pepper"
+      ],
+      "sections": [
+        {
+          "heading": "Prep & Sauté Veggies",
+          "steps": [
+            "Preheat the oven to 450F.",
+            "Heat 2 tablespoons of olive oil in a skillet and sauté the sliced peppers and onions for 7-10 minutes. Remove from the pan and set aside."
+          ]
+        },
+        {
+          "heading": "Sear Steak & Melt Cheese",
+          "steps": [
+            "In the same pan, add the shaved beef steak in an even layer, season with salt and pepper, and cook on high heat until fully cooked, flipping over halfway (about 2-3 minutes per side).",
+            "Turn the heat down to low, add the sautéed peppers and onions back in, and stir to combine.",
+            "Top the steak and veggies mixture with 4-6 slices of provolone cheese, cover, and heat until the cheese is fully melted."
+          ]
+        },
+        {
+          "heading": "Toast & Serve",
+          "steps": [
+            "Slice the ciabatta rolls and place in the oven to toast for 3-5 minutes.",
+            "Spoon the cheesy steak and veggies into the toasted rolls and enjoy while hot."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "carolina-gold-hot-dog",
+      "order": 36,
+      "title": "Carolina Gold Hot Dog",
+      "category": "Mains, Burgers & Seafood",
+      "timeMinutes": 20,
+      "timeLabel": "20m",
+      "serves": "2",
+      "tags": [
+        "Trader Joe's",
+        "Chicken",
+        "Quick",
+        "Easy",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "Unexpected Cheddar Chicken Sausage",
+        "Carolina Gold BBQ Sauce",
+        "red bell peppers",
+        "yellow onion",
+        "brioche hot dog buns"
+      ],
+      "equipment": "2 skillets",
+      "wine": "Dry Riesling or Chilled Beaujolais",
+      "wineNote": "Zesty fruit and bright acidity match tangy mustard-style Carolina Gold BBQ sauce and caramelized peppers and onions.",
+      "image": "images/carolina-gold-hot-dog.jpg",
+      "sourceLabel": "Trader Joe's 5 Items or Less",
+      "sourceUrl": "",
+      "ingredients": [
+        "Carolina Gold BBQ Sauce",
+        "1 yellow onion, thinly sliced",
+        "2 red bell peppers, thinly sliced",
+        "4 links Unexpected Cheddar Chicken Sausage",
+        "4 brioche hot dog buns",
+        "2 tablespoons olive oil, divided",
+        "Salt & pepper to taste",
+        "Garlic powder",
+        "Onion salt"
+      ],
+      "sections": [
+        {
+          "heading": "Sauté Peppers & Onions",
+          "steps": [
+            "Heat 1 tablespoon olive oil in a skillet and add the thinly sliced onions and bell peppers. Season with salt, pepper, garlic powder, and onion salt.",
+            "Sauté until the peppers and onions have softened and started to caramelize, stirring frequently. If the bottom of the pan begins to brown, add a couple teaspoons of water to deglaze the pan, repeating if necessary."
+          ]
+        },
+        {
+          "heading": "Cook Sausages & Assemble",
+          "steps": [
+            "In a separate pan, heat 1 tablespoon olive oil and cook the chicken sausages until the outside is browned to your liking, turning to brown all sides.",
+            "Toast the brioche hot dog buns, then assemble: place a chicken sausage inside each bun, drizzle with your desired amount of Carolina Gold BBQ Sauce, and top with the caramelized peppers and onions."
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "slug": "chicken-shawarma-pita-pocket",
+      "order": 38,
+      "title": "Chicken Shawarma Pita Pocket",
+      "category": "Mains, Burgers & Seafood",
+      "timeMinutes": 25,
+      "timeLabel": "25m",
+      "serves": "3 (6 pita pockets)",
+      "tags": [
+        "Trader Joe's",
+        "Air Fryer",
+        "Chicken",
+        "Quick",
+        "Easy",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "Shawarma Chicken Thighs",
+        "pita bread",
+        "tzatziki",
+        "cherry tomatoes",
+        "red onion"
+      ],
+      "equipment": "Air fryer (or baking sheet)",
+      "wine": "Côtes du Rhône Rosé or Crisp Pinot Grigio",
+      "wineNote": "Bright berry and citrus notes complement warm shawarma spices, tangy tzatziki, and crisp red onion.",
+      "image": "images/chicken-shawarma-pita-pocket.jpg",
+      "sourceLabel": "Trader Joe's 5 Items or Less",
+      "sourceUrl": "",
+      "ingredients": [
+        "1.5 lb Shawarma Chicken Thighs",
+        "3 pita breads (makes 6 pita pockets)",
+        "1 red onion, thinly sliced",
+        "12 oz container Tzatziki",
+        "Cherry tomatoes, halved"
+      ],
+      "sections": [
+        {
+          "heading": "Cook Chicken",
+          "steps": [
+            "Place the chicken shawarma thighs in a preheated air fryer and air fry at 400F for 15-20 minutes, flipping over halfway."
+          ]
+        },
+        {
+          "heading": "Assemble Pita Pockets",
+          "steps": [
+            "Cut the pita breads in half down the middle and open them slightly to create pockets.",
+            "Slice the cooked chicken, spread Tzatziki inside each pita pocket, then stuff with chicken, halved cherry tomatoes, and thinly sliced red onion. Serve immediately."
+          ]
+        }
+      ],
+      "notes": [
+        "Non-Air-Fryer Method: Lay the chicken shawarma thighs on a baking sheet and bake at 425F for 20 minutes, flipping over halfway."
+      ]
+    },
+    {
       "slug": "thaieggplantcurry",
       "order": 9,
       "title": "Thai Eggplant Curry",
@@ -1990,6 +2283,184 @@
         }
       ],
       "notes": []
+    },
+    {
+      "slug": "mediterranean-chicken-shawarma-bowl",
+      "order": 34,
+      "title": "Mediterranean Bowl",
+      "category": "Curries, Stir-Fry & Bowls",
+      "timeMinutes": 25,
+      "timeLabel": "25m",
+      "serves": "3-4",
+      "tags": [
+        "Trader Joe's",
+        "Air Fryer",
+        "Chicken",
+        "Bowls",
+        "Quick",
+        "Easy",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "Chicken Shawarma thighs",
+        "jasmine rice",
+        "grape tomatoes",
+        "cucumber",
+        "tzatziki"
+      ],
+      "equipment": "Air fryer (or baking sheet), microwave",
+      "wine": "Assyrtiko or Dry Grenache Rosé",
+      "wineNote": "Crisp mineral acidity refreshes the palate alongside spiced chicken shawarma, cool tzatziki, and cucumber.",
+      "image": "images/mediterranean-chicken-shawarma-bowl.jpg",
+      "sourceLabel": "Trader Joe's 5 Items or Less",
+      "sourceUrl": "",
+      "ingredients": [
+        "1.5 lb Chicken Shawarma Thighs",
+        "2 pouches Jasmine rice",
+        "1 package mini grape tomatoes, halved",
+        "1 cucumber, sliced and quartered",
+        "12 oz container Tzatziki"
+      ],
+      "sections": [
+        {
+          "heading": "Cook Chicken & Rice",
+          "steps": [
+            "Place the chicken shawarma thighs in a preheated air fryer and air fry at 400F for 15-20 minutes. Once fully cooked, remove and let rest for 2-5 minutes, then slice.",
+            "Microwave the pouches of Jasmine rice for 3 minutes each."
+          ]
+        },
+        {
+          "heading": "Assemble Bowls",
+          "steps": [
+            "Divide the rice, sliced chicken, halved grape tomatoes, and cucumber between 3-4 bowls.",
+            "Top each bowl with a generous dollop of Tzatziki and serve."
+          ]
+        }
+      ],
+      "notes": [
+        "Non-Air-Fryer Method: Lay the chicken shawarma thighs on a baking sheet and bake at 425F for 20 minutes, flipping over halfway."
+      ]
+    },
+    {
+      "slug": "crockpot-chicken-curry",
+      "order": 35,
+      "title": "Crockpot Chicken Curry",
+      "category": "Curries, Stir-Fry & Bowls",
+      "timeMinutes": 330,
+      "timeLabel": "5h 30m",
+      "serves": "2",
+      "tags": [
+        "Trader Joe's",
+        "Asian",
+        "Curry",
+        "Chicken",
+        "Easy",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "chicken breasts",
+        "Thai Style Yellow Curry Sauce",
+        "Yukon Gold potato",
+        "carrots",
+        "coconut cream"
+      ],
+      "equipment": "Slow cooker (crockpot)",
+      "wine": "Off-Dry Riesling or Gewürztraminer",
+      "wineNote": "Aromatic stone fruit and gentle sweetness balance warm Thai yellow curry spices and rich coconut cream.",
+      "image": "images/crockpot-chicken-curry.jpg",
+      "sourceLabel": "Trader Joe's 5 Items or Less",
+      "sourceUrl": "",
+      "ingredients": [
+        "1 lb boneless, skinless chicken breasts, cut into cubes",
+        "1 medium Yukon Gold potato, diced into cubes",
+        "2-3 carrots, peeled and cut into 1/2-inch pieces",
+        "11 oz jar Thai Style Yellow Curry Sauce",
+        "1/2 can coconut cream (or coconut milk)",
+        "Cooking spray",
+        "Salt & pepper to taste"
+      ],
+      "sections": [
+        {
+          "heading": "Slow Cook",
+          "steps": [
+            "Spray your crockpot with cooking spray and place the cubed chicken in the bottom in an even layer. Season with salt and pepper.",
+            "Empty the jar of Thai Style Yellow Curry Sauce into the crockpot. Add the diced carrots and potatoes, and stir until the chicken and vegetables are well coated in the curry sauce.",
+            "Cover and cook on low for 5-6 hours."
+          ]
+        },
+        {
+          "heading": "Finish",
+          "steps": [
+            "30 minutes before serving, shake the can of coconut cream well and add half of the can into the crockpot. Stir, cover, and continue cooking for 30 minutes longer.",
+            "Ladle the chicken, potatoes, carrots, and curry sauce into bowls and serve."
+          ]
+        }
+      ],
+      "notes": [
+        "You can substitute coconut milk for coconut cream if you prefer.",
+        "Great served alongside steamed jasmine rice and fresh cilantro."
+      ]
+    },
+    {
+      "slug": "curry-chicken-stir-fry",
+      "order": 37,
+      "title": "Curry Chicken Stir Fry",
+      "category": "Curries, Stir-Fry & Bowls",
+      "timeMinutes": 20,
+      "timeLabel": "20m",
+      "serves": "2-3",
+      "tags": [
+        "Trader Joe's",
+        "Asian",
+        "Curry",
+        "Chicken",
+        "Quick",
+        "Easy",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "Just Chicken",
+        "Asian Style Vegetable Stir Fry",
+        "Thai Yellow Curry Sauce",
+        "coconut cream",
+        "jasmine rice",
+        "Umami Seasoning"
+      ],
+      "equipment": "Large skillet, medium/large saucepan, microwave",
+      "wine": "Off-Dry Riesling or Pinot Gris",
+      "wineNote": "Lush orchard fruit and crisp acidity lift creamy coconut yellow curry and savory umami-seasoned veggies.",
+      "image": "images/curry-chicken-stir-fry.jpg",
+      "sourceLabel": "Trader Joe's 5 Items or Less",
+      "sourceUrl": "",
+      "ingredients": [
+        "16 oz Just Chicken, fully cooked",
+        "18 oz Asian Style Vegetable Stir Fry",
+        "11 oz jar Thai Yellow Curry Sauce",
+        "2 pouches Jasmine rice",
+        "1/2 can coconut cream (or coconut milk)",
+        "1 tablespoon olive oil",
+        "Umami Seasoning"
+      ],
+      "sections": [
+        {
+          "heading": "Cook Veggies & Rice",
+          "steps": [
+            "Heat 1 tablespoon olive oil in a skillet and cook the Asian Style Vegetable Stir Fry for 15 minutes, stirring occasionally.",
+            "Microwave the pouches of Jasmine rice for 3 minutes."
+          ]
+        },
+        {
+          "heading": "Simmer Curry & Combine",
+          "steps": [
+            "In a medium or large saucepan, combine the entire jar of Thai Yellow Curry Sauce with half of the can of coconut cream (shake well first). Heat until simmering.",
+            "Add the chicken and cooked stir-fry veggies to the saucepan with the curry, season with Umami Seasoning, and stir to combine. Heat together for 2-3 minutes longer until warmed through.",
+            "Serve alongside the jasmine rice."
+          ]
+        }
+      ],
+      "notes": [
+        "You can substitute coconut milk for coconut cream if you prefer."
+      ]
     },
     {
       "slug": "jalapenochorizoqueso",
