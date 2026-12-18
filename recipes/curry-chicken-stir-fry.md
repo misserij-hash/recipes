@@ -14,13 +14,13 @@ source_label: "Trader Joe's 5 Items or Less"
 ---
 
 ## Ingredients
-- 16 oz Just Chicken, fully cooked
+- 16 oz Just Chicken, fully cooked [TJs]
 - 18 oz Asian Style Vegetable Stir Fry
-- 11 oz jar Thai Yellow Curry Sauce
+- 11 oz jar Thai Yellow Curry Sauce [TJs]
 - 2 pouches Jasmine rice
 - 1/2 can coconut cream (or coconut milk)
 - 1 tablespoon olive oil
-- Umami Seasoning
+- Umami Seasoning [TJs]
 
 ## Instructions
 

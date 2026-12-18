@@ -14,7 +14,7 @@ source_label: "Trader Joe's 5 Items or Less"
 ---
 
 ## Ingredients
-- 1.5 lb Shawarma Chicken Thighs
+- 1.5 lb Shawarma Chicken Thighs [TJs]
 - 3 pita breads (makes 6 pita pockets)
 - 1 red onion, thinly sliced
 - 12 oz container Tzatziki

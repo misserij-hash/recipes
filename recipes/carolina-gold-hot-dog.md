@@ -14,10 +14,10 @@ source_label: "Trader Joe's 5 Items or Less"
 ---
 
 ## Ingredients
-- Carolina Gold BBQ Sauce
+- Carolina Gold BBQ Sauce [TJs]
 - 1 yellow onion, thinly sliced
 - 2 red bell peppers, thinly sliced
-- 4 links Unexpected Cheddar Chicken Sausage
+- 4 links Unexpected Cheddar Chicken Sausage [TJs]
 - 4 brioche hot dog buns
 - 2 tablespoons olive oil, divided
 - Salt & pepper to taste

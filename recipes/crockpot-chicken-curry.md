@@ -17,7 +17,7 @@ source_label: "Trader Joe's 5 Items or Less"
 - 1 lb boneless, skinless chicken breasts, cut into cubes
 - 1 medium Yukon Gold potato, diced into cubes
 - 2-3 carrots, peeled and cut into 1/2-inch pieces
-- 11 oz jar Thai Style Yellow Curry Sauce
+- 11 oz jar Thai Style Yellow Curry Sauce [TJs]
 - 1/2 can coconut cream (or coconut milk)
 - Cooking spray
 - Salt & pepper to taste

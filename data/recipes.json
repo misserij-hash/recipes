@@ -1636,10 +1636,10 @@
       "sourceLabel": "Trader Joe's 5 Items or Less",
       "sourceUrl": "",
       "ingredients": [
-        "8 oz Just Chicken, fully cooked chicken",
-        "8 oz Vegan Kale, Cashew & Basil Pesto",
+        "8 oz Just Chicken, fully cooked chicken [TJs]",
+        "8 oz Vegan Kale, Cashew & Basil Pesto [TJs]",
         "2 Roma tomatoes, sliced",
-        "Shredded Unexpected Cheddar cheese",
+        "Shredded Unexpected Cheddar cheese [TJs]",
         "4 ciabatta rolls",
         "Salt & pepper",
         "Garlic powder"
@@ -1757,10 +1757,10 @@
       "sourceLabel": "Trader Joe's 5 Items or Less",
       "sourceUrl": "",
       "ingredients": [
-        "Carolina Gold BBQ Sauce",
+        "Carolina Gold BBQ Sauce [TJs]",
         "1 yellow onion, thinly sliced",
         "2 red bell peppers, thinly sliced",
-        "4 links Unexpected Cheddar Chicken Sausage",
+        "4 links Unexpected Cheddar Chicken Sausage [TJs]",
         "4 brioche hot dog buns",
         "2 tablespoons olive oil, divided",
         "Salt & pepper to taste",
@@ -1815,7 +1815,7 @@
       "sourceLabel": "Trader Joe's 5 Items or Less",
       "sourceUrl": "",
       "ingredients": [
-        "1.5 lb Shawarma Chicken Thighs",
+        "1.5 lb Shawarma Chicken Thighs [TJs]",
         "3 pita breads (makes 6 pita pockets)",
         "1 red onion, thinly sliced",
         "12 oz container Tzatziki",
@@ -2315,7 +2315,7 @@
       "sourceLabel": "Trader Joe's 5 Items or Less",
       "sourceUrl": "",
       "ingredients": [
-        "1.5 lb Chicken Shawarma Thighs",
+        "1.5 lb Chicken Shawarma Thighs [TJs]",
         "2 pouches Jasmine rice",
         "1 package mini grape tomatoes, halved",
         "1 cucumber, sliced and quartered",
@@ -2374,7 +2374,7 @@
         "1 lb boneless, skinless chicken breasts, cut into cubes",
         "1 medium Yukon Gold potato, diced into cubes",
         "2-3 carrots, peeled and cut into 1/2-inch pieces",
-        "11 oz jar Thai Style Yellow Curry Sauce",
+        "11 oz jar Thai Style Yellow Curry Sauce [TJs]",
         "1/2 can coconut cream (or coconut milk)",
         "Cooking spray",
         "Salt & pepper to taste"
@@ -2433,13 +2433,13 @@
       "sourceLabel": "Trader Joe's 5 Items or Less",
       "sourceUrl": "",
       "ingredients": [
-        "16 oz Just Chicken, fully cooked",
+        "16 oz Just Chicken, fully cooked [TJs]",
         "18 oz Asian Style Vegetable Stir Fry",
-        "11 oz jar Thai Yellow Curry Sauce",
+        "11 oz jar Thai Yellow Curry Sauce [TJs]",
         "2 pouches Jasmine rice",
         "1/2 can coconut cream (or coconut milk)",
         "1 tablespoon olive oil",
-        "Umami Seasoning"
+        "Umami Seasoning [TJs]"
       ],
       "sections": [
         {

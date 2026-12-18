@@ -197,6 +197,10 @@
     });
 
     text = esc(text);
+    text = text.replace(
+      /\s*\[TJs\]/g,
+      '<span class="tj-badge" title="Trader Joe’s specialty item"><span aria-hidden="true">TJs</span><span class="visually-hidden"> (Trader Joe’s specialty item)</span></span>'
+    );
     text = text.replace(/(\{[^}]+\}|\[[^\]]+\])/g, '<span class="inline-note">$1</span>');
     text = text.replace(/@@LINK_(\d+)@@/g, (_, idx) => linkTokens[Number(idx)] || '');
     return text;

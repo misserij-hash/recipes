@@ -14,7 +14,7 @@ source_label: "Trader Joe's 5 Items or Less"
 ---
 
 ## Ingredients
-- 1.5 lb Chicken Shawarma Thighs
+- 1.5 lb Chicken Shawarma Thighs [TJs]
 - 2 pouches Jasmine rice
 - 1 package mini grape tomatoes, halved
 - 1 cucumber, sliced and quartered

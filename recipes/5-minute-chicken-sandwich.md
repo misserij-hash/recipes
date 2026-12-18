@@ -14,10 +14,10 @@ source_label: "Trader Joe's 5 Items or Less"
 ---
 
 ## Ingredients
-- 8 oz Just Chicken, fully cooked chicken
-- 8 oz Vegan Kale, Cashew & Basil Pesto
+- 8 oz Just Chicken, fully cooked chicken [TJs]
+- 8 oz Vegan Kale, Cashew & Basil Pesto [TJs]
 - 2 Roma tomatoes, sliced
-- Shredded Unexpected Cheddar cheese
+- Shredded Unexpected Cheddar cheese [TJs]
 - 4 ciabatta rolls
 - Salt & pepper
 - Garlic powder

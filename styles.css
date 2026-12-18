@@ -45,6 +45,11 @@
   --wine-border: hsl(342, 72%, 79%);
   --wine-ink: hsl(340, 76%, 39%);
 
+  /* Trader Joe's Specialty Badge (Crimson) */
+  --tj-bg: #c81e1e;
+  --tj-border: #991b1b;
+  --tj-ink: #ffffff;
+
   /* Category Accent Colors */
   --cat-pasta: hsl(11, 86%, 50%);
   --cat-mains: hsl(206, 86%, 42%);
@@ -115,6 +120,11 @@
   --wine-bg: hsl(344, 46%, 20%);
   --wine-border: hsl(344, 68%, 46%);
   --wine-ink: hsl(344, 96%, 77%);
+
+  /* Trader Joe's Specialty Badge (Crimson) */
+  --tj-bg: #d92626;
+  --tj-border: #f87171;
+  --tj-ink: #ffffff;
 
   /* Vibrant Dark Category Accents */
   --cat-pasta: hsl(14, 98%, 68%);
@@ -1195,6 +1205,49 @@ a {
 .inline-note {
   font-style: italic;
   color: var(--ink-muted);
+}
+
+.tj-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--tj-bg);
+  border: 1px solid var(--tj-border);
+  color: var(--tj-ink);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  white-space: nowrap;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.ingredient-item.is-checked .tj-badge {
+  opacity: 0.45;
+}
+
+@media (forced-colors: active) {
+  .tj-badge {
+    border: 1px solid CanvasText;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
 /* Sectioned Instructions */
