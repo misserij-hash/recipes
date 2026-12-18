@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/build_recipes.py",
-  "count": 27,
+  "count": 31,
   "categories": [
     "Pasta & Risotto",
     "Mains, Burgers & Seafood",
@@ -1421,6 +1421,133 @@
       ]
     },
     {
+      "slug": "air-fryer-italian-sausage-veggies",
+      "order": 28,
+      "title": "One-Basket Italian Sausage & Veggies",
+      "category": "Mains, Burgers & Seafood",
+      "timeMinutes": 20,
+      "timeLabel": "20m",
+      "serves": "2-3",
+      "tags": [
+        "Air Fryer",
+        "Pork",
+        "Quick",
+        "Easy",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "Italian sausage",
+        "broccoli",
+        "bell pepper",
+        "red onion",
+        "garlic powder",
+        "dried oregano"
+      ],
+      "equipment": "Air fryer, large mixing bowl",
+      "wine": "Chianti Classico or Barbera d’Alba",
+      "wineNote": "Bright cherry acidity and herbal notes cut through savory roasted Italian sausage and charred veggies.",
+      "image": "images/air-fryer-italian-sausage-veggies.jpg",
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "ingredients": [
+        "12 oz Italian sausage links (sweet or hot), sliced into 1/2-inch coins",
+        "2 cups broccoli florets (bite-size)",
+        "1 bell pepper (red or yellow), cut into 1-inch chunks",
+        "1/2 red onion, cut into 1-inch chunks",
+        "1 1/2 tablespoons olive oil",
+        "1 teaspoon garlic powder",
+        "1 teaspoon dried oregano",
+        "1/2 teaspoon crushed red pepper flakes (optional)",
+        "1/2 teaspoon kosher salt",
+        "1/4 teaspoon black pepper",
+        "2 tablespoons grated Parmesan, for serving (optional)"
+      ],
+      "sections": [
+        {
+          "heading": "Prep",
+          "steps": [
+            "Preheat air fryer to 390F (if your model requires preheating).",
+            "In a large bowl, toss the sliced sausage, broccoli, bell pepper, and red onion with olive oil, garlic powder, oregano, red pepper flakes, salt, and pepper until evenly coated."
+          ]
+        },
+        {
+          "heading": "Air Fry",
+          "steps": [
+            "Dump everything into the air fryer basket in an even layer.",
+            "Air fry at 390F for 6 minutes, then shake the basket well.",
+            "Continue air frying for 6-8 minutes more, until the sausage is browned and the veggie edges are lightly charred and tender.",
+            "Serve straight from the basket topped with grated Parmesan, over pasta, or tucked into toasted rolls."
+          ]
+        }
+      ],
+      "notes": [
+        "Easy to swap in zucchini, cherry tomatoes, or sliced carrots—just cut denser veggies slightly smaller so everything finishes together."
+      ]
+    },
+    {
+      "slug": "air-fryer-chili-lime-shrimp",
+      "order": 29,
+      "title": "Chili-Lime (or Garlic-Butter) Air Fryer Shrimp",
+      "category": "Mains, Burgers & Seafood",
+      "timeMinutes": 12,
+      "timeLabel": "12m",
+      "serves": "2",
+      "tags": [
+        "Air Fryer",
+        "Seafood",
+        "Quick",
+        "Easy",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "shrimp",
+        "lime",
+        "chili powder",
+        "cumin",
+        "garlic powder",
+        "olive oil"
+      ],
+      "equipment": "Air fryer, medium mixing bowl, paper towels",
+      "wine": "Albariño or Crisp Sauvignon Blanc",
+      "wineNote": "Zesty citrus and brisk minerality pair effortlessly with smoky chili-lime or rich garlic-butter shrimp.",
+      "image": "images/air-fryer-chili-lime-shrimp.jpg",
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "ingredients": [
+        "1 lb large raw shrimp, peeled and deveined",
+        "1 tablespoon olive oil (or melted butter for Garlic-Butter version)",
+        "1 teaspoon garlic powder",
+        "1 teaspoon chili powder (or 1/2 teaspoon Old Bay / paprika for Garlic-Butter)",
+        "1/2 teaspoon ground cumin (omit for Garlic-Butter)",
+        "1/2 teaspoon kosher salt",
+        "1/4 teaspoon black pepper",
+        "1 lime (or 1 lemon for Garlic-Butter), cut into wedges",
+        "2 tablespoons chopped cilantro or parsley, for serving (optional)"
+      ],
+      "sections": [
+        {
+          "heading": "Prep",
+          "steps": [
+            "Preheat air fryer to 400F.",
+            "Pat the shrimp very dry with paper towels so they sear instead of steam.",
+            "In a medium bowl, toss shrimp with olive oil (or melted butter), garlic powder, chili powder, cumin, salt, and pepper until evenly coated."
+          ]
+        },
+        {
+          "heading": "Air Fry",
+          "steps": [
+            "Spread shrimp in a single layer in the air fryer basket (work in two quick batches if crowded).",
+            "Air fry at 400F for 3 minutes, shake the basket, and cook 2-4 minutes more until shrimp are pink, opaque, and lightly crisped at the edges.",
+            "Squeeze fresh lime (or lemon) juice over the hot shrimp and scatter with cilantro or parsley."
+          ]
+        }
+      ],
+      "notes": [
+        "Garlic-Butter variation: swap olive oil for melted butter, use 1/2 teaspoon Old Bay or paprika in place of chili powder and cumin, and finish with lemon and parsley.",
+        "Great straight into warm tortillas for quick tacos, over rice bowls, or tossed onto a salad."
+      ]
+    },
+    {
       "slug": "thaieggplantcurry",
       "order": 9,
       "title": "Thai Eggplant Curry",
@@ -1975,6 +2102,129 @@
         }
       ],
       "notes": []
+    },
+    {
+      "slug": "air-fryer-hot-honey-brussels-sprouts",
+      "order": 30,
+      "title": "Hot Honey Air Fryer Brussels Sprouts",
+      "category": "Sides & Snacks",
+      "timeMinutes": 18,
+      "timeLabel": "18m",
+      "serves": "2-4",
+      "tags": [
+        "Air Fryer",
+        "Vegetarian",
+        "Sides",
+        "Quick",
+        "Easy"
+      ],
+      "keyIngredients": [
+        "Brussels sprouts",
+        "olive oil",
+        "hot honey",
+        "garlic powder",
+        "lemon"
+      ],
+      "equipment": "Air fryer, mixing bowl",
+      "wine": "",
+      "wineNote": "",
+      "image": "images/air-fryer-hot-honey-brussels-sprouts.jpg",
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "ingredients": [
+        "1 lb Brussels sprouts, trimmed and halved lengthwise",
+        "1 1/2 tablespoons olive oil",
+        "1/2 teaspoon kosher salt",
+        "1/4 teaspoon black pepper",
+        "1/2 teaspoon garlic powder (optional)",
+        "1 1/2 tablespoons hot honey (or regular honey + a pinch of red pepper flakes)",
+        "1/2 lemon, for squeezing (or 1 teaspoon apple cider vinegar)"
+      ],
+      "sections": [
+        {
+          "heading": "Prep",
+          "steps": [
+            "Preheat air fryer to 390F.",
+            "Toss halved Brussels sprouts in a bowl with olive oil, salt, pepper, and garlic powder until evenly coated."
+          ]
+        },
+        {
+          "heading": "Air Fry",
+          "steps": [
+            "Dump sprouts into the air fryer basket—include any loose outer leaves, as they turn into crispy chips.",
+            "Air fry at 390F for 7 minutes, shake the basket vigorously, and cook 5-7 minutes more until deeply browned, crispy on the edges, and tender inside."
+          ]
+        },
+        {
+          "heading": "Finish",
+          "steps": [
+            "Transfer hot sprouts to a serving bowl, drizzle with hot honey, and finish with a squeeze of lemon juice. Toss to glaze and serve immediately."
+          ]
+        }
+      ],
+      "notes": [
+        "Hold the hot honey until after cooking so the sugar doesn't scorch in the air fryer.",
+        "Works identically with 1 lb bite-size cauliflower florets."
+      ]
+    },
+    {
+      "slug": "air-fryer-crispy-baby-potatoes",
+      "order": 31,
+      "title": "No-Boil Crispy Baby Potatoes",
+      "category": "Sides & Snacks",
+      "timeMinutes": 22,
+      "timeLabel": "22m",
+      "serves": "2-3",
+      "tags": [
+        "Air Fryer",
+        "Vegetarian",
+        "Sides",
+        "Quick",
+        "Easy"
+      ],
+      "keyIngredients": [
+        "baby potatoes",
+        "olive oil",
+        "garlic powder",
+        "smoked paprika",
+        "dried rosemary"
+      ],
+      "equipment": "Air fryer, mixing bowl",
+      "wine": "",
+      "wineNote": "",
+      "image": "images/air-fryer-crispy-baby-potatoes.jpg",
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "ingredients": [
+        "1 lb baby gold or fingerling potatoes, halved (quarter larger ones so pieces are even)",
+        "1 1/2 tablespoons olive oil",
+        "3/4 teaspoon kosher salt",
+        "1/4 teaspoon black pepper",
+        "1/2 teaspoon garlic powder",
+        "1/2 teaspoon smoked paprika (optional)",
+        "1/2 teaspoon dried rosemary or Italian seasoning (optional)"
+      ],
+      "sections": [
+        {
+          "heading": "Prep",
+          "steps": [
+            "Preheat air fryer to 390F.",
+            "Toss the halved potatoes in a bowl with olive oil, salt, pepper, garlic powder, smoked paprika, and rosemary until well coated."
+          ]
+        },
+        {
+          "heading": "Air Fry",
+          "steps": [
+            "Dump potatoes into the air fryer basket in a mostly single layer.",
+            "Air fry at 390F for 9 minutes, then shake the basket well.",
+            "Continue air frying for 7-9 minutes more, until golden brown, crispy outside, and fork-tender inside.",
+            "Taste and finish with a pinch of flaky salt right out of the basket."
+          ]
+        }
+      ],
+      "notes": [
+        "For extra-crispy cheesy edges, toss with 2 tablespoons grated Parmesan during the last 2 minutes of cooking."
+      ]
     },
     {
       "slug": "chocolatecrackpie",
