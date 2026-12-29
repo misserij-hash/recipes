@@ -126,6 +126,16 @@ def parse_recipe_markdown(path: Path):
     if image and not (ROOT / image).exists():
         image = ""
 
+    alt_image = meta.get("alt_image", "")
+    if alt_image and not (ROOT / alt_image).exists():
+        alt_image = ""
+    if not alt_image:
+        for ext in (".jpg", ".jpeg", ".webp", ".png"):
+            candidate = f"images/alt/{slug}{ext}"
+            if (ROOT / candidate).exists():
+                alt_image = candidate
+                break
+
     tags = meta.get("tags", [])
     if isinstance(tags, str):
         tags = [t.strip() for t in tags.split(",") if t.strip()]
@@ -169,6 +179,7 @@ def parse_recipe_markdown(path: Path):
         "wine": meta.get("wine", ""),
         "wineNote": meta.get("wine_note", ""),
         "image": image,
+        "altImage": alt_image,
         "sourceLabel": meta.get("source_label", ""),
         "sourceUrl": meta.get("source_url", ""),
         "ingredients": ingredients,

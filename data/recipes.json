@@ -34,6 +34,7 @@
       "wine": "Vermentino or Pinot Grigio",
       "wineNote": "Crisp, saline Italian white that cuts the anchovy richness and cools the red pepper flakes.",
       "image": "images/spaghetti-w-anchovies-garlic-and-red-pepper.jpg",
+      "altImage": "images/alt/spaghetti-w-anchovies-garlic-and-red-pepper.jpg",
       "sourceLabel": "NYT Cooking",
       "sourceUrl": "https://cooking.nytimes.com/recipes/12168-midnight-pasta-with-garlic-anchovy-capers-and-red-pepper",
       "ingredients": [
@@ -95,6 +96,7 @@
       "wine": "Oregon Pinot Noir or Barbera d’Alba",
       "wineNote": "Bright acidity and earthy red fruit balance the creamy squash risotto and seared steak.",
       "image": "images/searedsteakwithrisotto.jpg",
+      "altImage": "images/alt/searedsteakwithrisotto.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
       "ingredients": [
@@ -183,6 +185,7 @@
       "wine": "Sauvignon Blanc or Grüner Veltliner",
       "wineNote": "Zesty, herbal acidity handles tangy marinated artichokes and sweet roasted red peppers effortlessly.",
       "image": "images/rotiniwithredpepper.jpg",
+      "altImage": "images/alt/rotiniwithredpepper.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
       "ingredients": [
@@ -266,6 +269,7 @@
       "wine": "Chianti Classico or Barbera d’Asti",
       "wineNote": "Lively cherry acidity slices right through sweet Italian sausage and sage brown butter.",
       "image": "images/italiansausageorecchiette.jpg",
+      "altImage": "images/alt/italiansausageorecchiette.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
       "ingredients": [
@@ -352,6 +356,7 @@
       "wine": "Chablis (Unoaked Chardonnay) or Pinot Noir",
       "wineNote": "Mineral-driven white cuts through heavy cream, while a silky Pinot echoes earthy mushrooms and sage.",
       "image": "images/creamy-mushroom-farfalle.jpg",
+      "altImage": "images/alt/creamy-mushroom-farfalle.jpg",
       "sourceLabel": "Vegetarian Gastronomy",
       "sourceUrl": "https://vegetariangastronomy.com",
       "ingredients": [
@@ -427,6 +432,7 @@
       "wine": "White Burgundy (Mâcon-Villages) or Soave Classico",
       "wineNote": "Subtle creamy texture with crisp citrus acidity mirrors sweet corn, toasted hazelnuts, and burrata.",
       "image": "images/sweetcornrisottowithburrata.jpg",
+      "altImage": "images/alt/sweetcornrisottowithburrata.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
       "ingredients": [
@@ -517,6 +523,7 @@
       "wine": "Alto Adige Pinot Grigio or Muscadet",
       "wineNote": "Zippy, lemony dry white that lifts the garlic-butter sauce and echoes the white wine in the pan.",
       "image": "images/shrimpscampi.jpg",
+      "altImage": "images/alt/shrimpscampi.jpg",
       "sourceLabel": "Basically",
       "sourceUrl": "https://www.bonappetit.com/recipe/shrimp-scampi-pasta",
       "ingredients": [
@@ -607,6 +614,7 @@
       "wine": "Off-Dry Riesling or Chilled Lambrusco",
       "wineNote": "Crisp sweetness and lively acidity cool the fermented gochujang heat and slice through the garlicky butter sauce.",
       "image": "images/gochujang-buttered-noodles.jpg",
+      "altImage": "images/alt/gochujang-buttered-noodles.jpg",
       "sourceLabel": "NYT Cooking",
       "sourceUrl": "https://cooking.nytimes.com/recipes/1024066-gochujang-buttered-noodles",
       "ingredients": [
@@ -675,6 +683,7 @@
       "wine": "Chianti Classico or Dry Rosé",
       "wineNote": "Vibrant Italian acidity cuts the creamy tomato-Parmesan sauce while echoing the caramelized tomato depth.",
       "image": "images/rigatoni-with-easy-vodka-sauce.jpg",
+      "altImage": "images/alt/rigatoni-with-easy-vodka-sauce.jpg",
       "sourceLabel": "Bon Appétit",
       "sourceUrl": "https://www.bonappetit.com/recipe/rigatoni-with-easy-vodka-sauce",
       "ingredients": [
@@ -750,6 +759,7 @@
       "wine": "Dry Lambrusco or Off-Dry Riesling",
       "wineNote": "Lively acidity and a touch of fruit cut through the creamy Parmesan sauce while cooling spicy-savory gochujang.",
       "image": "images/gochujang-pasta.jpg",
+      "altImage": "images/alt/gochujang-pasta.jpg",
       "sourceLabel": "Trader Joe's 5 Items or Less",
       "sourceUrl": "",
       "ingredients": [
@@ -809,6 +819,7 @@
       "wine": "Dry Lambrusco or Barbera d’Alba",
       "wineNote": "Bright Italian acidity and lively fruit cut through the buttery cream sauce while balancing the savory-spicy chili onion crisp.",
       "image": "images/rigatoni-creamy-chili-onion-crisp.jpg",
+      "altImage": "images/alt/rigatoni-creamy-chili-onion-crisp.jpg",
       "sourceLabel": "",
       "sourceUrl": "",
       "ingredients": [
@@ -870,6 +881,7 @@
       "wine": "Off-Dry Riesling or Dry Rosé",
       "wineNote": "Juicy stone fruit and crisp acidity balance the sweet-savory honey and soy glaze.",
       "image": "images/honeysoychickenthighs.jpg",
+      "altImage": "images/alt/honeysoychickenthighs.jpg",
       "sourceLabel": "She Wears Many Hats",
       "sourceUrl": "https://shewearsmanyhats.com/on-the-dark-side/",
       "ingredients": [
@@ -926,6 +938,7 @@
       "wine": "Côtes du Rhône or Syrah",
       "wineNote": "Peppery, plush dark fruit stands up to seared beef, rich onion gravy, and melted Gruyère.",
       "image": "images/frenchonionsoupburgers.jpg",
+      "altImage": "images/alt/frenchonionsoupburgers.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
       "ingredients": [
@@ -1004,6 +1017,7 @@
       "wine": "Montepulciano d’Abruzzo or Zinfandel",
       "wineNote": "Juicy, medium-bodied red with enough fruit and spice for Italian sausage, sharp cheddar, and baked crust.",
       "image": "images/sbccalzone.jpg",
+      "altImage": "images/alt/sbccalzone.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
       "ingredients": [
@@ -1076,6 +1090,7 @@
       "wine": "Sancerre or Albariño",
       "wineNote": "Crisp citrus and subtle herbal notes complement sweet seared scallops, creamy basil dressing, and avocado.",
       "image": "images/searedscallopsalad.jpg",
+      "altImage": "images/alt/searedscallopsalad.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
       "ingredients": [
@@ -1166,6 +1181,7 @@
       "wine": "Valpolicella Ripasso or Garnacha",
       "wineNote": "Ripe, gently spiced red fruit bridges savory ground beef, sweet raisins, pine nuts, and balsamic glaze.",
       "image": "images/stuffedpeppers.jpg",
+      "altImage": "images/alt/stuffedpeppers.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
       "ingredients": [
@@ -1258,6 +1274,7 @@
       "wine": "Albariño or Crisp Pinot Gris",
       "wineNote": "Bright, lime-kissed acidity refreshes the palate alongside sriracha heat, toasted coconut, and pineapple.",
       "image": "images/spicycoconutshrimptostadas.jpg",
+      "altImage": "images/alt/spicycoconutshrimptostadas.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
       "ingredients": [
@@ -1347,6 +1364,7 @@
       "wine": "Malbec or Cabernet Sauvignon",
       "wineNote": "Bold dark berry fruit and firm structure stand up to cheddar-stuffed beef and sweet-tangy tomato onion jam.",
       "image": "images/juicylucyburger.jpg",
+      "altImage": "images/alt/juicylucyburger.jpg",
       "sourceLabel": "HelloFresh",
       "sourceUrl": "https://www.hellofresh.com/recipes/juicy-lucy-burger-5dfd02222719f6376847b7aa",
       "ingredients": [
@@ -1431,6 +1449,7 @@
       "wine": "Côtes du Rhône or Dry Grenache Rosé",
       "wineNote": "Warm spice, ripe berry fruit, and bright acidity match the cumin, paprika, and charred lemon-roasted chicken.",
       "image": "images/oven-roasted-chicken-shawarma.jpg",
+      "altImage": "images/alt/oven-roasted-chicken-shawarma.jpg",
       "sourceLabel": "NYT Cooking",
       "sourceUrl": "https://cooking.nytimes.com/recipes/1017161-oven-roasted-chicken-shawarma",
       "ingredients": [
@@ -1502,6 +1521,7 @@
       "wine": "Pinot Noir or Off-Dry Riesling",
       "wineNote": "Silky red fruit complements rich seared salmon while lively acidity cuts the sweet-savory honey soy glaze.",
       "image": "images/honey-garlic-salmon.jpg",
+      "altImage": "images/alt/honey-garlic-salmon.jpg",
       "sourceLabel": "RecipeTin Eats",
       "sourceUrl": "https://www.recipetineats.com/honey-garlic-salmon-5-ingredients-15-minutes/",
       "ingredients": [
@@ -1571,6 +1591,7 @@
       "wine": "Chianti Classico or Barbera d’Alba",
       "wineNote": "Bright cherry acidity and herbal notes cut through savory roasted Italian sausage and charred veggies.",
       "image": "images/air-fryer-italian-sausage-veggies.jpg",
+      "altImage": "images/alt/air-fryer-italian-sausage-veggies.jpg",
       "sourceLabel": "",
       "sourceUrl": "",
       "ingredients": [
@@ -1635,6 +1656,7 @@
       "wine": "Albariño or Crisp Sauvignon Blanc",
       "wineNote": "Zesty citrus and brisk minerality pair effortlessly with smoky chili-lime or rich garlic-butter shrimp.",
       "image": "images/air-fryer-chili-lime-shrimp.jpg",
+      "altImage": "images/alt/air-fryer-chili-lime-shrimp.jpg",
       "sourceLabel": "",
       "sourceUrl": "",
       "ingredients": [
@@ -1697,6 +1719,7 @@
       "wine": "Vermentino or Sauvignon Blanc",
       "wineNote": "Herbal, citrus-driven white mirrors the basil-kale pesto and cuts through melted Unexpected Cheddar.",
       "image": "images/5-minute-chicken-sandwich.jpg",
+      "altImage": "images/alt/5-minute-chicken-sandwich.jpg",
       "sourceLabel": "Trader Joe's 5 Items or Less",
       "sourceUrl": "",
       "ingredients": [
@@ -1755,6 +1778,7 @@
       "wine": "Cabernet Franc or Malbec",
       "wineNote": "Savory dark fruit and a subtle herbal note echo sautéed bell peppers, seared steak, and melted provolone.",
       "image": "images/ciabatta-cheesesteak.jpg",
+      "altImage": "images/alt/ciabatta-cheesesteak.jpg",
       "sourceLabel": "Trader Joe's 5 Items or Less",
       "sourceUrl": "",
       "ingredients": [
@@ -1818,6 +1842,7 @@
       "wine": "Dry Riesling or Chilled Beaujolais",
       "wineNote": "Zesty fruit and bright acidity match tangy mustard-style Carolina Gold BBQ sauce and caramelized peppers and onions.",
       "image": "images/carolina-gold-hot-dog.jpg",
+      "altImage": "images/alt/carolina-gold-hot-dog.jpg",
       "sourceLabel": "Trader Joe's 5 Items or Less",
       "sourceUrl": "",
       "ingredients": [
@@ -1876,6 +1901,7 @@
       "wine": "Côtes du Rhône Rosé or Crisp Pinot Grigio",
       "wineNote": "Bright berry and citrus notes complement warm shawarma spices, tangy tzatziki, and crisp red onion.",
       "image": "images/chicken-shawarma-pita-pocket.jpg",
+      "altImage": "images/alt/chicken-shawarma-pita-pocket.jpg",
       "sourceLabel": "Trader Joe's 5 Items or Less",
       "sourceUrl": "",
       "ingredients": [
@@ -1929,6 +1955,7 @@
       "wine": "Off-Dry Riesling or Gewürztraminer",
       "wineNote": "Aromatic stone fruit and a hint of sweetness tame red curry heat and pair effortlessly with coconut milk.",
       "image": "images/thaieggplantcurry.jpg",
+      "altImage": "images/alt/thaieggplantcurry.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
       "ingredients": [
@@ -2018,6 +2045,7 @@
       "wine": "Chilled Beaujolais (Gamay) or Dry Lambrusco",
       "wineNote": "Juicy, low-tannin red served slightly chilled handles both seared steak and spicy coconut curry.",
       "image": "images/thaisteakcurry.jpg",
+      "altImage": "images/alt/thaisteakcurry.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
       "ingredients": [
@@ -2113,6 +2141,7 @@
       "wine": "Off-Dry German Riesling or Sparkling Rosé",
       "wineNote": "Crisp bubbles or bright limey acidity cool the sambal heat and lift the sweet-salty pork fried rice.",
       "image": "images/porknasigoreng.jpg",
+      "altImage": "images/alt/porknasigoreng.jpg",
       "sourceLabel": "Plated",
       "sourceUrl": "",
       "ingredients": [
@@ -2205,6 +2234,7 @@
       "wine": "Chenin Blanc or Dry Provence Rosé",
       "wineNote": "Vibrant orchard fruit and crisp acidity complement smoky cinnamon spices, apricots, and spicy crema.",
       "image": "images/roastedcauliflower.jpg",
+      "altImage": "images/alt/roastedcauliflower.jpg",
       "sourceLabel": "HelloFresh",
       "sourceUrl": "",
       "ingredients": [
@@ -2297,6 +2327,7 @@
       "wine": "Kabinett Riesling or Chilled Beaujolais (Gamay)",
       "wineNote": "Low-tannin fruit and brisk acidity calm the Szechuan heat and match the sweet soy glaze and ginger.",
       "image": "images/szechuanpork.jpg",
+      "altImage": "images/alt/szechuanpork.jpg",
       "sourceLabel": "HelloFresh",
       "sourceUrl": "https://www.hellofresh.com/recipes/szechuan-pork-green-bean-stir-fry-5df683de39b70a23332c458a",
       "ingredients": [
@@ -2376,6 +2407,7 @@
       "wine": "Assyrtiko or Dry Grenache Rosé",
       "wineNote": "Crisp mineral acidity refreshes the palate alongside spiced chicken shawarma, cool tzatziki, and cucumber.",
       "image": "images/mediterranean-chicken-shawarma-bowl.jpg",
+      "altImage": "images/alt/mediterranean-chicken-shawarma-bowl.jpg",
       "sourceLabel": "Trader Joe's 5 Items or Less",
       "sourceUrl": "",
       "ingredients": [
@@ -2432,6 +2464,7 @@
       "wine": "Off-Dry Riesling or Gewürztraminer",
       "wineNote": "Aromatic stone fruit and gentle sweetness balance warm Thai yellow curry spices and rich coconut cream.",
       "image": "images/crockpot-chicken-curry.jpg",
+      "altImage": "images/alt/crockpot-chicken-curry.jpg",
       "sourceLabel": "Trader Joe's 5 Items or Less",
       "sourceUrl": "",
       "ingredients": [
@@ -2494,6 +2527,7 @@
       "wine": "Off-Dry Riesling or Pinot Gris",
       "wineNote": "Lush orchard fruit and crisp acidity lift creamy coconut yellow curry and savory umami-seasoned veggies.",
       "image": "images/curry-chicken-stir-fry.jpg",
+      "altImage": "images/alt/curry-chicken-stir-fry.jpg",
       "sourceLabel": "Trader Joe's 5 Items or Less",
       "sourceUrl": "",
       "ingredients": [
@@ -2550,6 +2584,7 @@
       "wine": "",
       "wineNote": "",
       "image": "images/jalapenochorizoqueso.jpg",
+      "altImage": "images/alt/jalapenochorizoqueso.jpg",
       "sourceLabel": "Chrissy Teigen’s ‘Cravings’",
       "sourceUrl": "",
       "ingredients": [
@@ -2611,6 +2646,7 @@
       "wine": "",
       "wineNote": "",
       "image": "images/crispysmashedpotatoes.jpg",
+      "altImage": "images/alt/crispysmashedpotatoes.jpg",
       "sourceLabel": "How Sweet Eats",
       "sourceUrl": "https://www.howsweeteats.com/2019/05/crispy-smashed-potatoes/",
       "ingredients": [
@@ -2664,6 +2700,7 @@
       "wine": "",
       "wineNote": "",
       "image": "images/air-fryer-hot-honey-brussels-sprouts.jpg",
+      "altImage": "images/alt/air-fryer-hot-honey-brussels-sprouts.jpg",
       "sourceLabel": "",
       "sourceUrl": "",
       "ingredients": [
@@ -2728,6 +2765,7 @@
       "wine": "",
       "wineNote": "",
       "image": "images/air-fryer-crispy-baby-potatoes.jpg",
+      "altImage": "images/alt/air-fryer-crispy-baby-potatoes.jpg",
       "sourceLabel": "",
       "sourceUrl": "",
       "ingredients": [
@@ -2785,6 +2823,7 @@
       "wine": "",
       "wineNote": "",
       "image": "images/chocolatecrackpie.jpg",
+      "altImage": "images/alt/chocolatecrackpie.jpg",
       "sourceLabel": "The Kitchen Is My Playground",
       "sourceUrl": "https://www.thekitchenismyplayground.com/2015/07/chocolate-crack-pie.html",
       "ingredients": [
@@ -2833,6 +2872,7 @@
       "wine": "",
       "wineNote": "",
       "image": "images/bananabread.jpg",
+      "altImage": "images/alt/bananabread.jpg",
       "sourceLabel": "Allrecipes",
       "sourceUrl": "https://www.allrecipes.com/recipe/20144/banana-banana-bread/",
       "ingredients": [
@@ -2879,6 +2919,7 @@
       "wine": "",
       "wineNote": "",
       "image": "images/creme-brulee.jpg",
+      "altImage": "images/alt/creme-brulee.jpg",
       "sourceLabel": "Natasha’s Kitchen",
       "sourceUrl": "https://natashaskitchen.com/quick-creme-brulee-recipe/",
       "ingredients": [

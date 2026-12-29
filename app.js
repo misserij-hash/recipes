@@ -36,6 +36,7 @@
     mobileTab: 'ingredients',
     scale: 1,
     surpriseActive: false,
+    showAltImage: false,
     favorites: new Set(),
     collapsedCategories: new Set(),
     checkedIngredients: {},
@@ -592,26 +593,32 @@
   }
 
   function applyRouteFromHash() {
+    const prevSlug = state.activeSlug;
     const h = window.location.hash || '';
     if (h === '#/grocery') {
       state.view = 'grocery';
       state.activeSlug = null;
+      state.showAltImage = false;
       return;
     }
     const m = h.match(/^#\/recipe\/([^/?#]+)/);
     if (m) {
+      const nextSlug = decodeURIComponent(m[1]);
       state.view = 'recipe';
-      state.activeSlug = decodeURIComponent(m[1]);
+      state.activeSlug = nextSlug;
+      if (nextSlug !== prevSlug) state.showAltImage = false;
       return;
     }
     state.view = 'index';
     state.activeSlug = null;
+    state.showAltImage = false;
   }
 
   function navigateToRecipe(slug, { surprise = false } = {}) {
     state.surpriseActive = surprise;
     state.mobileTab = 'ingredients';
     state.scale = 1;
+    state.showAltImage = false;
     const targetHash = `#/recipe/${encodeURIComponent(slug)}`;
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;
@@ -625,6 +632,7 @@
 
   function navigateToGrocery() {
     state.surpriseActive = false;
+    state.showAltImage = false;
     releaseWakeLock();
     if (window.location.hash !== '#/grocery') {
       window.location.hash = '#/grocery';
@@ -638,6 +646,7 @@
 
   function navigateHome() {
     state.surpriseActive = false;
+    state.showAltImage = false;
     releaseWakeLock();
     if (window.location.hash) {
       history.pushState(null, '', window.location.pathname + window.location.search);
@@ -1016,11 +1025,31 @@
         </div>` : ''}
 
       <article class="detail-wrap">
-        ${recipe.image ? `
-          <div id="recipe-hero" class="recipe-hero" role="button" tabindex="0" aria-label="Expand recipe photo">
-            <img src="./${esc(recipe.image)}" alt="${esc(recipe.title)}" loading="eager" />
-            <span class="hero-zoom-hint">Tap to zoom</span>
-          </div>` : ''}
+        ${recipe.image ? (() => {
+          const hasAlt = Boolean(recipe.altImage);
+          const showingAlt = hasAlt && state.showAltImage;
+          const activeImg = showingAlt ? recipe.altImage : recipe.image;
+          return `
+          <div id="recipe-hero" class="recipe-hero${showingAlt ? ' is-alt-image' : ''}">
+            <button type="button" id="recipe-hero-zoom" class="recipe-hero-trigger" aria-label="Expand recipe photo">
+              <img id="recipe-hero-img" src="./${esc(activeImg)}" alt="${esc(recipe.title)}" fetchpriority="high" />
+              <span class="hero-zoom-hint">Tap to zoom</span>
+            </button>
+            ${hasAlt ? `
+              <button
+                type="button"
+                id="hero-alt-toggle"
+                class="hero-alt-toggle"
+                aria-pressed="${showingAlt ? 'true' : 'false'}"
+                aria-label="${showingAlt ? 'Show dish photo' : 'Show chef photo'}"
+                title="${showingAlt ? 'Show dish photo' : 'Show chef photo'}"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.5l2.2 6.3L20.5 11l-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2L12 2.5z"/>
+                </svg>
+              </button>` : ''}
+          </div>`;
+        })() : ''}
 
         <div class="recipe-header">
           <div class="recipe-kicker" data-cat="${categoryKey(recipe.category)}">${esc(recipe.category)}</div>
@@ -1380,11 +1409,26 @@
     if (againBtn) againBtn.addEventListener('click', () => pickSurpriseRecipe(recipe.slug));
 
     const hero = document.getElementById('recipe-hero');
-    if (hero && recipe.image) {
-      const open = () => openLightbox(`./${recipe.image}`, recipe.title);
-      hero.addEventListener('click', open);
-      hero.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    const heroZoom = document.getElementById('recipe-hero-zoom');
+    const heroImg = document.getElementById('recipe-hero-img');
+    const heroAltToggle = document.getElementById('hero-alt-toggle');
+    if (heroZoom && recipe.image) {
+      heroZoom.addEventListener('click', () => {
+        const activeImg = state.showAltImage && recipe.altImage ? recipe.altImage : recipe.image;
+        openLightbox(`./${activeImg}`, recipe.title);
+      });
+    }
+    if (heroAltToggle && hero && heroImg && recipe.altImage) {
+      heroAltToggle.addEventListener('click', () => {
+        state.showAltImage = !state.showAltImage;
+        const showingAlt = state.showAltImage;
+        const nextImg = showingAlt ? recipe.altImage : recipe.image;
+        heroImg.src = `./${nextImg}`;
+        hero.classList.toggle('is-alt-image', showingAlt);
+        heroAltToggle.setAttribute('aria-pressed', showingAlt ? 'true' : 'false');
+        const label = showingAlt ? 'Show dish photo' : 'Show chef photo';
+        heroAltToggle.setAttribute('aria-label', label);
+        heroAltToggle.setAttribute('title', label);
       });
     }
 

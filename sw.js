@@ -1,4 +1,4 @@
-const CACHE_NAME = 'recipe-index-v12';
+const CACHE_NAME = 'recipe-index-v13';
 const APP_SHELL = [
   './',
   './index.html',
