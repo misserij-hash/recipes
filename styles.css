@@ -882,6 +882,10 @@ a {
   background: transparent;
   cursor: zoom-in;
   position: relative;
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .recipe-hero-trigger:focus-visible {
@@ -895,15 +899,28 @@ a {
   object-fit: cover;
   object-position: center;
   display: block;
-  transition: transform 0.35s ease, opacity 0.2s ease;
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 0.35s ease, opacity 0.25s ease;
 }
 
-.recipe-hero.is-alt-image img {
-  object-position: center 22%;
+.recipe-hero.is-swapping img {
+  opacity: 0.35;
 }
 
 .recipe-hero-trigger:hover img {
   transform: scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe-hero img {
+    transition: none;
+  }
+  .recipe-hero-trigger:hover img {
+    transform: none;
+  }
 }
 
 .hero-zoom-hint {
@@ -918,64 +935,6 @@ a {
   font-size: 11px;
   backdrop-filter: blur(4px);
   pointer-events: none;
-}
-
-.hero-alt-toggle {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  z-index: 2;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 1px solid hsla(38, 45%, 96%, 0.22);
-  border-radius: 999px;
-  background: hsla(24, 15%, 10%, 0.52);
-  color: hsla(38, 45%, 96%, 0.86);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  backdrop-filter: blur(4px);
-  opacity: 0.72;
-  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-}
-
-.hero-alt-toggle::after {
-  content: "";
-  position: absolute;
-  inset: -8px;
-}
-
-.hero-alt-toggle svg {
-  width: 14px;
-  height: 14px;
-  display: block;
-  pointer-events: none;
-}
-
-.hero-alt-toggle:hover,
-.hero-alt-toggle:focus-visible {
-  opacity: 1;
-  background: hsla(24, 15%, 10%, 0.76);
-  color: #faf7f2;
-  border-color: hsla(38, 45%, 96%, 0.45);
-}
-
-.hero-alt-toggle:focus-visible {
-  outline: 2px solid #faf7f2;
-  outline-offset: 2px;
-}
-
-.hero-alt-toggle:active {
-  transform: scale(0.94);
-}
-
-.hero-alt-toggle[aria-pressed="true"] {
-  opacity: 0.96;
-  background: hsla(16, 72%, 44%, 0.86);
-  color: #fffaf3;
-  border-color: hsla(38, 80%, 88%, 0.55);
 }
 
 .recipe-header {

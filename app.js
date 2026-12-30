@@ -1032,22 +1032,9 @@
           return `
           <div id="recipe-hero" class="recipe-hero${showingAlt ? ' is-alt-image' : ''}">
             <button type="button" id="recipe-hero-zoom" class="recipe-hero-trigger" aria-label="Expand recipe photo">
-              <img id="recipe-hero-img" src="./${esc(activeImg)}" alt="${esc(recipe.title)}" fetchpriority="high" />
+              <img id="recipe-hero-img" src="./${esc(activeImg)}" alt="${esc(recipe.title)}" fetchpriority="high" draggable="false" />
               <span class="hero-zoom-hint">Tap to zoom</span>
             </button>
-            ${hasAlt ? `
-              <button
-                type="button"
-                id="hero-alt-toggle"
-                class="hero-alt-toggle"
-                aria-pressed="${showingAlt ? 'true' : 'false'}"
-                aria-label="${showingAlt ? 'Show dish photo' : 'Show chef photo'}"
-                title="${showingAlt ? 'Show dish photo' : 'Show chef photo'}"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2.5l2.2 6.3L20.5 11l-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2L12 2.5z"/>
-                </svg>
-              </button>` : ''}
           </div>`;
         })() : ''}
 
@@ -1411,24 +1398,79 @@
     const hero = document.getElementById('recipe-hero');
     const heroZoom = document.getElementById('recipe-hero-zoom');
     const heroImg = document.getElementById('recipe-hero-img');
-    const heroAltToggle = document.getElementById('hero-alt-toggle');
-    if (heroZoom && recipe.image) {
-      heroZoom.addEventListener('click', () => {
-        const activeImg = state.showAltImage && recipe.altImage ? recipe.altImage : recipe.image;
-        openLightbox(`./${activeImg}`, recipe.title);
-      });
-    }
-    if (heroAltToggle && hero && heroImg && recipe.altImage) {
-      heroAltToggle.addEventListener('click', () => {
+    if (heroZoom && hero && heroImg && recipe.image) {
+      let holdTimer = null;
+      let startX = 0;
+      let startY = 0;
+      let suppressNextClick = false;
+      const HOLD_DURATION_MS = 3000;
+
+      const cancelHold = () => {
+        if (holdTimer) {
+          clearTimeout(holdTimer);
+          holdTimer = null;
+        }
+      };
+
+      const toggleHeroAlt = () => {
+        if (!recipe.altImage) return;
         state.showAltImage = !state.showAltImage;
         const showingAlt = state.showAltImage;
-        const nextImg = showingAlt ? recipe.altImage : recipe.image;
-        heroImg.src = `./${nextImg}`;
+        const nextSrc = `./${showingAlt ? recipe.altImage : recipe.image}`;
+        hero.classList.add('is-swapping');
+        const finishSwap = () => {
+          hero.classList.remove('is-swapping');
+        };
+        heroImg.addEventListener('load', finishSwap, { once: true });
+        heroImg.addEventListener('error', finishSwap, { once: true });
+        heroImg.src = nextSrc;
+        if (heroImg.complete) finishSwap();
         hero.classList.toggle('is-alt-image', showingAlt);
-        heroAltToggle.setAttribute('aria-pressed', showingAlt ? 'true' : 'false');
-        const label = showingAlt ? 'Show dish photo' : 'Show chef photo';
-        heroAltToggle.setAttribute('aria-label', label);
-        heroAltToggle.setAttribute('title', label);
+        try {
+          if (navigator.vibrate) navigator.vibrate(25);
+        } catch (_) {}
+      };
+
+      if (recipe.altImage) {
+        heroZoom.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          suppressNextClick = false;
+          cancelHold();
+          startX = e.clientX;
+          startY = e.clientY;
+          holdTimer = setTimeout(() => {
+            holdTimer = null;
+            suppressNextClick = true;
+            toggleHeroAlt();
+          }, HOLD_DURATION_MS);
+        });
+
+        heroZoom.addEventListener('pointermove', (e) => {
+          if (!holdTimer) return;
+          if (Math.hypot(e.clientX - startX, e.clientY - startY) > 12) {
+            cancelHold();
+          }
+        });
+
+        heroZoom.addEventListener('pointerup', cancelHold);
+        heroZoom.addEventListener('pointercancel', cancelHold);
+        heroZoom.addEventListener('pointerleave', cancelHold);
+        heroZoom.addEventListener('contextmenu', (e) => e.preventDefault());
+        heroZoom.addEventListener('keydown', (e) => {
+          if (e.shiftKey && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            toggleHeroAlt();
+          }
+        });
+      }
+
+      heroZoom.addEventListener('click', () => {
+        if (suppressNextClick) {
+          suppressNextClick = false;
+          return;
+        }
+        const activeImg = state.showAltImage && recipe.altImage ? recipe.altImage : recipe.image;
+        openLightbox(`./${activeImg}`, recipe.title);
       });
     }
 
