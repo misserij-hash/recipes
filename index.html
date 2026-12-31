@@ -51,6 +51,80 @@
   <!-- Floating Cooking Timers Dock -->
   <div id="timer-dock" class="timer-dock" hidden aria-live="polite" aria-label="Active cooking timers"></div>
 
+  <!-- Cook Log Entry Modal (native <dialog> with light-dismiss) -->
+  <dialog id="cook-log-dialog" class="cook-dialog" closedby="any" aria-labelledby="cook-dialog-title">
+    <form id="cook-log-form" class="cook-dialog-form" novalidate>
+      <div class="cook-dialog-head">
+        <div class="cook-dialog-heading-group">
+          <h1 id="cook-dialog-title" class="cook-dialog-title">Log a Cook</h1>
+          <p id="cook-dialog-recipe" class="cook-dialog-subtitle"></p>
+        </div>
+        <button type="button" id="cook-dialog-close" class="cook-dialog-close" aria-label="Close dialog">✕</button>
+      </div>
+
+      <div class="cook-dialog-body">
+        <div class="cook-field-row">
+          <div class="cook-field">
+            <label for="cook-date-input" class="cook-label">Date made</label>
+            <input id="cook-date-input" name="cookedOn" type="date" class="cook-input" required />
+          </div>
+          <div class="cook-field cook-field--scale">
+            <span class="cook-label" id="cook-scale-label">Batch size</span>
+            <div class="cook-scale-group" role="group" aria-labelledby="cook-scale-label">
+              <button type="button" class="cook-scale-btn" data-cook-scale="0.5" aria-pressed="false">0.5×</button>
+              <button type="button" class="cook-scale-btn is-active" data-cook-scale="1" aria-pressed="true">1×</button>
+              <button type="button" class="cook-scale-btn" data-cook-scale="2" aria-pressed="false">2×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cook-field">
+          <div class="cook-label-row">
+            <label for="cook-note-input" class="cook-label">Notes for this cook <span class="cook-label-opt">(optional)</span></label>
+            <span id="cook-note-count" class="cook-char-count">0 / 2000</span>
+          </div>
+          <textarea
+            id="cook-note-input"
+            name="note"
+            class="cook-textarea"
+            rows="4"
+            maxlength="2000"
+            placeholder="Tweaks, substitutions, timing, who loved it, what to try next time…"
+            autofocus
+          ></textarea>
+        </div>
+
+        <p id="cook-dialog-signin-hint" class="cook-signin-hint" hidden>
+          You’ll be prompted to sign in with Google when saving so your log syncs across devices.
+        </p>
+
+        <div id="cook-dialog-error" class="cook-dialog-error" role="alert" hidden></div>
+      </div>
+
+      <div class="cook-dialog-foot">
+        <button type="button" id="cook-dialog-cancel" class="btn-secondary">Cancel</button>
+        <button type="submit" id="cook-dialog-submit" class="btn-primary">Save Cook</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete Cook Log Confirmation Modal -->
+  <dialog id="cook-delete-dialog" class="cook-dialog cook-dialog--compact" closedby="any" aria-labelledby="cook-delete-title">
+    <form method="dialog" class="cook-dialog-form">
+      <div class="cook-dialog-head">
+        <h1 id="cook-delete-title" class="cook-dialog-title">Delete this cook entry?</h1>
+        <button type="submit" value="cancel" class="cook-dialog-close" aria-label="Close dialog">✕</button>
+      </div>
+      <div class="cook-dialog-body">
+        <p id="cook-delete-desc" class="cook-delete-desc">This will remove the entry and its notes from your cooking log.</p>
+      </div>
+      <div class="cook-dialog-foot">
+        <button type="submit" value="cancel" class="btn-secondary" autofocus>Cancel</button>
+        <button type="submit" value="delete" id="cook-delete-confirm" class="btn-danger">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- Toast feedback -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 

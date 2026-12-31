@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "sunny-device-svg3r",
+    "production": "sunny-device-svg3r"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "apiKey": "AIzaSyAyOpm-zRNuPimuntnEaKkGpBbHCXJgfWE",
+  "appId": "1:290142331397:web:3d39b39be9572f270db26c",
+  "authDomain": "sunny-device-svg3r.firebaseapp.com",
+  "messagingSenderId": "290142331397",
+  "projectId": "sunny-device-svg3r",
+  "projectNumber": "290142331397",
+  "storageBucket": "sunny-device-svg3r.firebasestorage.app",
+  "version": "2",
+  "firestoreDatabaseId": "recipes-cooklog-db"
+}

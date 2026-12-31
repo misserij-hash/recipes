@@ -1,0 +1,143 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: /cookLogs/{logId}
+// Document ID: Auto-generated Firestore ID
+// Description: Per-user private cooking journal entries scoped by ownerId.
+//              No PII (email, phone, displayName) is stored in these documents.
+// Fields:
+//   - ownerId: string (required, immutable, 1..128 chars) - Firebase Auth UID of owner
+//   - recipeSlug: string (required, immutable, 1..120 chars, ^[a-z0-9-]+$) - Recipe slug
+//   - recipeTitle: string (required, 1..200 chars, non-blank) - Recipe title snapshot
+//   - cookedOn: string (required, length 10, YYYY-MM-DD) - Location-agnostic calendar date
+//               (regex validates format and month/day ranges; server timestamps use timestamp)
+//   - note: string (required, 0..2000 chars) - Personal cooking notes (empty string if none)
+//   - scale: number (required, 0.25..10) - Batch multiplier (int or float)
+//   - createdAt: timestamp (required, immutable, server time on create) - Creation timestamp
+//   - updatedAt: timestamp (required, server time on create/update) - Last-updated timestamp
+//
+// ===============================================================
+// Access Matrix
+// ===============================================================
+//
+// Collection: /cookLogs/{logId}
+//   - get:    Document owner only (isAuthenticated && resource.data.ownerId == request.auth.uid)
+//   - list:   Document owner only, aligned with client query where('ownerId', '==', user.uid)
+//   - create: Authenticated user creating own entry (ownerId == request.auth.uid,
+//             createdAt == request.time, updatedAt == request.time, valid schema)
+//   - update: Document owner only (resource.data.ownerId == request.auth.uid,
+//             immutable fields ['ownerId', 'recipeSlug', 'createdAt'] unchanged,
+//             mutable fields ['recipeTitle', 'cookedOn', 'note', 'scale', 'updatedAt'],
+//             updatedAt == request.time, valid schema)
+//   - delete: Document owner only (resource.data.ownerId == request.auth.uid)
+//
+// All other collections and subcollections: Denied by default.
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidRecipeSlug(slug) {
+      return isValidString(slug, 1, 120) && slug.matches("^[a-z0-9-]+$");
+    }
+
+    function isValidCalendarDate(dateStr) {
+      return dateStr is string
+        && dateStr.size() == 10
+        && dateStr.matches("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$");
+    }
+
+    function isValidScale(scale) {
+      return scale is number && scale >= 0.25 && scale <= 10;
+    }
+
+    // ===============================================================
+    // Domain Validators (Called on BOTH create and update)
+    // ===============================================================
+
+    function isValidCookLog(data) {
+      let allowedFields = [
+        'ownerId',
+        'recipeSlug',
+        'recipeTitle',
+        'cookedOn',
+        'note',
+        'scale',
+        'createdAt',
+        'updatedAt'
+      ];
+      return hasRequiredFields(data, allowedFields)
+        && hasOnlyAllowedFields(data, allowedFields)
+        && isValidString(data.ownerId, 1, 128)
+        && isValidRecipeSlug(data.recipeSlug)
+        && isValidString(data.recipeTitle, 1, 200)
+        && data.recipeTitle.trim().size() >= 1
+        && isValidCalendarDate(data.cookedOn)
+        && isValidString(data.note, 0, 2000)
+        && isValidScale(data.scale)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /cookLogs/{logId} {
+      // Owner-only reads; aligns with client query where('ownerId', '==', user.uid).
+      allow get, list: if isDocOwner();
+
+      // Owner-only creation with strict schema and authoritative server timestamps.
+      allow create: if isAuthenticated()
+        && isValidCookLog(request.resource.data)
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      // Owner-only updates with strict schema, locked immutable fields, and server updatedAt.
+      allow update: if isDocOwner()
+        && isValidCookLog(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'recipeSlug', 'createdAt'])
+        && request.resource.data.updatedAt == request.time;
+
+      // Owner-only deletion.
+      allow delete: if isDocOwner();
+    }
+
+    // Default deny for all other collections and nested subcollections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

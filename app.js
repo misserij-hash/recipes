@@ -8,12 +8,14 @@
     collapsed: 'recipe-index:collapsed:v1',
     grocery: 'recipe-index:grocery:v1',
     sort: 'recipe-index:sort:v1',
+    cookLogsCache: 'recipe-index:cook-logs-cache:v1',
     theme: 'recipe-index-theme'
   };
 
   const FILTER_PILLS = [
     { id: 'All', label: 'All' },
     { id: 'Saved', label: 'Saved', isFav: true },
+    { id: 'Made', label: 'Made', isMade: true },
     { id: 'Quick30', label: '≤ 30m' },
     { id: 'Pasta & Risotto', label: 'Pasta & Risotto' },
     { id: 'Beef', label: 'Beef' },
@@ -30,7 +32,7 @@
     categories: [],
     query: '',
     filter: 'All',
-    sortMode: 'grouped', // 'grouped' | 'quickest'
+    sortMode: 'grouped', // 'grouped' | 'quickest' | 'most-made'
     view: 'index',       // 'index' | 'recipe' | 'grocery'
     activeSlug: null,
     mobileTab: 'ingredients',
@@ -44,9 +46,29 @@
     grocery: { items: [], checked: {} },
     timers: [],
     keepAwake: false,
-    wakeLock: null
+    wakeLock: null,
+    // Cloud-synced cook logs & Google Sign-In state
+    authUser: null,
+    authReady: false,
+    authBusy: false,
+    authFallbackNeeded: false,
+    cloudAvailable: true,
+    syncFromCache: false,
+    syncPending: false,
+    syncError: '',
+    cookLogs: [],
+    cookLogsBySlug: new Map(),
+    cookDialog: {
+      mode: 'create',
+      recipe: null,
+      logId: null,
+      scale: 1,
+      saving: false
+    },
+    pendingDeleteLog: null
   };
 
+  let cloudSync = null;
   let toastTimer = null;
   let timerInterval = null;
   let nextTimerId = 1;
@@ -81,7 +103,36 @@
     } catch (_) {}
     try {
       const sort = localStorage.getItem(STORAGE_KEYS.sort);
-      if (sort === 'grouped' || sort === 'quickest') state.sortMode = sort;
+      if (sort === 'grouped' || sort === 'quickest' || sort === 'most-made') {
+        state.sortMode = sort;
+      }
+    } catch (_) {}
+    try {
+      const cached = JSON.parse(localStorage.getItem(STORAGE_KEYS.cookLogsCache) || 'null');
+      if (cached && Array.isArray(cached.logs)) {
+        state.cookLogs = cached.logs;
+        state.syncFromCache = true;
+        rebuildCookLogIndex();
+      }
+    } catch (_) {}
+  }
+
+  function saveCookLogsCache(uid, logs) {
+    try {
+      if (!uid) {
+        localStorage.removeItem(STORAGE_KEYS.cookLogsCache);
+        return;
+      }
+      localStorage.setItem(
+        STORAGE_KEYS.cookLogsCache,
+        JSON.stringify({ uid, logs, savedAt: Date.now() })
+      );
+    } catch (_) {}
+  }
+
+  function clearCookLogsCache() {
+    try {
+      localStorage.removeItem(STORAGE_KEYS.cookLogsCache);
     } catch (_) {}
   }
 
@@ -119,6 +170,125 @@
     try {
       localStorage.setItem(STORAGE_KEYS.sort, state.sortMode);
     } catch (_) {}
+  }
+
+  /* ---------------- Location-Agnostic Calendar Dates & Cook Log Helpers ---------------- */
+
+  const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function todayIsoDate() {
+    if (typeof Temporal !== 'undefined' && Temporal.Now && typeof Temporal.Now.plainDateISO === 'function') {
+      try {
+        return Temporal.Now.plainDateISO().toString();
+      } catch (_) {}
+    }
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function compareIsoDatesDesc(a, b) {
+    const sa = String(a || '');
+    const sb = String(b || '');
+    if (sa === sb) return 0;
+    if (typeof Temporal !== 'undefined' && Temporal.PlainDate && sa && sb) {
+      try {
+        return Temporal.PlainDate.compare(
+          Temporal.PlainDate.from(sb),
+          Temporal.PlainDate.from(sa)
+        );
+      } catch (_) {}
+    }
+    return sb.localeCompare(sa);
+  }
+
+  function formatCookDate(iso, { short = false } = {}) {
+    const str = String(iso || '').trim();
+    const m = str.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return str;
+    const year = Number(m[1]);
+    const month = Number(m[2]);
+    const day = Number(m[3]);
+    const currentYear = Number(todayIsoDate().slice(0, 4));
+    const omitYear = short && year === currentYear;
+
+    if (typeof Temporal !== 'undefined' && Temporal.PlainDate) {
+      try {
+        const pd = Temporal.PlainDate.from(str);
+        return pd.toLocaleString(
+          undefined,
+          omitYear
+            ? { month: 'short', day: 'numeric' }
+            : { month: 'short', day: 'numeric', year: 'numeric' }
+        );
+      } catch (_) {}
+    }
+
+    const monthName = SHORT_MONTHS[month - 1] || m[2];
+    return omitYear ? `${monthName} ${day}` : `${monthName} ${day}, ${year}`;
+  }
+
+  function rebuildCookLogIndex() {
+    const bySlug = new Map();
+    for (const log of state.cookLogs) {
+      if (!log || typeof log.recipeSlug !== 'string') continue;
+      if (!bySlug.has(log.recipeSlug)) bySlug.set(log.recipeSlug, []);
+      bySlug.get(log.recipeSlug).push(log);
+    }
+    for (const list of bySlug.values()) {
+      list.sort((a, b) => {
+        const dateCmp = compareIsoDatesDesc(a.cookedOn, b.cookedOn);
+        if (dateCmp !== 0) return dateCmp;
+        return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+      });
+    }
+    state.cookLogsBySlug = bySlug;
+  }
+
+  function getRecipeCookLogs(slug) {
+    return state.cookLogsBySlug.get(slug) || [];
+  }
+
+  function getRecipeCookCount(slug) {
+    return getRecipeCookLogs(slug).length;
+  }
+
+  function getRecipeLastCooked(slug) {
+    const logs = getRecipeCookLogs(slug);
+    return logs.length ? logs[0].cookedOn : '';
+  }
+
+  function getCookLogStats() {
+    let madeRecipes = 0;
+    for (const r of state.recipes) {
+      if (getRecipeCookCount(r.slug) > 0) madeRecipes++;
+    }
+    return {
+      totalCooks: state.cookLogs.length,
+      madeRecipes
+    };
+  }
+
+  function getStandaloneSignInUrl() {
+    if (cloudSync && typeof cloudSync.getStandaloneSignInUrl === 'function') {
+      return cloudSync.getStandaloneSignInUrl();
+    }
+    const url = new URL(window.location.href);
+    if (url.hostname === '127.0.0.1') url.hostname = 'localhost';
+    return url.toString();
+  }
+
+  function isEmbeddedWebview() {
+    if (cloudSync && typeof cloudSync.isEmbeddedContext === 'function') {
+      return cloudSync.isEmbeddedContext();
+    }
+    try {
+      return window.self !== window.top;
+    } catch (_) {
+      return true;
+    }
   }
 
   /* ---------------- Text, Fraction & Step Formatting ---------------- */
@@ -561,6 +731,7 @@
   function matchesFilter(recipe, filterId) {
     if (filterId === 'All') return true;
     if (filterId === 'Saved') return state.favorites.has(recipe.slug);
+    if (filterId === 'Made') return getRecipeCookCount(recipe.slug) > 0;
     if (filterId === 'Quick30') return typeof recipe.timeMinutes === 'number' && recipe.timeMinutes <= 30;
     if (filterId === 'Pasta & Risotto') return recipe.category === 'Pasta & Risotto';
     if (filterId === 'Sides & Baking') {
@@ -574,6 +745,7 @@
     return state.recipes.filter((r) => {
       if (!matchesFilter(r, state.filter)) return false;
       if (!q) return true;
+      const cookNotes = getRecipeCookLogs(r.slug).map((l) => l.note || '');
       const hay = [
         r.title,
         r.category,
@@ -584,7 +756,8 @@
         ...(r.tags || []),
         ...(r.keyIngredients || []),
         ...(r.ingredients || []),
-        ...(r.notes || [])
+        ...(r.notes || []),
+        ...cookNotes
       ]
         .join(' ')
         .toLowerCase();
@@ -746,14 +919,86 @@
     sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
     back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
     share: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>',
-    chevron: '<svg class="index-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>'
+    chevron: '<svg class="index-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
+    checkCircle: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+    plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+    edit: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+    trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>'
   };
 
   /* ---------------- Rendering ---------------- */
 
-  function renderRecipeRowHtml(r, { showCatDot = false } = {}) {
+  function renderAccountBarHtml() {
+    const stats = getCookLogStats();
+    const standaloneUrl = getStandaloneSignInUrl();
+    const showFallbackLink = state.authFallbackNeeded || isEmbeddedWebview();
+
+    if (state.authUser) {
+      const label = stats.totalCooks > 0
+        ? `${stats.totalCooks} ${stats.totalCooks === 1 ? 'cook' : 'cooks'} across ${stats.madeRecipes} ${stats.madeRecipes === 1 ? 'dish' : 'dishes'}`
+        : 'Cook Log connected · 0 cooks logged';
+      const syncStateClass = state.syncPending
+        ? 'is-pending'
+        : state.syncFromCache && !navigator.onLine
+          ? 'is-offline'
+          : 'is-synced';
+      const syncStateText = state.syncPending
+        ? 'Syncing…'
+        : state.syncFromCache && !navigator.onLine
+          ? 'Offline cache'
+          : 'Synced';
+      return `
+        <div class="account-bar is-signed-in" aria-live="polite">
+          <div class="account-bar-info">
+            <span class="sync-dot ${syncStateClass}" aria-hidden="true"></span>
+            <span class="account-bar-text"><strong>${esc(label)}</strong> · ${esc(syncStateText)}</span>
+          </div>
+          <button type="button" class="account-bar-btn" data-google-signout ${state.authBusy ? 'disabled' : ''}>Sign out</button>
+        </div>`;
+    }
+
+    if (!state.cloudAvailable) {
+      const offlineText = stats.totalCooks > 0
+        ? `Offline · ${stats.totalCooks} cached ${stats.totalCooks === 1 ? 'cook' : 'cooks'}`
+        : 'Offline · Sign in when connected to sync cook log';
+      return `
+        <div class="account-bar is-offline">
+          <div class="account-bar-info">
+            <span class="sync-dot is-offline" aria-hidden="true"></span>
+            <span class="account-bar-text">${esc(offlineText)}</span>
+          </div>
+        </div>`;
+    }
+
+    return `
+      <div class="account-bar">
+        <div class="account-bar-info">
+          <span class="account-bar-text"><strong>Cook Log</strong> · Track times made &amp; notes across devices</span>
+        </div>
+        <div class="account-bar-actions">
+          ${showFallbackLink
+            ? `<a href="${esc(standaloneUrl)}" target="_blank" rel="noopener noreferrer" class="account-bar-btn is-primary">Open in Browser to Sign In ↗</a>`
+            : `<button type="button" class="account-bar-btn is-primary" data-google-signin ${state.authBusy || !state.authReady ? 'disabled' : ''}>${state.authBusy ? 'Signing in…' : 'Sign in'}</button>`
+          }
+        </div>
+      </div>`;
+  }
+
+  function renderRecipeRowHtml(r, { showCatDot = false, showCookMeta = false } = {}) {
     const saved = state.favorites.has(r.slug);
+    const cookCount = getRecipeCookCount(r.slug);
+    const lastCooked = getRecipeLastCooked(r.slug);
     const preview = (r.keyIngredients || []).join(' · ');
+    const subHtml = showCookMeta && cookCount > 0 && lastCooked
+      ? `<span class="row-last-cooked">Last made ${esc(formatCookDate(lastCooked, { short: true }))}</span>${preview ? ` · ${esc(preview)}` : ''}`
+      : esc(preview);
+
+    const cookBadgeHtml = cookCount > 0
+      ? `<span class="cook-count-pill" title="Made ${cookCount} ${cookCount === 1 ? 'time' : 'times'}${lastCooked ? ` · Last on ${formatCookDate(lastCooked)}` : ''}" aria-label="Made ${cookCount} ${cookCount === 1 ? 'time' : 'times'}">✓ ${cookCount}×</span>`
+      : showCookMeta
+        ? '<span class="cook-count-pill is-zero" aria-label="Not made yet">0×</span>'
+        : '';
+
     return `
       <li class="recipe-row">
         <a href="#/recipe/${encodeURIComponent(r.slug)}" class="recipe-row-link" data-open-recipe="${esc(r.slug)}" title="${esc(r.title)}">
@@ -761,9 +1006,10 @@
             ${showCatDot ? `<span class="row-cat-dot" data-cat="${categoryKey(r.category)}" aria-hidden="true"></span>` : ''}
             <span class="recipe-row-title">${esc(r.title)}</span>
           </div>
-          <p class="recipe-row-ingredients">${esc(preview)}</p>
+          <p class="recipe-row-ingredients">${subHtml}</p>
         </a>
         <div class="recipe-row-aside">
+          ${cookBadgeHtml}
           ${r.timeLabel ? `<span class="time-mono" title="Prep & cook total">${esc(r.timeLabel)}</span>` : ''}
           <button
             type="button"
@@ -778,14 +1024,47 @@
 
   function renderIndexListMarkup(filtered) {
     if (!filtered.length) {
-      const emptyMsg = state.filter === 'Saved' && !state.favorites.size
-        ? 'Tap the star next to any recipe to bookmark your go-tos here.'
-        : 'Try searching a simpler ingredient like “garlic”, “shrimp”, or “rice”.';
+      let emptyMsg = 'Try searching a simpler ingredient like “garlic”, “shrimp”, or “rice”.';
+      if (state.filter === 'Saved' && !state.favorites.size) {
+        emptyMsg = 'Tap the star next to any recipe to bookmark your go-tos here.';
+      } else if (state.filter === 'Made') {
+        emptyMsg = state.authUser
+          ? 'Open any recipe and tap + Made It to start logging dishes you’ve cooked.'
+          : 'Sign in with Google above or open any recipe and tap + Made It to track dishes you’ve cooked.';
+      }
       return `
         <div class="empty-state">
           <h2>No matching recipes</h2>
           <p>${esc(emptyMsg)}</p>
           <button type="button" id="empty-reset-btn" class="btn-secondary">Show all ${state.recipes.length} recipes</button>
+        </div>`;
+    }
+
+    if (state.sortMode === 'most-made') {
+      const sorted = [...filtered].sort((a, b) => {
+        const ca = getRecipeCookCount(a.slug);
+        const cb = getRecipeCookCount(b.slug);
+        if (cb !== ca) return cb - ca;
+        if (ca > 0) {
+          const dateCmp = compareIsoDatesDesc(getRecipeLastCooked(a.slug), getRecipeLastCooked(b.slug));
+          if (dateCmp !== 0) return dateCmp;
+        }
+        return a.title.localeCompare(b.title);
+      });
+      const anyMade = sorted.some((r) => getRecipeCookCount(r.slug) > 0);
+      const hintHtml = !anyMade
+        ? `<div class="cook-sort-hint">${
+            state.authUser
+              ? 'No cooks logged yet — open any recipe and tap <strong>+ Made It</strong> to rank your go-to dishes here.'
+              : 'Sign in with Google above to load your synced counts, or open any recipe and tap <strong>+ Made It</strong>.'
+          }</div>`
+        : '';
+      return `
+        <div class="quickest-list">
+          ${hintHtml}
+          <ul class="recipe-list">
+            ${sorted.map((r) => renderRecipeRowHtml(r, { showCatDot: true, showCookMeta: true })).join('')}
+          </ul>
         </div>`;
     }
 
@@ -860,6 +1139,7 @@
         <div class="sort-toggle" role="group" aria-label="Sort recipes">
           <button type="button" class="sort-btn ${state.sortMode === 'grouped' ? 'is-active' : ''}" data-sort="grouped" aria-pressed="${state.sortMode === 'grouped'}">Grouped</button>
           <button type="button" class="sort-btn ${state.sortMode === 'quickest' ? 'is-active' : ''}" data-sort="quickest" aria-pressed="${state.sortMode === 'quickest'}">Quickest</button>
+          <button type="button" class="sort-btn ${state.sortMode === 'most-made' ? 'is-active' : ''}" data-sort="most-made" aria-pressed="${state.sortMode === 'most-made'}">Most Made</button>
         </div>
       </div>`;
   }
@@ -868,15 +1148,18 @@
     const filtered = getFilteredRecipes();
     const isDark = document.documentElement.dataset.theme === 'dark';
     const groceryCount = state.grocery.items.length;
+    const stats = getCookLogStats();
 
     document.title = 'Recipe Index — Kitchen Reference';
 
     const pillsHtml = FILTER_PILLS.map((p) => {
       const active = state.filter === p.id;
       const favCount = p.id === 'Saved' && state.favorites.size ? ` (${state.favorites.size})` : '';
-      const cls = ['filter-pill', active ? 'is-active' : '', p.isFav ? 'is-fav' : ''].filter(Boolean).join(' ');
+      const madeCount = p.id === 'Made' && stats.madeRecipes ? ` (${stats.madeRecipes})` : '';
+      const cls = ['filter-pill', active ? 'is-active' : '', p.isFav ? 'is-fav' : '', p.isMade ? 'is-made' : ''].filter(Boolean).join(' ');
+      const prefix = p.isFav ? '★ ' : p.isMade ? '✓ ' : '';
       return `<button type="button" class="${cls}" data-filter="${esc(p.id)}" aria-pressed="${active}">
-        ${p.isFav ? '★ ' : ''}${esc(p.label)}${favCount}
+        ${prefix}${esc(p.label)}${favCount}${madeCount}
       </button>`;
     }).join('');
 
@@ -902,6 +1185,8 @@
           </div>
         </header>
 
+        ${renderAccountBarHtml()}
+
         <div class="controls-sticky">
           <div class="search-box">
             ${ICONS.search}
@@ -912,9 +1197,9 @@
               autocomplete="off"
               autocorrect="off"
               spellcheck="false"
-              placeholder="Search dish, ingredient, or wine…"
+              placeholder="Search dish, ingredient, wine, or cook notes…"
               value="${esc(state.query)}"
-              aria-label="Search recipes, ingredients, and wine pairings"
+              aria-label="Search recipes, ingredients, wine pairings, and cook notes"
             />
             <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" ${state.query ? '' : 'hidden'}>✕</button>
           </div>
@@ -932,6 +1217,86 @@
       </main>`;
   }
 
+  function renderCookLogSectionHtml(recipe, cookLogs) {
+    const cookCount = cookLogs.length;
+    const standaloneUrl = getStandaloneSignInUrl();
+    const showFallbackLink = state.authFallbackNeeded || isEmbeddedWebview();
+
+    let bodyHtml = '';
+    if (!state.authUser && !cookCount) {
+      bodyHtml = `
+        <div class="cook-log-empty">
+          <p>Sign in with Google to record each time you make this dish and keep per-cook notes synced across your phone and computer.</p>
+          <div class="cook-log-empty-actions">
+            ${showFallbackLink
+              ? `<a href="${esc(standaloneUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Open in Browser to Sign In ↗</a>`
+              : `<button type="button" class="btn-secondary" data-google-signin ${state.authBusy || !state.authReady ? 'disabled' : ''}>${state.authBusy ? 'Signing in…' : 'Sign in with Google'}</button>`
+            }
+          </div>
+        </div>`;
+    } else if (!cookCount) {
+      bodyHtml = `
+        <div class="cook-log-empty">
+          <p>You haven’t logged making this recipe yet. Tap <strong>+ Made It</strong> to save the date and any tweaks or notes.</p>
+        </div>`;
+    } else {
+      bodyHtml = `
+        <ol class="cook-log-list">
+          ${cookLogs.map((entry, idx) => {
+            const instanceNum = cookLogs.length - idx;
+            const scaleBadge = entry.scale && entry.scale !== 1
+              ? `<span class="cook-entry-scale">${esc(String(entry.scale))}× batch</span>`
+              : '';
+            const pendingBadge = entry.pendingSync
+              ? '<span class="cook-entry-pending">Syncing…</span>'
+              : '';
+            const canMutate = Boolean(state.authUser);
+            return `
+              <li class="cook-entry-card">
+                <div class="cook-entry-head">
+                  <div class="cook-entry-meta">
+                    <span class="cook-entry-num">#${instanceNum}</span>
+                    <time class="cook-entry-date" datetime="${esc(entry.cookedOn)}">${esc(formatCookDate(entry.cookedOn))}</time>
+                    ${scaleBadge}
+                    ${pendingBadge}
+                  </div>
+                  ${canMutate ? `
+                    <div class="cook-entry-actions">
+                      <button type="button" class="cook-entry-btn" data-edit-cook="${esc(entry.id)}" aria-label="Edit cook #${instanceNum}">
+                        ${ICONS.edit}<span>Edit</span>
+                      </button>
+                      <button type="button" class="cook-entry-btn is-danger" data-delete-cook="${esc(entry.id)}" aria-label="Delete cook #${instanceNum}">
+                        ${ICONS.trash}
+                      </button>
+                    </div>` : ''}
+                </div>
+                ${entry.note
+                  ? `<p class="cook-entry-note">${esc(entry.note)}</p>`
+                  : '<p class="cook-entry-note is-empty">No notes added for this cook.</p>'}
+              </li>`;
+          }).join('')}
+        </ol>`;
+    }
+
+    return `
+      <section id="cook-log-section" class="cook-log-section" aria-labelledby="cook-log-heading">
+        <div class="pane-header cook-log-header">
+          <div class="cook-log-heading-wrap">
+            <h2 id="cook-log-heading" class="pane-heading">My Cook Log</h2>
+            <span class="cook-log-total-badge ${cookCount > 0 ? 'has-cooks' : ''}">${cookCount === 0 ? '0×' : `Made ${cookCount}×`}</span>
+          </div>
+          <div class="pane-tools">
+            ${state.authUser ? '<button type="button" class="reset-link" data-google-signout>Sign out</button>' : ''}
+            <button type="button" class="cook-log-add-inline" data-open-cook-dialog="create">
+              ${ICONS.plus}<span>Log Cook</span>
+            </button>
+          </div>
+        </div>
+        ${state.syncError ? `<div class="cook-sync-error" role="alert">${esc(state.syncError)}</div>` : ''}
+        ${bodyHtml}
+      </section>`;
+  }
+
   function renderDetailView(recipe) {
     const saved = state.favorites.has(recipe.slug);
     const checksMap = state.checkedIngredients[recipe.slug] || {};
@@ -940,6 +1305,9 @@
     const totalSteps = (recipe.sections || []).reduce((acc, s) => acc + s.steps.length, 0);
     const doneStepsCount = Object.values(stepsMap).filter(Boolean).length;
     const groceryEntry = getGroceryEntry(recipe.slug);
+    const cookLogs = getRecipeCookLogs(recipe.slug);
+    const cookCount = cookLogs.length;
+    const lastCooked = cookLogs.length ? cookLogs[0].cookedOn : '';
 
     document.title = `${recipe.title} — Recipe Index`;
 
@@ -998,6 +1366,13 @@
           </button>
         </div>`;
 
+    const cookSummaryHeadline = cookCount > 0
+      ? `Made ${cookCount} ${cookCount === 1 ? 'time' : 'times'}`
+      : 'Not made yet';
+    const cookSummarySub = cookCount > 0
+      ? `Last made ${esc(formatCookDate(lastCooked))} · <button type="button" class="cook-summary-jump" data-jump-cook-log>View log ↓</button>`
+      : 'Log each cook with date &amp; notes';
+
     return `
       <header class="detail-topbar">
         <div class="detail-topbar-inner">
@@ -1042,10 +1417,21 @@
           <div class="recipe-kicker" data-cat="${categoryKey(recipe.category)}">${esc(recipe.category)}</div>
           <h1 class="recipe-title">${esc(recipe.title)}</h1>
           <div class="recipe-meta-row">
+            ${cookCount > 0 ? `<button type="button" class="meta-chip is-mono is-cook-chip" data-jump-cook-log>✓ Made ${cookCount}×</button>` : ''}
             ${recipe.timeLabel ? `<span class="meta-chip is-mono">${esc(recipe.timeLabel)} total</span>` : ''}
             ${recipe.serves ? `<span class="meta-chip is-mono">${esc(scaleServesLabel(recipe.serves, state.scale))}</span>` : ''}
             ${(recipe.tags || []).map((t) => `<span class="meta-chip">${esc(t)}</span>`).join('')}
           </div>
+        </div>
+
+        <div class="cook-summary-bar ${cookCount > 0 ? 'has-cooks' : ''}">
+          <div class="cook-summary-info">
+            <div class="cook-summary-count">${ICONS.checkCircle}<span>${esc(cookSummaryHeadline)}</span></div>
+            <div class="cook-summary-sub">${cookSummarySub}</div>
+          </div>
+          <button type="button" class="cook-log-cta-btn" data-open-cook-dialog="create">
+            ${ICONS.plus}<span>Made It</span>
+          </button>
         </div>
 
         ${(recipe.equipment || recipe.wine) ? `
@@ -1118,6 +1504,8 @@
               </aside>` : ''}
           </section>
         </div>
+
+        ${renderCookLogSectionHtml(recipe, cookLogs)}
 
         ${sourceHtml ? `
           <footer class="detail-footer">
@@ -1257,14 +1645,16 @@
   }
 
   function bindIndexListEvents() {
-    const resetBtn = document.getElementById('reset-filters-btn') || document.getElementById('empty-reset-btn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        state.query = '';
-        state.filter = 'All';
-        render();
-      });
-    }
+    ['reset-filters-btn', 'empty-reset-btn'].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          state.query = '';
+          state.filter = 'All';
+          render();
+        });
+      }
+    });
 
     document.querySelectorAll('#results-meta-slot [data-sort]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1308,6 +1698,15 @@
     if (metaSlot) metaSlot.innerHTML = renderToolbarMarkup(filtered);
     if (resultsEl) resultsEl.innerHTML = renderIndexListMarkup(filtered);
     bindIndexListEvents();
+  }
+
+  function bindAuthButtons() {
+    document.querySelectorAll('[data-google-signin]').forEach((btn) => {
+      btn.addEventListener('click', handleGoogleSignIn);
+    });
+    document.querySelectorAll('[data-google-signout]').forEach((btn) => {
+      btn.addEventListener('click', handleGoogleSignOut);
+    });
   }
 
   function bindIndexEvents() {
@@ -1354,6 +1753,7 @@
     const themeBtn = document.getElementById('theme-btn');
     if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
 
+    bindAuthButtons();
     bindIndexListEvents();
   }
 
@@ -1558,6 +1958,38 @@
         render();
       });
     }
+
+    // Cook log actions
+    document.querySelectorAll('[data-jump-cook-log]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById('cook-log-section');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-open-cook-dialog]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openCookLogDialog({ mode: 'create', recipe });
+      });
+    });
+
+    document.querySelectorAll('[data-edit-cook]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const log = getRecipeCookLogs(recipe.slug).find((l) => l.id === btn.dataset.editCook);
+        if (log) openCookLogDialog({ mode: 'edit', recipe, log });
+      });
+    });
+
+    document.querySelectorAll('[data-delete-cook]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const log = getRecipeCookLogs(recipe.slug).find((l) => l.id === btn.dataset.deleteCook);
+        if (log) openDeleteCookDialog(log);
+      });
+    });
+
+    bindAuthButtons();
   }
 
   function bindGroceryEvents() {
@@ -1625,7 +2057,359 @@
     navigateToRecipe(pick.slug, { surprise: true });
   }
 
+  /* ---------------- Cloud Auth & Cook Log Dialogs ---------------- */
+
+  async function handleGoogleSignIn() {
+    if (state.authBusy) return;
+    if (!cloudSync) {
+      showToast('Connect to the internet to sign in');
+      return;
+    }
+    state.authBusy = true;
+    state.syncError = '';
+    render();
+    try {
+      const user = await cloudSync.signInWithGoogle();
+      if (user) {
+        state.authFallbackNeeded = false;
+        showToast('Signed in · Cook Log synced');
+      }
+    } catch (err) {
+      if (cloudSync.isPopupFallbackError(err)) {
+        state.authFallbackNeeded = true;
+        showToast('Sign-in popup blocked — open in browser');
+      } else {
+        showToast('Could not complete Google Sign-In');
+      }
+    } finally {
+      state.authBusy = false;
+      render();
+    }
+  }
+
+  async function handleGoogleSignOut() {
+    if (state.authBusy || !cloudSync) return;
+    state.authBusy = true;
+    render();
+    try {
+      await cloudSync.signOutUser();
+      clearCookLogsCache();
+      state.cookLogs = [];
+      rebuildCookLogIndex();
+      state.syncError = '';
+      showToast('Signed out');
+    } catch (_) {
+      showToast('Could not sign out');
+    } finally {
+      state.authBusy = false;
+      render();
+    }
+  }
+
+  function setCookDialogScale(val) {
+    const num = Number(val);
+    state.cookDialog.scale = Number.isFinite(num) && num >= 0.25 && num <= 10 ? num : 1;
+    document.querySelectorAll('#cook-log-dialog [data-cook-scale]').forEach((btn) => {
+      const active = Number(btn.dataset.cookScale) === state.cookDialog.scale;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function setCookDialogError(message, { showOpenInBrowser = false } = {}) {
+    const errEl = document.getElementById('cook-dialog-error');
+    if (!errEl) return;
+    if (!message) {
+      errEl.hidden = true;
+      errEl.innerHTML = '';
+      return;
+    }
+    const linkHtml = showOpenInBrowser
+      ? ` <a href="${esc(getStandaloneSignInUrl())}" target="_blank" rel="noopener noreferrer">Open in Browser to Sign In ↗</a>`
+      : '';
+    errEl.innerHTML = `${esc(message)}${linkHtml}`;
+    errEl.hidden = false;
+  }
+
+  function updateCookNoteCounter() {
+    const textarea = document.getElementById('cook-note-input');
+    const counter = document.getElementById('cook-note-count');
+    if (!textarea || !counter) return;
+    counter.textContent = `${textarea.value.length} / 2000`;
+  }
+
+  function openCookLogDialog({ mode, recipe, log = null }) {
+    const dialog = document.getElementById('cook-log-dialog');
+    const titleEl = document.getElementById('cook-dialog-title');
+    const subEl = document.getElementById('cook-dialog-recipe');
+    const dateInput = document.getElementById('cook-date-input');
+    const noteInput = document.getElementById('cook-note-input');
+    const hintEl = document.getElementById('cook-dialog-signin-hint');
+    const submitBtn = document.getElementById('cook-dialog-submit');
+    if (!dialog || !recipe) return;
+
+    state.cookDialog = {
+      mode,
+      recipe,
+      logId: log ? log.id : null,
+      scale: log ? log.scale : state.scale || 1,
+      saving: false
+    };
+
+    if (titleEl) titleEl.textContent = mode === 'edit' ? 'Edit Cook Entry' : 'Log a Cook';
+    if (subEl) subEl.textContent = recipe.title;
+    if (dateInput) dateInput.value = log && log.cookedOn ? log.cookedOn : todayIsoDate();
+    if (noteInput) noteInput.value = log && typeof log.note === 'string' ? log.note : '';
+    setCookDialogScale(state.cookDialog.scale);
+    updateCookNoteCounter();
+
+    if (hintEl) hintEl.hidden = Boolean(state.authUser);
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = mode === 'edit'
+        ? 'Save Changes'
+        : state.authUser
+          ? 'Save Cook'
+          : 'Sign In & Save';
+    }
+    setCookDialogError('');
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+  }
+
+  function openDeleteCookDialog(log) {
+    const dialog = document.getElementById('cook-delete-dialog');
+    const descEl = document.getElementById('cook-delete-desc');
+    if (!dialog || !log) return;
+    state.pendingDeleteLog = log;
+    if (descEl) {
+      descEl.textContent = `Remove your cook entry from ${formatCookDate(log.cookedOn)}? Any notes on this entry will be deleted.`;
+    }
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+  }
+
+  function setupDialogLightDismissFallback(dialog) {
+    if (!dialog || ('closedBy' in HTMLDialogElement.prototype)) return;
+    const isOutside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => {
+      pressedOutside = isOutside(e);
+    });
+    dialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && isOutside(e)) dialog.close();
+    });
+  }
+
+  function initCookDialogs() {
+    const logDialog = document.getElementById('cook-log-dialog');
+    const logForm = document.getElementById('cook-log-form');
+    const closeBtn = document.getElementById('cook-dialog-close');
+    const cancelBtn = document.getElementById('cook-dialog-cancel');
+    const noteInput = document.getElementById('cook-note-input');
+    const dateInput = document.getElementById('cook-date-input');
+    const submitBtn = document.getElementById('cook-dialog-submit');
+
+    setupDialogLightDismissFallback(logDialog);
+
+    if (closeBtn && logDialog) {
+      closeBtn.addEventListener('click', () => logDialog.close());
+    }
+    if (cancelBtn && logDialog) {
+      cancelBtn.addEventListener('click', () => logDialog.close());
+    }
+    if (noteInput) {
+      noteInput.addEventListener('input', updateCookNoteCounter);
+    }
+
+    document.querySelectorAll('#cook-log-dialog [data-cook-scale]').forEach((btn) => {
+      btn.addEventListener('click', () => setCookDialogScale(btn.dataset.cookScale));
+    });
+
+    if (logDialog) {
+      logDialog.addEventListener('close', () => {
+        logDialog.returnValue = '';
+        state.cookDialog.saving = false;
+      });
+    }
+
+    if (logForm && logDialog) {
+      logForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (state.cookDialog.saving) return;
+
+        const { mode, recipe, logId, scale } = state.cookDialog;
+        if (!recipe) return;
+
+        const cookedOn = dateInput ? dateInput.value.trim() : todayIsoDate();
+        const note = noteInput ? noteInput.value.trim() : '';
+
+        if (!/^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/.test(cookedOn)) {
+          setCookDialogError('Please select a valid date.');
+          if (dateInput) dateInput.focus();
+          return;
+        }
+        if (note.length > 2000) {
+          setCookDialogError('Notes must be 2,000 characters or fewer.');
+          if (noteInput) noteInput.focus();
+          return;
+        }
+        if (!cloudSync) {
+          setCookDialogError('Cloud sync is currently unavailable offline. Reconnect to save your cook log.');
+          return;
+        }
+
+        state.cookDialog.saving = true;
+        setCookDialogError('');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = state.authUser ? 'Saving…' : 'Signing in…';
+        }
+
+        try {
+          if (mode === 'edit' && logId) {
+            const res = await cloudSync.updateCookLog(logId, {
+              recipeTitle: recipe.title,
+              cookedOn,
+              note,
+              scale
+            });
+            logDialog.close('saved');
+            showToast(res && res.queuedOffline ? 'Saved offline · will sync when online' : 'Cook entry updated');
+          } else {
+            const prevCount = getRecipeCookCount(recipe.slug);
+            const res = await cloudSync.createCookLog({
+              recipeSlug: recipe.slug,
+              recipeTitle: recipe.title,
+              cookedOn,
+              note,
+              scale
+            });
+            if (!res) {
+              // Redirected from 127.0.0.1 to localhost
+              return;
+            }
+            logDialog.close('saved');
+            const nextCount = Math.max(prevCount + 1, getRecipeCookCount(recipe.slug));
+            showToast(
+              res.queuedOffline
+                ? `Logged offline (${nextCount}×) · will sync when online`
+                : `Logged! Made ${nextCount} ${nextCount === 1 ? 'time' : 'times'}`
+            );
+          }
+        } catch (err) {
+          const popupBlocked = cloudSync && cloudSync.isPopupFallbackError(err);
+          if (popupBlocked) {
+            state.authFallbackNeeded = true;
+            setCookDialogError(
+              'Sign-in popup could not open here.',
+              { showOpenInBrowser: true }
+            );
+          } else {
+            setCookDialogError(err && err.message ? err.message : 'Could not save cook entry.');
+          }
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = mode === 'edit'
+              ? 'Save Changes'
+              : state.authUser
+                ? 'Save Cook'
+                : 'Sign In & Save';
+          }
+          state.cookDialog.saving = false;
+        }
+      });
+    }
+
+    const deleteDialog = document.getElementById('cook-delete-dialog');
+    setupDialogLightDismissFallback(deleteDialog);
+    if (deleteDialog) {
+      deleteDialog.addEventListener('close', async () => {
+        const result = deleteDialog.returnValue;
+        deleteDialog.returnValue = '';
+        const target = state.pendingDeleteLog;
+        state.pendingDeleteLog = null;
+        if (result !== 'delete' || !target || !cloudSync) return;
+        try {
+          const res = await cloudSync.deleteCookLog(target.id);
+          showToast(res && res.queuedOffline ? 'Deleted offline · will sync when online' : 'Cook entry deleted');
+        } catch (_) {
+          showToast('Could not delete cook entry');
+        }
+      });
+    }
+  }
+
+  async function initCloudSyncAsync() {
+    try {
+      const mod = await import('./cloud-sync.js');
+      cloudSync = mod;
+      await mod.initCloudSync({
+        onAuthChange: (user) => {
+          state.authReady = true;
+          state.authUser = user
+            ? {
+                uid: user.uid,
+                displayName: user.displayName || '',
+                email: user.email || ''
+              }
+            : null;
+          state.syncError = '';
+          if (!user) {
+            state.cookLogs = [];
+            state.syncFromCache = false;
+            state.syncPending = false;
+            rebuildCookLogIndex();
+            clearCookLogsCache();
+          }
+          render();
+        },
+        onLogsChange: (logs, meta) => {
+          state.cookLogs = Array.isArray(logs) ? logs : [];
+          state.syncFromCache = Boolean(meta && meta.fromCache);
+          state.syncPending = Boolean(meta && meta.hasPendingWrites);
+          state.syncError = '';
+          rebuildCookLogIndex();
+          if (state.authUser) {
+            saveCookLogsCache(state.authUser.uid, state.cookLogs);
+          }
+          render();
+        },
+        onSyncError: (_wrapped, rawErr) => {
+          const msg = rawErr && rawErr.message ? rawErr.message : 'Unable to sync cook log right now.';
+          state.syncError = msg.includes('Missing or insufficient permissions')
+            ? 'Sync paused: Firestore permission check failed. Please sign in again.'
+            : 'Unable to sync cook log right now.';
+          render();
+        }
+      });
+    } catch (_) {
+      state.cloudAvailable = false;
+      state.authReady = true;
+      render();
+    }
+  }
+
   /* ---------------- Global Listeners & Boot ---------------- */
+
+  window.addEventListener('online', () => {
+    if (!cloudSync) {
+      state.cloudAvailable = true;
+      initCloudSyncAsync();
+    } else {
+      render();
+    }
+  });
+
+  window.addEventListener('offline', () => {
+    render();
+  });
 
   window.addEventListener('hashchange', () => {
     const prevView = state.view;
@@ -1659,6 +2443,7 @@
 
   async function init() {
     loadStorage();
+    initCookDialogs();
     if (document.documentElement.dataset.theme === 'dark') {
       const meta = document.getElementById('meta-theme-color');
       if (meta) meta.setAttribute('content', '#121D26');
@@ -1678,6 +2463,9 @@
         app.innerHTML = `<div class="loading-state">Could not load recipes (${esc(err.message)}).</div>`;
       }
     }
+
+    // Boot cloud sync asynchronously so core recipes render immediately offline or online
+    initCloudSyncAsync();
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});

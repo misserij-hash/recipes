@@ -32,7 +32,7 @@ jobs:
       - name: Stage static site artifact
         run: |
           mkdir -p _site
-          cp index.html styles.css app.js manifest.json sw.js _site/
+          cp index.html styles.css app.js cloud-sync.js firebase-applet-config.json manifest.json sw.js _site/
           cp -r data images icons _site/
           touch _site/.nojekyll
 

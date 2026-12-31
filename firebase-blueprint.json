@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "CookLog": {
+      "title": "Cook Log Entry",
+      "description": "A single logged instance of making a recipe, with calendar date, batch scale, and optional personal notes.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user who logged this cook (immutable).",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "recipeSlug": {
+          "type": "string",
+          "description": "Slug identifying the recipe from data/recipes.json (immutable).",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "recipeTitle": {
+          "type": "string",
+          "description": "Title of the recipe at the time it was logged.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "cookedOn": {
+          "type": "string",
+          "description": "Location-agnostic calendar date when the recipe was made (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional per-instance cooking notes, tweaks, or substitutions (empty string if none).",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "scale": {
+          "type": "number",
+          "description": "Batch multiplier used for this cook (e.g. 0.5, 1, 2).",
+          "minimum": 0.25,
+          "maximum": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore serverTimestamp when the log entry was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore serverTimestamp when the log entry was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "recipeSlug",
+        "recipeTitle",
+        "cookedOn",
+        "note",
+        "scale",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/cookLogs/{logId}": {
+      "schema": "CookLog",
+      "description": "Per-user private cooking journal entries scoped by ownerId."
+    }
+  }
+}

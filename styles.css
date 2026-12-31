@@ -3,6 +3,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
   /* Light: Bright Citrus & Fresh Market */
   --bg: hsl(42, 68%, 98%);
   --surface: #ffffff;
@@ -79,6 +80,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   /* Dark: Luminous Midnight Bistro */
   --bg: hsl(208, 34%, 11%);
   --surface: hsl(208, 30%, 16%);
@@ -168,7 +170,8 @@ body {
 }
 
 button,
-input {
+input,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -182,6 +185,7 @@ button {
 
 button:focus-visible,
 input:focus-visible,
+textarea:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--terracotta-solid);
   outline-offset: 2px;
@@ -1920,4 +1924,753 @@ body.has-timers .toast {
   border-color: var(--terracotta-solid);
   color: #fff;
 }
+
+/* ==========================================================================
+   Cook Log Sync Bar, Running Counters, Most Made & Recipe Cook Log Section
+   ========================================================================== */
+
+.account-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.account-bar.is-signed-in {
+  background: var(--surface-subtle);
+  border-color: var(--hairline);
+}
+
+.account-bar-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.account-bar-text {
+  line-height: 1.35;
+}
+
+.account-bar-text strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--ink-faint);
+}
+
+.sync-dot.is-synced {
+  background: var(--sage-solid);
+}
+
+.sync-dot.is-pending {
+  background: var(--amber-solid);
+}
+
+.sync-dot.is-offline {
+  background: var(--ink-faint);
+}
+
+.account-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.account-bar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  min-height: 28px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.account-bar-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.account-bar-btn.is-primary {
+  background: var(--terracotta-bg);
+  border-color: var(--terracotta-border);
+  color: var(--terracotta-ink);
+}
+
+.account-bar-btn.is-primary:hover:not(:disabled) {
+  background: var(--terracotta-solid);
+  border-color: var(--terracotta-solid);
+  color: #fff;
+}
+
+.account-bar-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.filter-pill.is-made {
+  background: var(--sage-bg);
+  border-color: var(--sage-border);
+  color: var(--sage-ink);
+}
+
+.filter-pill.is-made.is-active {
+  background: var(--sage-solid);
+  border-color: var(--sage-solid);
+  color: #fff;
+}
+
+.cook-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--sage-bg);
+  border: 1px solid var(--sage-border);
+  color: var(--sage-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cook-count-pill.is-zero {
+  background: transparent;
+  border-color: var(--hairline);
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+.row-last-cooked {
+  color: var(--sage-ink);
+  font-weight: 500;
+}
+
+.cook-sort-hint {
+  margin: 4px 0 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--hairline-strong);
+  background: var(--surface-subtle);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 430px) {
+  .sort-btn {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  .account-bar {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Recipe Detail Cook Summary Bar */
+.meta-chip.is-cook-chip {
+  background: var(--sage-bg);
+  border-color: var(--sage-border);
+  color: var(--sage-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.meta-chip.is-cook-chip:hover {
+  background: var(--sage-solid);
+  border-color: var(--sage-solid);
+  color: #fff;
+}
+
+.cook-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.cook-summary-bar.has-cooks {
+  background: var(--sage-bg);
+  border-color: var(--sage-border);
+}
+
+.cook-summary-info {
+  min-width: 0;
+}
+
+.cook-summary-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.cook-summary-bar.has-cooks .cook-summary-count {
+  color: var(--sage-ink);
+}
+
+.cook-summary-sub {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.cook-summary-bar.has-cooks .cook-summary-sub {
+  color: var(--ink-secondary);
+}
+
+.cook-summary-jump {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sage-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cook-log-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  min-height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--terracotta-solid);
+  border: 1px solid var(--terracotta-solid);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.cook-log-cta-btn:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.cook-log-cta-btn:active {
+  transform: scale(0.97);
+}
+
+/* Recipe Detail My Cook Log Section */
+.cook-log-section {
+  margin-top: 32px;
+  scroll-margin-top: 72px;
+}
+
+.cook-log-heading-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cook-log-total-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cook-log-total-badge.has-cooks {
+  background: var(--sage-bg);
+  border-color: var(--sage-border);
+  color: var(--sage-ink);
+}
+
+.cook-log-add-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--terracotta-bg);
+  border: 1px solid var(--terracotta-border);
+  color: var(--terracotta-ink);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.cook-log-add-inline:hover {
+  background: var(--terracotta-solid);
+  border-color: var(--terracotta-solid);
+  color: #fff;
+}
+
+.cook-sync-error {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--terracotta-bg);
+  border: 1px solid var(--terracotta-border);
+  color: var(--terracotta-ink);
+  font-size: 13px;
+}
+
+.cook-log-empty {
+  padding: 18px 16px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--hairline-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+}
+
+.cook-log-empty p {
+  margin: 0;
+}
+
+.cook-log-empty-actions {
+  margin-top: 12px;
+}
+
+.cook-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cook-entry-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.cook-entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.cook-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.cook-entry-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--sage-bg);
+  border: 1px solid var(--sage-border);
+  color: var(--sage-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cook-entry-date {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cook-entry-scale {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.cook-entry-pending {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  color: var(--amber-ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.cook-entry-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.cook-entry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  min-height: 28px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.cook-entry-btn:hover {
+  background: var(--surface-subtle);
+  border-color: var(--hairline);
+  color: var(--ink);
+}
+
+.cook-entry-btn.is-danger:hover {
+  background: var(--terracotta-bg);
+  border-color: var(--terracotta-border);
+  color: var(--terracotta-ink);
+}
+
+.cook-entry-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cook-entry-note.is-empty {
+  font-style: italic;
+  color: var(--ink-faint);
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   Native <dialog> Modals (Modern Web Guidance scroll containment & styling)
+   ========================================================================== */
+
+dialog.cook-dialog {
+  width: min(calc(100vw - 28px), 460px);
+  max-width: 100%;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+
+dialog.cook-dialog--compact {
+  width: min(calc(100vw - 28px), 390px);
+}
+
+dialog.cook-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: hsla(220, 30%, 8%, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+.cook-dialog-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cook-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.cook-dialog-heading-group {
+  min-width: 0;
+}
+
+.cook-dialog-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.cook-dialog-subtitle {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.cook-dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--ink-muted);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.cook-dialog-close:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.cook-dialog-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.cook-field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cook-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.cook-field-row > .cook-field {
+  flex: 1 1 160px;
+}
+
+.cook-field-row > .cook-field--scale {
+  flex: 0 0 auto;
+}
+
+.cook-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cook-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+}
+
+.cook-label-opt {
+  font-family: var(--font-sans);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+.cook-char-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.cook-input,
+.cook-textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.cook-input:focus,
+.cook-textarea:focus {
+  outline: none;
+  border-color: var(--terracotta-solid);
+  box-shadow: 0 0 0 3px hsla(11, 88%, 54%, 0.14);
+}
+
+.cook-textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.5;
+}
+
+.cook-textarea::placeholder {
+  color: var(--ink-faint);
+}
+
+.cook-scale-group {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg);
+  min-height: 38px;
+  align-items: center;
+}
+
+.cook-scale-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.cook-scale-btn.is-active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+}
+
+.cook-signin-hint {
+  margin: 0;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--equip-bg);
+  border: 1px solid var(--equip-border);
+  color: var(--equip-ink);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.cook-dialog-error {
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--terracotta-bg);
+  border: 1px solid var(--terracotta-border);
+  color: var(--terracotta-ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.cook-dialog-error[hidden],
+.cook-signin-hint[hidden] {
+  display: none;
+}
+
+.cook-dialog-error a {
+  font-weight: 600;
+  color: inherit;
+}
+
+.cook-delete-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.cook-dialog-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.btn-primary,
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  transition: filter 0.14s ease, transform 0.12s ease;
+}
+
+.btn-primary {
+  background: var(--terracotta-solid);
+  border: 1px solid var(--terracotta-solid);
+}
+
+.btn-danger {
+  background: var(--tj-bg);
+  border: 1px solid var(--tj-border);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-danger:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 

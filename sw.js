@@ -1,9 +1,11 @@
-const CACHE_NAME = 'recipe-index-v14';
+const CACHE_NAME = 'recipe-index-v15';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './cloud-sync.js',
+  './firebase-applet-config.json',
   './manifest.json',
   './data/recipes.json',
   './icons/favicon-64.png?v=2',
@@ -37,6 +39,24 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  // Cache-first for immutable versioned Firebase SDK modules so offline persistence works in airplane mode
+  if (url.origin === 'https://www.gstatic.com' && url.pathname.startsWith('/firebasejs/11.6.0/')) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        });
+      })
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   // Network-first for JSON & HTML so recipe edits appear right away when online
