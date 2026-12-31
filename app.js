@@ -1029,8 +1029,8 @@
         emptyMsg = 'Tap the star next to any recipe to bookmark your go-tos here.';
       } else if (state.filter === 'Made') {
         emptyMsg = state.authUser
-          ? 'Open any recipe and tap + Made It to start logging dishes you’ve cooked.'
-          : 'Sign in with Google above or open any recipe and tap + Made It to track dishes you’ve cooked.';
+          ? 'Open any recipe and tap + Log Cook at the bottom to start logging dishes you’ve cooked.'
+          : 'Sign in with Google below or open any recipe and tap + Log Cook to track dishes you’ve cooked.';
       }
       return `
         <div class="empty-state">
@@ -1055,8 +1055,8 @@
       const hintHtml = !anyMade
         ? `<div class="cook-sort-hint">${
             state.authUser
-              ? 'No cooks logged yet — open any recipe and tap <strong>+ Made It</strong> to rank your go-to dishes here.'
-              : 'Sign in with Google above to load your synced counts, or open any recipe and tap <strong>+ Made It</strong>.'
+              ? 'No cooks logged yet — open any recipe and tap <strong>+ Log Cook</strong> at the bottom to rank your go-to dishes here.'
+              : 'Sign in with Google below to load your synced counts, or open any recipe and tap <strong>+ Log Cook</strong>.'
           }</div>`
         : '';
       return `
@@ -1185,8 +1185,6 @@
           </div>
         </header>
 
-        ${renderAccountBarHtml()}
-
         <div class="controls-sticky">
           <div class="search-box">
             ${ICONS.search}
@@ -1210,6 +1208,8 @@
         </div>
 
         <div id="index-results">${renderIndexListMarkup(filtered)}</div>
+
+        ${renderAccountBarHtml()}
 
         <footer class="site-footer">
           <span>${state.recipes.length} recipes · Offline ready</span>
@@ -1237,7 +1237,7 @@
     } else if (!cookCount) {
       bodyHtml = `
         <div class="cook-log-empty">
-          <p>You haven’t logged making this recipe yet. Tap <strong>+ Made It</strong> to save the date and any tweaks or notes.</p>
+          <p>You haven’t logged making this recipe yet. Tap <strong>+ Log Cook</strong> to save the date and any tweaks or notes.</p>
         </div>`;
     } else {
       bodyHtml = `
@@ -1307,7 +1307,6 @@
     const groceryEntry = getGroceryEntry(recipe.slug);
     const cookLogs = getRecipeCookLogs(recipe.slug);
     const cookCount = cookLogs.length;
-    const lastCooked = cookLogs.length ? cookLogs[0].cookedOn : '';
 
     document.title = `${recipe.title} — Recipe Index`;
 
@@ -1366,13 +1365,6 @@
           </button>
         </div>`;
 
-    const cookSummaryHeadline = cookCount > 0
-      ? `Made ${cookCount} ${cookCount === 1 ? 'time' : 'times'}`
-      : 'Not made yet';
-    const cookSummarySub = cookCount > 0
-      ? `Last made ${esc(formatCookDate(lastCooked))} · <button type="button" class="cook-summary-jump" data-jump-cook-log>View log ↓</button>`
-      : 'Log each cook with date &amp; notes';
-
     return `
       <header class="detail-topbar">
         <div class="detail-topbar-inner">
@@ -1422,16 +1414,6 @@
             ${recipe.serves ? `<span class="meta-chip is-mono">${esc(scaleServesLabel(recipe.serves, state.scale))}</span>` : ''}
             ${(recipe.tags || []).map((t) => `<span class="meta-chip">${esc(t)}</span>`).join('')}
           </div>
-        </div>
-
-        <div class="cook-summary-bar ${cookCount > 0 ? 'has-cooks' : ''}">
-          <div class="cook-summary-info">
-            <div class="cook-summary-count">${ICONS.checkCircle}<span>${esc(cookSummaryHeadline)}</span></div>
-            <div class="cook-summary-sub">${cookSummarySub}</div>
-          </div>
-          <button type="button" class="cook-log-cta-btn" data-open-cook-dialog="create">
-            ${ICONS.plus}<span>Made It</span>
-          </button>
         </div>
 
         ${(recipe.equipment || recipe.wine) ? `

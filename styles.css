@@ -1935,12 +1935,16 @@ body.has-timers .toast {
   justify-content: space-between;
   gap: 10px;
   padding: 8px 12px;
-  margin-bottom: 10px;
+  margin: 28px 0 0;
   border-radius: var(--radius-md);
   border: 1px solid var(--hairline);
   background: var(--surface);
   font-size: 12.5px;
   color: var(--ink-secondary);
+}
+
+.account-bar + .site-footer {
+  margin-top: 18px;
 }
 
 .account-bar.is-signed-in {
@@ -2093,7 +2097,7 @@ body.has-timers .toast {
   }
 }
 
-/* Recipe Detail Cook Summary Bar */
+/* Recipe Detail Cook Count Chip & My Cook Log Section */
 .meta-chip.is-cook-chip {
   background: var(--sage-bg);
   border-color: var(--sage-border);
@@ -2108,89 +2112,6 @@ body.has-timers .toast {
   color: #fff;
 }
 
-.cook-summary-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 11px 14px;
-  margin-bottom: 14px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--hairline-strong);
-  background: var(--surface);
-  box-shadow: var(--shadow-xs);
-}
-
-.cook-summary-bar.has-cooks {
-  background: var(--sage-bg);
-  border-color: var(--sage-border);
-}
-
-.cook-summary-info {
-  min-width: 0;
-}
-
-.cook-summary-count {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-serif);
-  font-size: 15.5px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--ink);
-}
-
-.cook-summary-bar.has-cooks .cook-summary-count {
-  color: var(--sage-ink);
-}
-
-.cook-summary-sub {
-  margin-top: 2px;
-  font-size: 12.5px;
-  color: var(--ink-muted);
-}
-
-.cook-summary-bar.has-cooks .cook-summary-sub {
-  color: var(--ink-secondary);
-}
-
-.cook-summary-jump {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--sage-ink);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.cook-log-cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 8px 14px;
-  min-height: 36px;
-  border-radius: var(--radius-pill);
-  background: var(--terracotta-solid);
-  border: 1px solid var(--terracotta-solid);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  flex-shrink: 0;
-  box-shadow: var(--shadow-xs);
-  transition: transform 0.14s ease, filter 0.14s ease;
-}
-
-.cook-log-cta-btn:hover {
-  filter: brightness(0.95);
-  transform: translateY(-1px);
-}
-
-.cook-log-cta-btn:active {
-  transform: scale(0.97);
-}
-
-/* Recipe Detail My Cook Log Section */
 .cook-log-section {
   margin-top: 32px;
   scroll-margin-top: 72px;
