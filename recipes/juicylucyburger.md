@@ -6,6 +6,7 @@ time: 40
 serves: 2
 tags: [Beef, Burgers, Dinner]
 key_ingredients: [cheddar-stuffed beef, tomato onion jam, garlic mayo, potato wedges, brioche]
+equipment: Baking sheet, foil, large skillet, medium bowl, small bowl
 wine: "Malbec or Cabernet Sauvignon"
 wine_note: "Bold dark berry fruit and firm structure stand up to cheddar-stuffed beef and sweet-tangy tomato onion jam."
 image: images/juicylucyburger.jpg

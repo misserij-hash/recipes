@@ -10,6 +10,7 @@
     sort: 'recipe-index:sort:v1',
     units: 'recipe-index:units:v1',
     cookLogsCache: 'recipe-index:cook-logs-cache:v1',
+    syncedUid: 'recipe-index:synced-uid:v1',
     theme: 'recipe-index-theme'
   };
 
@@ -18,6 +19,8 @@
     { id: 'Saved', label: 'Saved', isFav: true },
     { id: 'Made', label: 'Made', isMade: true },
     { id: 'Quick30', label: '≤ 30m' },
+    { id: 'Air Fryer', label: 'Air Fryer' },
+    { id: "Trader Joe's", label: "Trader Joe's", isTj: true },
     { id: 'Pasta & Risotto', label: 'Pasta & Risotto' },
     { id: 'Beef', label: 'Beef' },
     { id: 'Pork', label: 'Pork' },
@@ -35,7 +38,7 @@
     filter: 'All',
     sortMode: 'grouped', // 'grouped' | 'quickest' | 'most-made'
     unitMode: 'us',      // 'us' | 'grams'
-    view: 'index',       // 'index' | 'recipe' | 'grocery'
+    view: 'index',       // 'index' | 'recipe' | 'grocery' | 'history'
     activeSlug: null,
     mobileTab: 'ingredients',
     scale: 1,
@@ -49,7 +52,7 @@
     timers: [],
     keepAwake: false,
     wakeLock: null,
-    // Cloud-synced cook logs & Google Sign-In state
+    // Cloud-synced cook logs, Saved & Grocery List, and Google Sign-In state
     authUser: null,
     authReady: false,
     authBusy: false,
@@ -71,6 +74,9 @@
   };
 
   let cloudSync = null;
+  let applyingCloudUserState = false;
+  let userStateHydrated = false;
+  let pendingLocalUserStateChange = false;
   let toastTimer = null;
   let timerInterval = null;
   let nextTimerId = 1;
@@ -144,10 +150,42 @@
     } catch (_) {}
   }
 
-  function saveFavorites() {
+  function getSyncedUid() {
+    try {
+      return localStorage.getItem(STORAGE_KEYS.syncedUid) || '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function setSyncedUid(uid) {
+    try {
+      if (uid) localStorage.setItem(STORAGE_KEYS.syncedUid, uid);
+      else localStorage.removeItem(STORAGE_KEYS.syncedUid);
+    } catch (_) {}
+  }
+
+  function syncUserStateToCloud() {
+    if (applyingCloudUserState || !state.authUser || !cloudSync || typeof cloudSync.saveUserState !== 'function') {
+      return;
+    }
+    if (!userStateHydrated) {
+      pendingLocalUserStateChange = true;
+      return;
+    }
+    cloudSync
+      .saveUserState({
+        favorites: [...state.favorites],
+        grocery: state.grocery
+      })
+      .catch(() => {});
+  }
+
+  function saveFavorites({ skipCloud = false } = {}) {
     try {
       localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify([...state.favorites]));
     } catch (_) {}
+    if (!skipCloud) syncUserStateToCloud();
   }
 
   function saveCollapsed() {
@@ -168,10 +206,11 @@
     } catch (_) {}
   }
 
-  function saveGrocery() {
+  function saveGrocery({ skipCloud = false } = {}) {
     try {
       localStorage.setItem(STORAGE_KEYS.grocery, JSON.stringify(state.grocery));
     } catch (_) {}
+    if (!skipCloud) syncUserStateToCloud();
   }
 
   function saveSort() {
@@ -189,6 +228,7 @@
   /* ---------------- Location-Agnostic Calendar Dates & Cook Log Helpers ---------------- */
 
   const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const LONG_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   function todayIsoDate() {
     if (typeof Temporal !== 'undefined' && Temporal.Now && typeof Temporal.Now.plainDateISO === 'function') {
@@ -242,6 +282,16 @@
 
     const monthName = SHORT_MONTHS[month - 1] || m[2];
     return omitYear ? `${monthName} ${day}` : `${monthName} ${day}, ${year}`;
+  }
+
+  function formatMonthHeading(iso) {
+    const str = String(iso || '').trim();
+    const m = str.match(/^(\d{4})-(\d{2})/);
+    if (!m) return 'Other';
+    const year = Number(m[1]);
+    const month = Number(m[2]);
+    const monthName = LONG_MONTHS[month - 1] || m[2];
+    return `${monthName} ${year}`;
   }
 
   function rebuildCookLogIndex() {
@@ -1039,6 +1089,12 @@
       state.showAltImage = false;
       return;
     }
+    if (h === '#/history') {
+      state.view = 'history';
+      state.activeSlug = null;
+      state.showAltImage = false;
+      return;
+    }
     const m = h.match(/^#\/recipe\/([^/?#]+)/);
     if (m) {
       const nextSlug = decodeURIComponent(m[1]);
@@ -1076,6 +1132,20 @@
       window.location.hash = '#/grocery';
     } else {
       state.view = 'grocery';
+      state.activeSlug = null;
+      render();
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function navigateToHistory() {
+    state.surpriseActive = false;
+    state.showAltImage = false;
+    releaseWakeLock();
+    if (window.location.hash !== '#/history') {
+      window.location.hash = '#/history';
+    } else {
+      state.view = 'history';
       state.activeSlug = null;
       render();
     }
@@ -1201,7 +1271,7 @@
     if (state.authUser) {
       const label = stats.totalCooks > 0
         ? `${stats.totalCooks} ${stats.totalCooks === 1 ? 'cook' : 'cooks'} across ${stats.madeRecipes} ${stats.madeRecipes === 1 ? 'dish' : 'dishes'}`
-        : 'Cook Log connected · 0 cooks logged';
+        : 'Synced · Saved, Grocery & Cook Log';
       const syncStateClass = state.syncPending
         ? 'is-pending'
         : state.syncFromCache && !navigator.onLine
@@ -1211,34 +1281,40 @@
         ? 'Syncing…'
         : state.syncFromCache && !navigator.onLine
           ? 'Offline cache'
-          : 'Synced';
+          : stats.totalCooks > 0
+            ? 'Synced'
+            : '';
       return `
         <div class="account-bar is-signed-in" aria-live="polite">
           <div class="account-bar-info">
             <span class="sync-dot ${syncStateClass}" aria-hidden="true"></span>
-            <span class="account-bar-text"><strong>${esc(label)}</strong> · ${esc(syncStateText)}</span>
+            <span class="account-bar-text"><strong>${esc(label)}</strong>${syncStateText ? ` · ${esc(syncStateText)}` : ''}</span>
           </div>
-          <button type="button" class="account-bar-btn" data-google-signout ${state.authBusy ? 'disabled' : ''}>Sign out</button>
+          <div class="account-bar-actions">
+            <a href="#/history" class="account-bar-btn" data-open-history>History</a>
+            <button type="button" class="account-bar-btn" data-google-signout ${state.authBusy ? 'disabled' : ''}>Sign out</button>
+          </div>
         </div>`;
     }
 
     if (!state.cloudAvailable) {
       const offlineText = stats.totalCooks > 0
         ? `Offline · ${stats.totalCooks} cached ${stats.totalCooks === 1 ? 'cook' : 'cooks'}`
-        : 'Offline · Sign in when connected to sync cook log';
+        : 'Offline · Sign in when connected to sync';
       return `
         <div class="account-bar is-offline">
           <div class="account-bar-info">
             <span class="sync-dot is-offline" aria-hidden="true"></span>
             <span class="account-bar-text">${esc(offlineText)}</span>
           </div>
+          ${stats.totalCooks > 0 ? '<div class="account-bar-actions"><a href="#/history" class="account-bar-btn" data-open-history>History</a></div>' : ''}
         </div>`;
     }
 
     return `
       <div class="account-bar">
         <div class="account-bar-info">
-          <span class="account-bar-text"><strong>Cook Log</strong> · Track times made &amp; notes across devices</span>
+          <span class="account-bar-text"><strong>Sync across devices</strong> · Cook Log, Saved &amp; Grocery List</span>
         </div>
         <div class="account-bar-actions">
           ${showFallbackLink
@@ -1249,7 +1325,7 @@
       </div>`;
   }
 
-  function renderRecipeRowHtml(r, { showCatDot = false, showCookMeta = false } = {}) {
+  function renderRecipeRowHtml(r, { showCatDot = false, showCookMeta = false, showZeroBadge = false } = {}) {
     const saved = state.favorites.has(r.slug);
     const cookCount = getRecipeCookCount(r.slug);
     const lastCooked = getRecipeLastCooked(r.slug);
@@ -1260,7 +1336,7 @@
 
     const cookBadgeHtml = cookCount > 0
       ? `<span class="cook-count-pill" title="Made ${cookCount} ${cookCount === 1 ? 'time' : 'times'}${lastCooked ? ` · Last on ${formatCookDate(lastCooked)}` : ''}" aria-label="Made ${cookCount} ${cookCount === 1 ? 'time' : 'times'}">✓ ${cookCount}×</span>`
-      : showCookMeta
+      : showZeroBadge
         ? '<span class="cook-count-pill is-zero" aria-label="Not made yet">0×</span>'
         : '';
 
@@ -1287,6 +1363,16 @@
       </li>`;
   }
 
+  function renderHistoryBannerHtml() {
+    const stats = getCookLogStats();
+    if (!stats.totalCooks) return '';
+    return `
+      <div class="history-banner">
+        <span>${stats.totalCooks} ${stats.totalCooks === 1 ? 'cook' : 'cooks'} logged across ${stats.madeRecipes} ${stats.madeRecipes === 1 ? 'dish' : 'dishes'}</span>
+        <a href="#/history" class="history-banner-link" data-open-history>Cook History →</a>
+      </div>`;
+  }
+
   function renderIndexListMarkup(filtered) {
     if (!filtered.length) {
       let emptyMsg = 'Try searching a simpler ingredient like “garlic”, “shrimp”, or “rice”.';
@@ -1305,6 +1391,8 @@
         </div>`;
     }
 
+    const showLastMade = state.filter === 'Made';
+
     if (state.sortMode === 'most-made') {
       const sorted = [...filtered].sort((a, b) => {
         const ca = getRecipeCookCount(a.slug);
@@ -1317,18 +1405,18 @@
         return a.title.localeCompare(b.title);
       });
       const anyMade = sorted.some((r) => getRecipeCookCount(r.slug) > 0);
-      const hintHtml = !anyMade
-        ? `<div class="cook-sort-hint">${
+      const topNotice = anyMade
+        ? renderHistoryBannerHtml()
+        : `<div class="cook-sort-hint">${
             state.authUser
               ? 'No cooks logged yet — open any recipe and tap <strong>+ Log Cook</strong> at the bottom to rank your go-to dishes here.'
               : 'Sign in with Google below to load your synced counts, or open any recipe and tap <strong>+ Log Cook</strong>.'
-          }</div>`
-        : '';
+          }</div>`;
       return `
         <div class="quickest-list">
-          ${hintHtml}
+          ${topNotice}
           <ul class="recipe-list">
-            ${sorted.map((r) => renderRecipeRowHtml(r, { showCatDot: true, showCookMeta: true })).join('')}
+            ${sorted.map((r) => renderRecipeRowHtml(r, { showCatDot: true, showCookMeta: true, showZeroBadge: true })).join('')}
           </ul>
         </div>`;
     }
@@ -1342,8 +1430,9 @@
       });
       return `
         <div class="quickest-list">
+          ${showLastMade ? renderHistoryBannerHtml() : ''}
           <ul class="recipe-list">
-            ${sorted.map((r) => renderRecipeRowHtml(r, { showCatDot: true })).join('')}
+            ${sorted.map((r) => renderRecipeRowHtml(r, { showCatDot: true, showCookMeta: showLastMade })).join('')}
           </ul>
         </div>`;
     }
@@ -1359,10 +1448,11 @@
       byCat.get(r.category).push(r);
     }
 
-    const forceExpanded = state.query.trim() !== '';
+    const forceExpanded = state.query.trim() !== '' || showLastMade;
 
     return `
       <div class="index-sections">
+        ${showLastMade ? renderHistoryBannerHtml() : ''}
         ${groups.map((g) => {
           const isCollapsed = !forceExpanded && state.collapsedCategories.has(g.name);
           return `
@@ -1383,7 +1473,7 @@
               </span>
             </button>
             <ul class="recipe-list" ${isCollapsed ? 'hidden' : ''}>
-              ${g.items.map((r) => renderRecipeRowHtml(r)).join('')}
+              ${g.items.map((r) => renderRecipeRowHtml(r, { showCookMeta: showLastMade })).join('')}
             </ul>
           </section>`;
         }).join('')}
@@ -1421,7 +1511,7 @@
       const active = state.filter === p.id;
       const favCount = p.id === 'Saved' && state.favorites.size ? ` (${state.favorites.size})` : '';
       const madeCount = p.id === 'Made' && stats.madeRecipes ? ` (${stats.madeRecipes})` : '';
-      const cls = ['filter-pill', active ? 'is-active' : '', p.isFav ? 'is-fav' : '', p.isMade ? 'is-made' : ''].filter(Boolean).join(' ');
+      const cls = ['filter-pill', active ? 'is-active' : '', p.isFav ? 'is-fav' : '', p.isMade ? 'is-made' : '', p.isTj ? 'is-tj' : ''].filter(Boolean).join(' ');
       const prefix = p.isFav ? '★ ' : p.isMade ? '✓ ' : '';
       return `<button type="button" class="${cls}" data-filter="${esc(p.id)}" aria-pressed="${active}">
         ${prefix}${esc(p.label)}${favCount}${madeCount}
@@ -1852,6 +1942,133 @@
       </main>`;
   }
 
+  function renderHistoryView() {
+    document.title = 'Cook History — Recipe Index';
+    const stats = getCookLogStats();
+    const standaloneUrl = getStandaloneSignInUrl();
+    const showFallbackLink = state.authFallbackNeeded || isEmbeddedWebview();
+
+    const sortedLogs = [...state.cookLogs].sort((a, b) => {
+      const dateCmp = compareIsoDatesDesc(a.cookedOn, b.cookedOn);
+      if (dateCmp !== 0) return dateCmp;
+      return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+    });
+
+    const months = [];
+    const byMonth = new Map();
+    for (const entry of sortedLogs) {
+      const monthKey = String(entry.cookedOn || '').slice(0, 7) || 'other';
+      if (!byMonth.has(monthKey)) {
+        const arr = [];
+        byMonth.set(monthKey, arr);
+        months.push({
+          key: monthKey,
+          label: formatMonthHeading(entry.cookedOn),
+          items: arr
+        });
+      }
+      byMonth.get(monthKey).push(entry);
+    }
+
+    let bodyHtml = '';
+    if (!state.authUser && !sortedLogs.length) {
+      bodyHtml = `
+        <div class="empty-state">
+          <h2>Sign in to view your Cook History</h2>
+          <p>Sign in with Google to see a timeline of every recipe you’ve made along with your notes, synced across devices.</p>
+          ${showFallbackLink
+            ? `<a href="${esc(standaloneUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Open in Browser to Sign In ↗</a>`
+            : `<button type="button" class="btn-secondary" data-google-signin ${state.authBusy || !state.authReady ? 'disabled' : ''}>${state.authBusy ? 'Signing in…' : 'Sign in with Google'}</button>`
+          }
+        </div>`;
+    } else if (!sortedLogs.length) {
+      bodyHtml = `
+        <div class="empty-state">
+          <h2>No cooks logged yet</h2>
+          <p>Open any recipe and tap <strong>+ Log Cook</strong> at the bottom to start your kitchen journal.</p>
+          <button type="button" id="history-browse-btn" class="btn-secondary">Browse recipes</button>
+        </div>`;
+    } else {
+      const canMutate = Boolean(state.authUser);
+      bodyHtml = `
+        <div class="history-months">
+          ${months.map((m) => `
+            <section class="history-month-group" aria-label="${esc(m.label)}">
+              <div class="history-month-head">
+                <h2 class="history-month-title">${esc(m.label)}</h2>
+                <span class="history-month-count">${m.items.length} ${m.items.length === 1 ? 'cook' : 'cooks'}</span>
+              </div>
+              <ol class="history-entry-list">
+                ${m.items.map((entry) => {
+                  const recipe = state.recipes.find((r) => r.slug === entry.recipeSlug);
+                  const title = recipe ? recipe.title : (entry.recipeTitle || entry.recipeSlug);
+                  const dishCount = getRecipeCookCount(entry.recipeSlug);
+                  const catDot = recipe
+                    ? `<span class="row-cat-dot" data-cat="${categoryKey(recipe.category)}" aria-hidden="true"></span>`
+                    : '';
+                  const scaleBadge = entry.scale && entry.scale !== 1
+                    ? `<span class="cook-entry-scale">${esc(String(entry.scale))}× batch</span>`
+                    : '';
+                  const pendingBadge = entry.pendingSync
+                    ? '<span class="cook-entry-pending">Syncing…</span>'
+                    : '';
+                  return `
+                    <li class="history-entry-card">
+                      <div class="history-entry-top">
+                        <div class="history-entry-title-wrap">
+                          ${catDot}
+                          ${recipe
+                            ? `<a href="#/recipe/${encodeURIComponent(recipe.slug)}" class="history-entry-title" data-open-recipe="${esc(recipe.slug)}">${esc(title)}</a>`
+                            : `<span class="history-entry-title">${esc(title)}</span>`
+                          }
+                        </div>
+                        ${canMutate ? `
+                          <div class="cook-entry-actions">
+                            <button type="button" class="cook-entry-btn" data-edit-history-cook="${esc(entry.id)}" aria-label="Edit cook for ${esc(title)}">
+                              ${ICONS.edit}<span>Edit</span>
+                            </button>
+                            <button type="button" class="cook-entry-btn is-danger" data-delete-history-cook="${esc(entry.id)}" aria-label="Delete cook for ${esc(title)}">
+                              ${ICONS.trash}
+                            </button>
+                          </div>` : ''}
+                      </div>
+                      <div class="history-entry-sub">
+                        <time class="history-entry-date" datetime="${esc(entry.cookedOn)}">${esc(formatCookDate(entry.cookedOn))}</time>
+                        ${dishCount > 0 ? `<span class="cook-count-pill">✓ ${dishCount}×</span>` : ''}
+                        ${scaleBadge}
+                        ${pendingBadge}
+                      </div>
+                      ${entry.note
+                        ? `<p class="cook-entry-note">${esc(entry.note)}</p>`
+                        : '<p class="cook-entry-note is-empty">No notes added for this cook.</p>'}
+                    </li>`;
+                }).join('')}
+              </ol>
+            </section>
+          `).join('')}
+        </div>`;
+    }
+
+    return `
+      <header class="detail-topbar">
+        <div class="detail-topbar-inner">
+          <a href="./" id="back-to-index" class="back-btn">${ICONS.back}<span>Index</span></a>
+          <div class="detail-actions">
+            ${state.authUser ? '<button type="button" class="awake-btn" data-google-signout>Sign out</button>' : ''}
+          </div>
+        </div>
+      </header>
+
+      <main class="history-wrap">
+        <div class="history-header">
+          <h1 class="brand-title">Cook History</h1>
+          <p class="grocery-sub">${stats.totalCooks ? `${stats.totalCooks} ${stats.totalCooks === 1 ? 'cook' : 'cooks'} logged · ${stats.madeRecipes} of ${state.recipes.length} recipes tried` : 'Chronological kitchen journal'}</p>
+        </div>
+        ${state.syncError ? `<div class="cook-sync-error" role="alert">${esc(state.syncError)}</div>` : ''}
+        ${bodyHtml}
+      </main>`;
+  }
+
   function render() {
     const app = document.getElementById('app');
     if (!app) return;
@@ -1864,6 +2081,12 @@
     if (state.view === 'grocery') {
       app.innerHTML = renderGroceryView();
       bindGroceryEvents();
+      return;
+    }
+
+    if (state.view === 'history') {
+      app.innerHTML = renderHistoryView();
+      bindHistoryEvents();
       return;
     }
 
@@ -1900,6 +2123,16 @@
     }
     saveCollapsed();
     updateIndexResultsInPlace();
+  }
+
+  function bindHistoryLinks(scope = document) {
+    scope.querySelectorAll('[data-open-history]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        navigateToHistory();
+      });
+    });
   }
 
   function bindIndexListEvents() {
@@ -1945,6 +2178,9 @@
         navigateToRecipe(link.dataset.openRecipe);
       });
     });
+
+    const resultsEl = document.getElementById('index-results');
+    if (resultsEl) bindHistoryLinks(resultsEl);
   }
 
   function updateIndexResultsInPlace() {
@@ -2000,7 +2236,8 @@
 
     document.querySelectorAll('[data-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.filter = btn.dataset.filter;
+        const nextFilter = btn.dataset.filter;
+        state.filter = state.filter === nextFilter && nextFilter !== 'All' ? 'All' : nextFilter;
         render();
       });
     });
@@ -2012,7 +2249,50 @@
     if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
 
     bindAuthButtons();
+    bindHistoryLinks(document.querySelector('.account-bar') || document);
     bindIndexListEvents();
+  }
+
+  function bindHistoryEvents() {
+    const backBtn = document.getElementById('back-to-index');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateHome();
+      });
+    }
+
+    const browseBtn = document.getElementById('history-browse-btn');
+    if (browseBtn) browseBtn.addEventListener('click', navigateHome);
+
+    document.querySelectorAll('[data-open-recipe]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        navigateToRecipe(link.dataset.openRecipe);
+      });
+    });
+
+    document.querySelectorAll('[data-edit-history-cook]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const log = state.cookLogs.find((l) => l.id === btn.dataset.editHistoryCook);
+        if (!log) return;
+        const recipe = state.recipes.find((r) => r.slug === log.recipeSlug) || {
+          slug: log.recipeSlug,
+          title: log.recipeTitle || log.recipeSlug
+        };
+        openCookLogDialog({ mode: 'edit', recipe, log });
+      });
+    });
+
+    document.querySelectorAll('[data-delete-history-cook]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const log = state.cookLogs.find((l) => l.id === btn.dataset.deleteHistoryCook);
+        if (log) openDeleteCookDialog(log);
+      });
+    });
+
+    bindAuthButtons();
   }
 
   function bindDetailEvents(recipe) {
@@ -2368,8 +2648,15 @@
     try {
       await cloudSync.signOutUser();
       clearCookLogsCache();
+      setSyncedUid('');
+      userStateHydrated = false;
+      pendingLocalUserStateChange = false;
       state.cookLogs = [];
       rebuildCookLogIndex();
+      state.favorites = new Set();
+      state.grocery = { items: [], checked: {} };
+      saveFavorites({ skipCloud: true });
+      saveGrocery({ skipCloud: true });
       state.syncError = '';
       showToast('Signed out');
     } catch (_) {
@@ -2620,12 +2907,68 @@
     }
   }
 
+  function applyMergedUserState(cloudData, { mergeLocal = false } = {}) {
+    const nextFavs = new Set(cloudData ? cloudData.favorites : []);
+    const nextItems = [];
+    const seenSlugs = new Set();
+    const nextChecked = {};
+
+    if (cloudData && cloudData.grocery) {
+      for (const item of cloudData.grocery.items || []) {
+        if (!item || !item.slug || seenSlugs.has(item.slug)) continue;
+        seenSlugs.add(item.slug);
+        nextItems.push({ slug: item.slug, scale: item.scale });
+      }
+      Object.assign(nextChecked, cloudData.grocery.checked || {});
+    }
+
+    let addedLocal = false;
+    if (mergeLocal) {
+      for (const slug of state.favorites) {
+        if (!nextFavs.has(slug)) {
+          nextFavs.add(slug);
+          addedLocal = true;
+        }
+      }
+      for (const item of state.grocery.items || []) {
+        if (!item || !item.slug || seenSlugs.has(item.slug)) continue;
+        seenSlugs.add(item.slug);
+        nextItems.push({ slug: item.slug, scale: item.scale });
+        addedLocal = true;
+      }
+      for (const [k, v] of Object.entries(state.grocery.checked || {})) {
+        if (v && !nextChecked[k] && seenSlugs.has(k.split(':')[0])) {
+          nextChecked[k] = true;
+          addedLocal = true;
+        }
+      }
+    }
+
+    applyingCloudUserState = true;
+    try {
+      state.favorites = nextFavs;
+      state.grocery = { items: nextItems, checked: nextChecked };
+      saveFavorites({ skipCloud: true });
+      saveGrocery({ skipCloud: true });
+    } finally {
+      applyingCloudUserState = false;
+    }
+
+    return addedLocal;
+  }
+
   async function initCloudSyncAsync() {
     try {
       const mod = await import('./cloud-sync.js');
       cloudSync = mod;
       await mod.initCloudSync({
         onAuthChange: (user) => {
+          const prevUid = state.authUser ? state.authUser.uid : '';
+          const nextUid = user ? user.uid : '';
+          if (prevUid !== nextUid) {
+            userStateHydrated = false;
+            pendingLocalUserStateChange = false;
+          }
           state.authReady = true;
           state.authUser = user
             ? {
@@ -2652,6 +2995,35 @@
           rebuildCookLogIndex();
           if (state.authUser) {
             saveCookLogsCache(state.authUser.uid, state.cookLogs);
+          }
+          render();
+        },
+        onUserStateChange: (cloudData, meta) => {
+          if (!state.authUser) return;
+          const uid = state.authUser.uid;
+          const prevSyncedUid = getSyncedUid();
+
+          // Ignore transient offline cache-miss before server confirms whether userState exists
+          if (meta && meta.fromCache && !meta.exists) return;
+
+          userStateHydrated = true;
+
+          if (!meta || !meta.exists) {
+            const hadPending = pendingLocalUserStateChange;
+            pendingLocalUserStateChange = false;
+            setSyncedUid(uid);
+            if (hadPending || state.favorites.size > 0 || state.grocery.items.length > 0) {
+              syncUserStateToCloud();
+            }
+            return;
+          }
+
+          const shouldMergeLocal = prevSyncedUid !== uid || pendingLocalUserStateChange;
+          pendingLocalUserStateChange = false;
+          const addedLocal = applyMergedUserState(cloudData, { mergeLocal: shouldMergeLocal });
+          setSyncedUid(uid);
+          if (shouldMergeLocal && addedLocal) {
+            syncUserStateToCloud();
           }
           render();
         },

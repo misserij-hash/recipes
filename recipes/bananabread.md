@@ -3,8 +3,10 @@ title: Banana Bread
 order: 23
 category: "Baking & Sweets"
 time: 75
+serves: 8-10
 tags: [Baking, Dessert, Easy]
 key_ingredients: [overripe bananas, brown sugar, butter, flour, eggs]
+equipment: 9×5-inch loaf pan, 2 mixing bowls, wire rack
 image: images/bananabread.jpg
 source_label: Allrecipes
 source_url: https://www.allrecipes.com/recipe/20144/banana-banana-bread/

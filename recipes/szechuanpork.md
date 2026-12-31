@@ -3,8 +3,10 @@ title: Szechuan Pork Stir-Fry
 order: 21
 category: "Curries, Stir-Fry & Bowls"
 time: 30
+serves: 2
 tags: [Asian, Pork, Quick]
 key_ingredients: [ground pork, string beans, Szechuan paste, sweet soy glaze, candied peanuts, ginger rice]
+equipment: Small pot w/ lid, large skillet, microwave-safe bowl
 wine: "Kabinett Riesling or Chilled Beaujolais (Gamay)"
 wine_note: "Low-tannin fruit and brisk acidity calm the Szechuan heat and match the sweet soy glaze and ginger."
 image: images/szechuanpork.jpg

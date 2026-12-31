@@ -3,8 +3,10 @@ title: Spiced Roasted Cauliflower Bowl
 order: 19
 category: "Curries, Stir-Fry & Bowls"
 time: 35
+serves: 2
 tags: [Vegetarian, Bowls, Dinner]
 key_ingredients: [cauliflower, roasted chickpeas, carrots, cinnamon paprika, basmati rice, apricots]
+equipment: Baking sheet, small pot w/ lid, small bowl
 wine: "Chenin Blanc or Dry Provence Rosé"
 wine_note: "Vibrant orchard fruit and crisp acidity complement smoky cinnamon spices, apricots, and spicy crema."
 image: images/roastedcauliflower.jpg
@@ -18,7 +20,7 @@ source_label: HelloFresh
 - 2 scallions
 - 1 lemon
 - 1 cup basmati rice
-- 2 tbp smoky cinnamon paprika spice
+- 2 tbsp smoky cinnamon paprika spice
 - 8 tbsp sour cream
 - 2 tsp hot sauce
 - 2 oz dried apricots

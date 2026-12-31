@@ -21,7 +21,7 @@ source_url: https://www.bonappetit.com/recipe/shrimp-scampi-pasta
 - 7 garlic cloves (5 + 2)
 - 1 stick butter (8tbsp)
 - 1 cup parsley
-- 3/4 panko
+- 3/4 cup panko
 - 2 lemons
 - 3/4 cup dry white wine
 - red pepper flakes

@@ -64,12 +64,84 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "UserState": {
+      "title": "User Saved & Grocery State",
+      "description": "Per-user synced saved recipe favorites and grocery list state, keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID (immutable).",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "favorites": {
+          "type": "array",
+          "description": "Unique list of saved recipe slugs (max 200).",
+          "maxItems": 200,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[a-z0-9-]+$"
+          }
+        },
+        "grocerySlugs": {
+          "type": "array",
+          "description": "Ordered unique list of recipe slugs currently on the grocery list (max 100).",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[a-z0-9-]+$"
+          }
+        },
+        "groceryScales": {
+          "type": "object",
+          "description": "Map of recipe slug to serving scale multiplier (max 100 entries)."
+        },
+        "groceryChecked": {
+          "type": "array",
+          "description": "Unique list of checked grocery item keys in slug:index format (max 1000).",
+          "maxItems": 1000,
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 140
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore serverTimestamp when the userState document was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore serverTimestamp when the userState document was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "favorites",
+        "grocerySlugs",
+        "groceryScales",
+        "groceryChecked",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
     "/cookLogs/{logId}": {
       "schema": "CookLog",
       "description": "Per-user private cooking journal entries scoped by ownerId."
+    },
+    "/userState/{userId}": {
+      "schema": "UserState",
+      "description": "Per-user private synced Saved favorites and Grocery List state, keyed by userId."
     }
   }
 }

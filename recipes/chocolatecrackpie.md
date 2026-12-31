@@ -3,8 +3,10 @@ title: Chocolate Crack Pie
 order: 22
 category: "Baking & Sweets"
 time: 50
+serves: 8
 tags: [Baking, Dessert, Easy]
 key_ingredients: [semi-sweet chocolate, butter, sugar, eggs, pie crust]
+equipment: 8-inch pie plate, small saucepan, mixing bowl, whisk
 image: images/chocolatecrackpie.jpg
 source_label: The Kitchen Is My Playground
 source_url: https://www.thekitchenismyplayground.com/2015/07/chocolate-crack-pie.html

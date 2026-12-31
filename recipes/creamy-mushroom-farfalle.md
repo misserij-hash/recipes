@@ -23,7 +23,7 @@ source_url: https://vegetariangastronomy.com
 - 4 garlic cloves
 - 1 can peas
 - sage
-- grated parmegiano
+- grated Parmigiano
 
 ## Instructions
 

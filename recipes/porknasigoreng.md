@@ -6,7 +6,7 @@ time: 40
 serves: 2
 tags: [Asian, Pork, Dinner]
 key_ingredients: [ground pork, jasmine rice, sambal oelek, cucumber, corn, egg, lime]
-equipment: 1 smalish rice potw/ lid, 1 big pan, canola oil, salt and pepper
+equipment: 1 smallish rice pot w/ lid, 1 big pan, canola oil, salt and pepper
 wine: "Off-Dry German Riesling or Sparkling Rosé"
 wine_note: "Crisp bubbles or bright limey acidity cool the sambal heat and lift the sweet-salty pork fried rice."
 image: images/porknasigoreng.jpg
@@ -24,7 +24,7 @@ source_label: Plated
 - 2 cloves garlic
 - 2 oz soy sauce
 - 2 oz honey
-- 4 oz chili paste (aka[sambal oelek](https://www.amazon.com/Sambal-Oelek-Chilli-Paste-18oz/dp/B000JMDHCC?th=1))
+- 4 oz chili paste (aka [sambal oelek](https://www.amazon.com/Sambal-Oelek-Chilli-Paste-18oz/dp/B000JMDHCC?th=1))
 
 ## Instructions
 

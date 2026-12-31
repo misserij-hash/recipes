@@ -368,7 +368,7 @@
         "4 garlic cloves",
         "1 can peas",
         "sage",
-        "grated parmegiano"
+        "grated Parmigiano"
       ],
       "sections": [
         {
@@ -533,7 +533,7 @@
         "7 garlic cloves (5 + 2)",
         "1 stick butter (8tbsp)",
         "1 cup parsley",
-        "3/4 panko",
+        "3/4 cup panko",
         "2 lemons",
         "3/4 cup dry white wine",
         "red pepper flakes",
@@ -1360,7 +1360,7 @@
         "potato wedges",
         "brioche"
       ],
-      "equipment": "",
+      "equipment": "Baking sheet, foil, large skillet, medium bowl, small bowl",
       "wine": "Malbec or Cabernet Sauvignon",
       "wineNote": "Bold dark berry fruit and firm structure stand up to cheddar-stuffed beef and sweet-tangy tomato onion jam.",
       "image": "images/juicylucyburger.jpg",
@@ -2137,7 +2137,7 @@
         "egg",
         "lime"
       ],
-      "equipment": "1 smalish rice potw/ lid, 1 big pan, canola oil, salt and pepper",
+      "equipment": "1 smallish rice pot w/ lid, 1 big pan, canola oil, salt and pepper",
       "wine": "Off-Dry German Riesling or Sparkling Rosé",
       "wineNote": "Crisp bubbles or bright limey acidity cool the sambal heat and lift the sweet-salty pork fried rice.",
       "image": "images/porknasigoreng.jpg",
@@ -2155,7 +2155,7 @@
         "2 cloves garlic",
         "2 oz soy sauce",
         "2 oz honey",
-        "4 oz chili paste (aka[sambal oelek](https://www.amazon.com/Sambal-Oelek-Chilli-Paste-18oz/dp/B000JMDHCC?th=1))"
+        "4 oz chili paste (aka [sambal oelek](https://www.amazon.com/Sambal-Oelek-Chilli-Paste-18oz/dp/B000JMDHCC?th=1))"
       ],
       "sections": [
         {
@@ -2216,7 +2216,7 @@
       "category": "Curries, Stir-Fry & Bowls",
       "timeMinutes": 35,
       "timeLabel": "35m",
-      "serves": "",
+      "serves": "2",
       "tags": [
         "Vegetarian",
         "Bowls",
@@ -2230,7 +2230,7 @@
         "basmati rice",
         "apricots"
       ],
-      "equipment": "",
+      "equipment": "Baking sheet, small pot w/ lid, small bowl",
       "wine": "Chenin Blanc or Dry Provence Rosé",
       "wineNote": "Vibrant orchard fruit and crisp acidity complement smoky cinnamon spices, apricots, and spicy crema.",
       "image": "images/roastedcauliflower.jpg",
@@ -2244,7 +2244,7 @@
         "2 scallions",
         "1 lemon",
         "1 cup basmati rice",
-        "2 tbp smoky cinnamon paprika spice",
+        "2 tbsp smoky cinnamon paprika spice",
         "8 tbsp sour cream",
         "2 tsp hot sauce",
         "2 oz dried apricots"
@@ -2309,7 +2309,7 @@
       "category": "Curries, Stir-Fry & Bowls",
       "timeMinutes": 30,
       "timeLabel": "30m",
-      "serves": "",
+      "serves": "2",
       "tags": [
         "Asian",
         "Pork",
@@ -2323,7 +2323,7 @@
         "candied peanuts",
         "ginger rice"
       ],
-      "equipment": "",
+      "equipment": "Small pot w/ lid, large skillet, microwave-safe bowl",
       "wine": "Kabinett Riesling or Chilled Beaujolais (Gamay)",
       "wineNote": "Low-tannin fruit and brisk acidity calm the Szechuan heat and match the sweet soy glaze and ginger.",
       "image": "images/szechuanpork.jpg",
@@ -2806,7 +2806,7 @@
       "category": "Baking & Sweets",
       "timeMinutes": 50,
       "timeLabel": "50m",
-      "serves": "",
+      "serves": "8",
       "tags": [
         "Baking",
         "Dessert",
@@ -2819,7 +2819,7 @@
         "eggs",
         "pie crust"
       ],
-      "equipment": "",
+      "equipment": "8-inch pie plate, small saucepan, mixing bowl, whisk",
       "wine": "",
       "wineNote": "",
       "image": "images/chocolatecrackpie.jpg",
@@ -2855,7 +2855,7 @@
       "category": "Baking & Sweets",
       "timeMinutes": 75,
       "timeLabel": "1h 15m",
-      "serves": "",
+      "serves": "8-10",
       "tags": [
         "Baking",
         "Dessert",
@@ -2868,7 +2868,7 @@
         "flour",
         "eggs"
       ],
-      "equipment": "",
+      "equipment": "9×5-inch loaf pan, 2 mixing bowls, wire rack",
       "wine": "",
       "wineNote": "",
       "image": "images/bananabread.jpg",

@@ -1,5 +1,6 @@
 /**
- * Firebase Auth (Google Sign-In) + Firestore Enterprise sync module for Recipe Index Cook Logs.
+ * Firebase Auth (Google Sign-In) + Firestore Enterprise sync module for Recipe Index.
+ * Syncs private per-user Cook Logs (/cookLogs/{logId}) plus Saved Favorites & Grocery List (/userState/{userId}).
  * Loaded dynamically from app.js so the core PWA stays 100% functional offline even if CDN assets fail.
  */
 
@@ -17,6 +18,10 @@ export const OperationType = Object.freeze({
 
 const COOK_DATE_RE = /^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/;
 const SLUG_RE = /^[a-z0-9-]+$/;
+const GROCERY_CHECK_KEY_RE = /^[a-z0-9-]+:[0-9]{1,4}$/;
+const ALLOWED_GROCERY_SCALES = new Set([
+  0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5, 6, 7, 8, 9, 10
+]);
 const POPUP_FALLBACK_CODES = new Set([
   'auth/popup-blocked',
   'auth/popup-closed-by-user',
@@ -29,10 +34,13 @@ let appInstance = null;
 let authInstance = null;
 let dbInstance = null;
 let logsUnsubscribe = null;
+let userStateUnsubscribe = null;
 let authUnsubscribe = null;
+let userStateExists = false;
 let listeners = {
   onAuthChange: null,
   onLogsChange: null,
+  onUserStateChange: null,
   onSyncError: null
 };
 
@@ -111,6 +119,94 @@ function normalizeCookLogInput(input) {
   };
 }
 
+function normalizeUserStatePayload({ favorites, grocery }) {
+  const favSet = new Set();
+  const favList = [];
+  for (const raw of favorites || []) {
+    const slug = String(raw || '').trim();
+    if (!slug || slug.length > 120 || !SLUG_RE.test(slug) || favSet.has(slug)) continue;
+    favSet.add(slug);
+    favList.push(slug);
+    if (favList.length >= 200) break;
+  }
+
+  const grocerySlugSet = new Set();
+  const grocerySlugs = [];
+  const groceryScales = {};
+  const rawItems = grocery && Array.isArray(grocery.items) ? grocery.items : [];
+  for (const entry of rawItems) {
+    if (!entry || typeof entry.slug !== 'string') continue;
+    const slug = entry.slug.trim();
+    if (!slug || slug.length > 120 || !SLUG_RE.test(slug) || grocerySlugSet.has(slug)) continue;
+    const sc = Number(entry.scale);
+    const cleanScale = ALLOWED_GROCERY_SCALES.has(sc) ? sc : 1;
+    grocerySlugSet.add(slug);
+    grocerySlugs.push(slug);
+    groceryScales[slug] = cleanScale;
+    if (grocerySlugs.length >= 100) break;
+  }
+
+  const checkedSet = new Set();
+  const groceryChecked = [];
+  const rawChecked = grocery && grocery.checked && typeof grocery.checked === 'object' ? grocery.checked : {};
+  for (const [key, val] of Object.entries(rawChecked)) {
+    if (!val) continue;
+    const cleanKey = String(key || '').trim();
+    if (!cleanKey || cleanKey.length > 140 || !GROCERY_CHECK_KEY_RE.test(cleanKey) || checkedSet.has(cleanKey)) {
+      continue;
+    }
+    const slugPart = cleanKey.split(':')[0];
+    if (!grocerySlugSet.has(slugPart)) continue;
+    checkedSet.add(cleanKey);
+    groceryChecked.push(cleanKey);
+    if (groceryChecked.length >= 1000) break;
+  }
+
+  return {
+    favorites: favList,
+    grocerySlugs,
+    groceryScales,
+    groceryChecked
+  };
+}
+
+function deserializeUserState(docSnap) {
+  if (!docSnap || !docSnap.exists()) {
+    return null;
+  }
+  const d = docSnap.data() || {};
+  const favorites = Array.isArray(d.favorites)
+    ? d.favorites.filter((s) => typeof s === 'string' && SLUG_RE.test(s))
+    : [];
+  const scalesMap = d.groceryScales && typeof d.groceryScales === 'object' ? d.groceryScales : {};
+  const groceryItems = Array.isArray(d.grocerySlugs)
+    ? d.grocerySlugs
+        .filter((s) => typeof s === 'string' && SLUG_RE.test(s))
+        .map((slug) => {
+          const sc = Number(scalesMap[slug]);
+          return {
+            slug,
+            scale: ALLOWED_GROCERY_SCALES.has(sc) ? sc : 1
+          };
+        })
+    : [];
+  const groceryChecked = {};
+  if (Array.isArray(d.groceryChecked)) {
+    for (const key of d.groceryChecked) {
+      if (typeof key === 'string' && GROCERY_CHECK_KEY_RE.test(key)) {
+        groceryChecked[key] = true;
+      }
+    }
+  }
+  return {
+    favorites,
+    grocery: {
+      items: groceryItems,
+      checked: groceryChecked
+    }
+  };
+}
+
 function runFirestoreWrite(writePromise, operationType, path) {
   const guarded = writePromise.catch((err) => {
     try {
@@ -177,6 +273,18 @@ function serializeDoc(docSnap) {
   };
 }
 
+function detachUserListeners() {
+  if (logsUnsubscribe) {
+    logsUnsubscribe();
+    logsUnsubscribe = null;
+  }
+  if (userStateUnsubscribe) {
+    userStateUnsubscribe();
+    userStateUnsubscribe = null;
+  }
+  userStateExists = false;
+}
+
 function attachLogsListener(user) {
   if (logsUnsubscribe) {
     logsUnsubscribe();
@@ -215,10 +323,45 @@ function attachLogsListener(user) {
   );
 }
 
-export async function initCloudSync({ onAuthChange, onLogsChange, onSyncError } = {}) {
+function attachUserStateListener(user) {
+  if (userStateUnsubscribe) {
+    userStateUnsubscribe();
+    userStateUnsubscribe = null;
+  }
+  userStateExists = false;
+  if (!user || !dbInstance || !sdk) return;
+
+  const { doc, onSnapshot } = sdk.firestore;
+  const ref = doc(dbInstance, 'userState', user.uid);
+
+  userStateUnsubscribe = onSnapshot(
+    ref,
+    { includeMetadataChanges: true },
+    (docSnap) => {
+      userStateExists = docSnap.exists();
+      if (listeners.onUserStateChange) {
+        listeners.onUserStateChange(deserializeUserState(docSnap), {
+          exists: userStateExists,
+          fromCache: Boolean(docSnap.metadata && docSnap.metadata.fromCache),
+          hasPendingWrites: Boolean(docSnap.metadata && docSnap.metadata.hasPendingWrites)
+        });
+      }
+    },
+    (err) => {
+      try {
+        handleFirestoreError(err, OperationType.GET, `userState/${user.uid}`);
+      } catch (wrapped) {
+        if (listeners.onSyncError) listeners.onSyncError(wrapped, err);
+      }
+    }
+  );
+}
+
+export async function initCloudSync({ onAuthChange, onLogsChange, onUserStateChange, onSyncError } = {}) {
   listeners = {
     onAuthChange: onAuthChange || null,
     onLogsChange: onLogsChange || null,
+    onUserStateChange: onUserStateChange || null,
     onSyncError: onSyncError || null
   };
 
@@ -271,11 +414,9 @@ export async function initCloudSync({ onAuthChange, onLogsChange, onSyncError } 
     }
     if (user) {
       attachLogsListener(user);
+      attachUserStateListener(user);
     } else {
-      if (logsUnsubscribe) {
-        logsUnsubscribe();
-        logsUnsubscribe = null;
-      }
+      detachUserListeners();
       if (listeners.onLogsChange) {
         listeners.onLogsChange([], { fromCache: false, hasPendingWrites: false });
       }
@@ -308,11 +449,51 @@ export async function signInWithGoogle() {
 
 export async function signOutUser() {
   if (!authInstance || !sdk) return;
-  if (logsUnsubscribe) {
-    logsUnsubscribe();
-    logsUnsubscribe = null;
-  }
+  detachUserListeners();
   await sdk.auth.signOut(authInstance);
+}
+
+export async function saveUserState({ favorites, grocery }) {
+  if (!authInstance || !dbInstance || !sdk) return { skipped: true };
+  const user = authInstance.currentUser;
+  if (!user) return { skipped: true };
+
+  const clean = normalizeUserStatePayload({ favorites, grocery });
+  const { doc, setDoc, updateDoc, serverTimestamp } = sdk.firestore;
+  const ref = doc(dbInstance, 'userState', user.uid);
+  const path = `userState/${user.uid}`;
+
+  if (userStateExists) {
+    return runFirestoreWrite(
+      updateDoc(ref, {
+        favorites: clean.favorites,
+        grocerySlugs: clean.grocerySlugs,
+        groceryScales: clean.groceryScales,
+        groceryChecked: clean.groceryChecked,
+        updatedAt: serverTimestamp()
+      }),
+      OperationType.UPDATE,
+      path
+    );
+  }
+
+  userStateExists = true;
+  return runFirestoreWrite(
+    setDoc(ref, {
+      ownerId: user.uid,
+      favorites: clean.favorites,
+      grocerySlugs: clean.grocerySlugs,
+      groceryScales: clean.groceryScales,
+      groceryChecked: clean.groceryChecked,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    }),
+    OperationType.CREATE,
+    path
+  ).catch((err) => {
+    userStateExists = false;
+    throw err;
+  });
 }
 
 export async function createCookLog(entry) {
