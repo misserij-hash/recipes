@@ -1155,7 +1155,8 @@ a {
   gap: 8px;
 }
 
-.scaler-group {
+.scaler-group,
+.unit-toggle-group {
   display: inline-flex;
   padding: 2px;
   border-radius: var(--radius-sm);
@@ -1163,7 +1164,8 @@ a {
   background: var(--surface-subtle);
 }
 
-.scale-btn {
+.scale-btn,
+.unit-btn {
   padding: 3px 8px;
   border-radius: 6px;
   font-family: var(--font-mono);
@@ -1172,9 +1174,16 @@ a {
   transition: all 0.14s ease;
 }
 
-.scale-btn.is-active {
+.scale-btn.is-active,
+.unit-btn.is-active {
   background: var(--pill-active-bg);
   color: var(--pill-active-ink);
+}
+
+.unit-btn.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
 }
 
 .reset-link {
@@ -1703,6 +1712,10 @@ body.has-timers .toast {
 }
 
 .grocery-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 16px;
 }
 

@@ -8,6 +8,7 @@
     collapsed: 'recipe-index:collapsed:v1',
     grocery: 'recipe-index:grocery:v1',
     sort: 'recipe-index:sort:v1',
+    units: 'recipe-index:units:v1',
     cookLogsCache: 'recipe-index:cook-logs-cache:v1',
     theme: 'recipe-index-theme'
   };
@@ -33,6 +34,7 @@
     query: '',
     filter: 'All',
     sortMode: 'grouped', // 'grouped' | 'quickest' | 'most-made'
+    unitMode: 'us',      // 'us' | 'grams'
     view: 'index',       // 'index' | 'recipe' | 'grocery'
     activeSlug: null,
     mobileTab: 'ingredients',
@@ -108,6 +110,12 @@
       }
     } catch (_) {}
     try {
+      const units = localStorage.getItem(STORAGE_KEYS.units);
+      if (units === 'us' || units === 'grams') {
+        state.unitMode = units;
+      }
+    } catch (_) {}
+    try {
       const cached = JSON.parse(localStorage.getItem(STORAGE_KEYS.cookLogsCache) || 'null');
       if (cached && Array.isArray(cached.logs)) {
         state.cookLogs = cached.logs;
@@ -169,6 +177,12 @@
   function saveSort() {
     try {
       localStorage.setItem(STORAGE_KEYS.sort, state.sortMode);
+    } catch (_) {}
+  }
+
+  function saveUnitMode() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.units, state.unitMode);
     } catch (_) {}
   }
 
@@ -403,50 +417,301 @@
       .join('');
   }
 
-  function formatIngredientPlain(raw, scale) {
-    const str = String(raw || '').trim().replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
-    const leadingRange = str.match(/^(\d+(?:\.\d+)?)\s*(or|-|–)\s*(\d+(?:\.\d+)?)\b(.*)$/i);
-    if (leadingRange) {
-      const a = parseFloat(leadingRange[1]);
-      const b = parseFloat(leadingRange[3]);
-      const lead = scale === 1
-        ? `${leadingRange[1]} ${leadingRange[2]} ${leadingRange[3]}`
-        : `${formatNumber(a * scale)} ${leadingRange[2]} ${formatNumber(b * scale)}`;
-      return `${lead}${leadingRange[4]}`;
-    }
-    const m = str.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)(\s*(?:lb|lbs|oz\.?|cups?|tbsp\.?|tsp\.?|tablespoons?|teaspoons?|cloves?|cans?|ears?|jars?|sprigs?|slices?|packets?|fillets?|heads?|sticks?|thumb)\b\.?)?(.*)$/i);
-    if (!m) return str;
-    const baseVal = parseNumberToken(m[1]);
-    if (baseVal === null) return str;
-    const qtyDisplay = scale === 1 ? formatNumber(baseVal) : formatNumber(baseVal * scale);
-    const unitClean = (m[2] || '').trim();
-    const qtyUnit = unitClean ? `${qtyDisplay} ${unitClean}` : qtyDisplay;
-    return `${qtyUnit}${m[3] || ''}`;
+  /* ---------------- Culinary US → Grams Converter ---------------- */
+
+  const GRAMS_PER_CUP_RULES = [
+    // Sugars & syrups
+    [/\b(?:hot\s+)?honey\b|\bmaple\s+syrup\b|\bagave\b/i, 340],
+    [/\bbrown\s+sugar\b/i, 213],
+    [/\b(?:powdered|confectioners'?|icing)\s+sugar\b/i, 120],
+    [/\bsugar\b/i, 200],
+
+    // Fats & oils
+    [/\bbutter\b/i, 227],
+    [/\bchili\s+onion\b|\bchili\s+crisp\b|\bchili\s+oil\b/i, 240],
+    [/\boil\b/i, 216],
+
+    // Dairy, sauces & condiments
+    [/\b(?:heavy|whipping|coconut)\s+cream\b|\bheavy\s+whipping\s+cream\b/i, 238],
+    [/\bsour\s+cream\b|\byogurt\b|\btzatziki\b/i, 230],
+    [/\bmayonnaise\b|\bmayo\b/i, 225],
+    [/\bketchup\b/i, 270],
+    [/\bgochujang\b/i, 288],
+    [/\btomato\s+paste\b|\bcurry\s+paste\b|\bszechuan\s+paste\b|\bchili\s+paste\b|\bsambal\b|\bmiso\b/i, 260],
+    [/\bdijon\b|\bmustard\b/i, 240],
+    [/\bsoy\s+sauce\b|\bsweet\s+soy\b|\btamari\b/i, 255],
+    [/\bbalsamic\b/i, 255],
+    [/\bvinegar\b|\bhot\s+sauce\b|\bsriracha\b|\bworcestershire\b/i, 240],
+    [/\bvodka\b/i, 225],
+    [/\bwine\b/i, 235],
+    [/\bvanilla\b/i, 208],
+    [/\bcoconut\s+milk\b|\bstock\b|\bbroth\b|\bwater\b|\bmilk\b/i, 240],
+
+    // Flours, starches, breadcrumbs & grains
+    [/\bpanko\b|\bbreadcrumbs?\b/i, 60],
+    [/\bflour\b/i, 120],
+    [/\bcornstarch\b/i, 128],
+    [/\barborio\b/i, 200],
+    [/\brice\b/i, 185],
+    [/\boats\b/i, 90],
+
+    // Cheeses
+    [/\bparmesan\b|\bparmigiano\b|\bparmegiano\b|\bpecorino\b/i, 100],
+    [/\bcheddar\b|\bmozzarella\b|\bmozz\b|\bgruyere\b|\bswiss\b|\bcheese\b/i, 113],
+
+    // Nuts, seeds, capers & dried fruit
+    [/\bshredded\s+coconut\b|\bcoconut\s+flakes\b/i, 85],
+    [/\bpine\s+nuts?\b/i, 135],
+    [/\bpeanuts?\b|\bcashews?\b|\bhazelnuts?\b|\balmonds?\b|\bwalnuts?\b|\bpecans?\b/i, 140],
+    [/\braisins?\b|\bdried\s+apricots?\b|\bcranberries\b/i, 145],
+    [/\bcapers\b/i, 135],
+
+    // Salts, leaveners & spices (check garlic powder before garlic!)
+    [/\bbaking\s+soda\b/i, 221],
+    [/\bbaking\s+powder\b/i, 192],
+    [/\bkosher\s+salt\b/i, 144],
+    [/\bsalt\b/i, 288],
+    [/\bgarlic\s+powder\b|\bonion\s+powder\b/i, 144],
+    [/\bred\s+pepper\s+flakes?\b|\bcrushed\s+red\s+pepper\b/i, 86],
+    [/\bblack\s+pepper\b|\bground\s+pepper\b|\bpeppercorns?\b/i, 110],
+    [/\bdried\s+(?:oregano|rosemary|thyme|basil)\b|\bitalian\s+seasoning\b/i, 48],
+    [/\bcumin\b|\bpaprika\b|\bchili\s+powder\b|\bturmeric\b|\bcinnamon\b|\bginger\b|\bold\s+bay\b|\bseasoning\b|\bspice\b/i, 120],
+
+    // Produce (volume-measured)
+    [/\bbroccoli\b/i, 90],
+    [/\bspinach\b|\barugula\b|\blettuce\b|\bkale\b/i, 30],
+    [/\bparsley\b|\bcilantro\b|\bbasil\b|\btarragon\b|\bchives\b|\bdill\b|\bmint\b/i, 40],
+    [/\b(?:grape|cherry)\s+tomatoes?\b/i, 150],
+    [/\btomato(?:es)?\b/i, 180],
+    [/\bonion\b|\bshallot\b|\broasted\s+red\s+peppers?\b|\bbell\s+peppers?\b/i, 160],
+    [/\bcorn\b/i, 165],
+    [/\bgarlic\b/i, 136]
+  ];
+
+  function stripParentheticals(text) {
+    return String(text || '').replace(/\([^)]*\)|\{[^}]*\}/g, ' ');
   }
 
-  function formatIngredientHtml(raw, scale) {
+  function matchDensityRule(text) {
+    for (const [re, gPerCup] of GRAMS_PER_CUP_RULES) {
+      if (re.test(text)) return gPerCup;
+    }
+    return null;
+  }
+
+  function getGramsPerCup(context) {
+    const primary = stripParentheticals(context);
+    const primaryHit = matchDensityRule(primary);
+    if (primaryHit !== null) return primaryHit;
+    const fullHit = matchDensityRule(String(context || ''));
+    return fullHit !== null ? fullHit : 240;
+  }
+
+  function hasSpecificDensityMatch(context) {
+    return matchDensityRule(String(context || '')) !== null;
+  }
+
+  function formatGramsValue(grams) {
+    if (!Number.isFinite(grams) || grams <= 0) return '';
+    let rounded;
+    if (grams < 1) {
+      rounded = Math.max(0.1, Math.round(grams * 10) / 10);
+    } else if (grams < 10) {
+      rounded = Math.round(grams * 2) / 2;
+    } else {
+      rounded = Math.round(grams);
+    }
+    return String(rounded).replace(/\.0$/, '');
+  }
+
+  function formatGrams(grams) {
+    const v = formatGramsValue(grams);
+    return v ? `${v} g` : '';
+  }
+
+  function unitToGrams(value, unitRaw, context) {
+    if (!Number.isFinite(value) || value <= 0) return null;
+    const u = String(unitRaw || '').trim().toLowerCase().replace(/\.$/, '');
+    if (!u) return null;
+    if (u === 'lb' || u === 'lbs' || u === 'pound' || u === 'pounds') return value * 453.592;
+    if (u === 'oz') return value * 28.3495;
+    if ((u === 'stick' || u === 'sticks') && /\bbutter\b/i.test(String(context || ''))) return value * 113.4;
+    if (u === 'cup' || u === 'cups') return value * getGramsPerCup(context);
+    if (u === 'pint' || u === 'pints') return value * 2 * getGramsPerCup(context);
+    if (u === 'tbsp' || u === 'tbp' || u === 'tablespoon' || u === 'tablespoons') {
+      return value * (getGramsPerCup(context) / 16);
+    }
+    if (u === 'tsp' || u === 'teaspoon' || u === 'teaspoons') {
+      return value * (getGramsPerCup(context) / 48);
+    }
+    return null;
+  }
+
+  const INLINE_UNIT_PATTERN = '(?:lbs?|pounds?|oz\\.?|cups?|pints?|tbsp\\.?|tbp|tablespoons?|teaspoons?|tsp\\.?)';
+  const NUM_TOKEN_PATTERN = '(?:\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:\\.\\d+)?)';
+
+  function convertInlineUnitsInText(text, fallbackContext, { scale = 1, scaleInline = true } = {}) {
+    if (!text) return '';
+    // Protect markdown links so URLs are never altered
+    const links = [];
+    let safe = text.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, (m) => {
+      const idx = links.length;
+      links.push(m);
+      return `@@MDLINK_${idx}@@`;
+    });
+
+    const extractLocalAfter = (wholeStr, endPos) => {
+      const slice = wholeStr.slice(endPos, endPos + 50);
+      return slice.split(/\)|\bfor\b|\bto\s+serve\b/i)[0] || '';
+    };
+
+    // 1. Inline range with unit, e.g. "1 1/2 to 2 teaspoons per ramekin"
+    const rangeRe = new RegExp(
+      `(${NUM_TOKEN_PATTERN})\\s*(?:-|–|to)\\s*(${NUM_TOKEN_PATTERN})\\s*(${INLINE_UNIT_PATTERN})(?![a-zA-Z])`,
+      'gi'
+    );
+    safe = safe.replace(rangeRe, (full, aStr, bStr, unitStr, offset, wholeStr) => {
+      const a = parseNumberToken(aStr);
+      const b = parseNumberToken(bStr);
+      if (a === null || b === null) return full;
+      const after = extractLocalAfter(wholeStr, offset + full.length);
+      const isPerServing = /^\s*per\b/i.test(after);
+      const factor = scaleInline && !isPerServing ? scale : 1;
+      const ctx = hasSpecificDensityMatch(after) ? after : fallbackContext;
+      const ga = unitToGrams(a * factor, unitStr, ctx);
+      const gb = unitToGrams(b * factor, unitStr, ctx);
+      if (ga === null || gb === null) return full;
+      return `${formatGramsValue(ga)}–${formatGrams(gb)}`;
+    });
+
+    // 2. Single inline measurement with unit, e.g. "(4 oz.)", "(5.5oz)", "(4 tbsp + 2 tbsp)", "plus 1 tablespoon", "or 3 teaspoons baking powder"
+    const singleRe = new RegExp(
+      `(${NUM_TOKEN_PATTERN})\\s*(${INLINE_UNIT_PATTERN})(?![a-zA-Z])`,
+      'gi'
+    );
+    safe = safe.replace(singleRe, (full, numStr, unitStr, offset, wholeStr) => {
+      const val = parseNumberToken(numStr);
+      if (val === null) return full;
+      const before = wholeStr.slice(Math.max(0, offset - 25), offset);
+      const rawAfter = wholeStr.slice(offset + full.length, offset + full.length + 50);
+      const after = extractLocalAfter(wholeStr, offset + full.length);
+      const isEachWeight = /\beach\b/i.test(rawAfter);
+      const isPerServing = /^\s*per\b/i.test(after);
+      const isSubstituteOrEquiv = /\b(?:divided|plus|or|sub|about)\b|\+/i.test(before);
+      const factor = (scaleInline || isSubstituteOrEquiv) && !isEachWeight && !isPerServing ? scale : 1;
+      const ctx = hasSpecificDensityMatch(after) ? after : fallbackContext;
+      const grams = unitToGrams(val * factor, unitStr, ctx);
+      if (grams === null) return full;
+      return formatGrams(grams);
+    });
+
+    return safe.replace(/@@MDLINK_(\d+)@@/g, (_, idx) => links[Number(idx)] || '');
+  }
+
+  function cleanRedundantUsParens(rest) {
+    // Strip parentheticals that merely restate the leading weight/volume in another US unit, e.g. "(1/2 lb)", "(2 oz)", "(8tbsp)", "(whole stick)"
+    return rest.replace(
+      /\s*\(\s*(?:whole\s+stick|(?:\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)\s*(?:lbs?|oz\.?|tbsp\.?|tsp\.?|cups?|sticks?))\s*\)/gi,
+      ''
+    );
+  }
+
+  function formatIngredientParts(raw, scale, unitMode = state.unitMode) {
     const str = String(raw || '').trim();
-    const leadingRange = str.match(/^(\d+(?:\.\d+)?)\s*(or|-|–)\s*(\d+(?:\.\d+)?)\b(.*)$/i);
+    const useGrams = unitMode === 'grams';
+
+    // Leading range WITH optional unit: e.g. "1.5-2 tbsp Crunchy Chili Onion" or "3 or 4 overripe bananas"
+    const leadingRangeRe = new RegExp(
+      `^(${NUM_TOKEN_PATTERN})\\s*(or|-|–|to)\\s*(${NUM_TOKEN_PATTERN})(?:\\s*(${INLINE_UNIT_PATTERN})(?![a-zA-Z]))?(.*)$`,
+      'i'
+    );
+    const leadingRange = str.match(leadingRangeRe);
     if (leadingRange) {
-      const a = parseFloat(leadingRange[1]);
-      const b = parseFloat(leadingRange[3]);
-      const lead = scale === 1
-        ? `${leadingRange[1]} ${leadingRange[2]} ${leadingRange[3]}`
-        : `${formatNumber(a * scale)} ${leadingRange[2]} ${formatNumber(b * scale)}`;
-      return `<span class="qty-strong">${esc(lead)}</span>${formatInlineMarkup(leadingRange[4])}`;
+      const a = parseNumberToken(leadingRange[1]);
+      const sep = leadingRange[2];
+      const b = parseNumberToken(leadingRange[3]);
+      const unitRaw = (leadingRange[4] || '').trim();
+      const restRaw = leadingRange[5] || '';
+      if (a !== null && b !== null) {
+        if (useGrams && unitRaw) {
+          const ga = unitToGrams(a * scale, unitRaw, restRaw);
+          const gb = unitToGrams(b * scale, unitRaw, restRaw);
+          if (ga !== null && gb !== null) {
+            const origLead = scale === 1
+              ? `${leadingRange[1]}–${leadingRange[3]} ${unitRaw}`
+              : `${formatNumber(a * scale)}–${formatNumber(b * scale)} ${unitRaw}`;
+            const cleanRest = convertInlineUnitsInText(cleanRedundantUsParens(restRaw), restRaw, { scale, scaleInline: true });
+            return {
+              qty: `${formatGramsValue(ga)}–${formatGrams(gb)}`,
+              rest: cleanRest,
+              origTip: origLead
+            };
+          }
+        }
+        const leadNum = scale === 1
+          ? `${leadingRange[1]} ${sep} ${leadingRange[3]}`
+          : `${formatNumber(a * scale)} ${sep} ${formatNumber(b * scale)}`;
+        const qtyUnit = unitRaw ? `${leadNum} ${unitRaw}` : leadNum;
+        const restOut = useGrams
+          ? convertInlineUnitsInText(restRaw, restRaw, { scale, scaleInline: false })
+          : restRaw;
+        return { qty: qtyUnit, rest: restOut, origTip: '' };
+      }
     }
 
-    const m = str.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)(\s*(?:lb|lbs|oz\.?|cups?|tbsp\.?|tsp\.?|tablespoons?|teaspoons?|cloves?|cans?|ears?|jars?|sprigs?|slices?|packets?|fillets?|heads?|sticks?|thumb)\b\.?)?(.*)$/i);
-    if (!m) return formatInlineMarkup(str);
+    // Leading single quantity + optional unit (supports no-space units like "8oz", "1lb", "3/4cup", plus "pound", "tbp", "pint")
+    const leadingSingleRe = new RegExp(
+      `^(${NUM_TOKEN_PATTERN})(\\s*(?:lb|lbs|pounds?|oz\\.?|cups?|pints?|tbsp\\.?|tbp|tsp\\.?|tablespoons?|teaspoons?|cloves?|cans?|ears?|jars?|sprigs?|slices?|packets?|fillets?|heads?|sticks?|thumb|pinch(?:es)?|links?|pouches?|packages?|tubes?)\\b\\.?)?(.*)$`,
+      'i'
+    );
+    const m = str.match(leadingSingleRe);
+    if (!m) {
+      const restOut = useGrams ? convertInlineUnitsInText(str, str, { scale, scaleInline: true }) : str;
+      return { qty: '', rest: restOut, origTip: '' };
+    }
 
     const baseVal = parseNumberToken(m[1]);
-    if (baseVal === null) return formatInlineMarkup(str);
+    if (baseVal === null) {
+      return { qty: '', rest: str, origTip: '' };
+    }
 
-    const qtyDisplay = scale === 1 ? formatNumber(baseVal) : formatNumber(baseVal * scale);
     const unitClean = (m[2] || '').trim();
     const restPart = m[3] || '';
-    const qtyUnit = unitClean ? `${qtyDisplay} ${unitClean}` : qtyDisplay;
-    return `<span class="qty-strong">${esc(qtyUnit)}</span>${formatInlineMarkup(restPart)}`;
+    const scaledVal = baseVal * scale;
+    const usQtyDisplay = scale === 1 ? formatNumber(baseVal) : formatNumber(scaledVal);
+    const usQtyUnit = unitClean ? `${usQtyDisplay} ${unitClean}` : usQtyDisplay;
+
+    if (useGrams && unitClean) {
+      const grams = unitToGrams(scaledVal, unitClean, restPart);
+      if (grams !== null) {
+        const cleanedRest = cleanRedundantUsParens(restPart);
+        const convertedRest = convertInlineUnitsInText(cleanedRest, restPart, { scale, scaleInline: true });
+        return {
+          qty: formatGrams(grams),
+          rest: convertedRest,
+          origTip: usQtyUnit
+        };
+      }
+    }
+
+    // Count-based leading item (e.g. "1 (4 oz.) bar...", "1 can (5.5oz)...", "2 salmon fillets (about 6 oz each)", "12 cloves garlic (about 1/3 cup)")
+    const convertedRest = useGrams
+      ? convertInlineUnitsInText(restPart, restPart, { scale, scaleInline: false })
+      : restPart;
+    return { qty: usQtyUnit, rest: convertedRest, origTip: '' };
+  }
+
+  function formatIngredientPlain(raw, scale, unitMode = state.unitMode) {
+    const plainRaw = String(raw || '').trim().replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+    const { qty, rest } = formatIngredientParts(plainRaw, scale, unitMode);
+    return qty ? `${qty}${rest}` : rest;
+  }
+
+  function formatIngredientHtml(raw, scale, unitMode = state.unitMode) {
+    const { qty, rest, origTip } = formatIngredientParts(raw, scale, unitMode);
+    if (!qty) return formatInlineMarkup(rest);
+    const titleAttr = origTip ? ` title="Original: ${esc(origTip)}"` : '';
+    return `<span class="qty-strong"${titleAttr}>${esc(qty)}</span>${formatInlineMarkup(rest)}`;
   }
 
   function scaleServesLabel(serves, scale) {
@@ -1454,6 +1719,10 @@
               <h2 class="pane-heading">Ingredients</h2>
               <div class="pane-tools">
                 ${checkedCount > 0 ? '<button type="button" id="clear-checks-btn" class="reset-link">Clear</button>' : ''}
+                <div class="unit-toggle-group" role="group" aria-label="Ingredient units">
+                  <button type="button" class="unit-btn ${state.unitMode === 'us' ? 'is-active' : ''}" data-unit-mode="us" aria-pressed="${state.unitMode === 'us'}" title="Show original US measurements">US</button>
+                  <button type="button" class="unit-btn ${state.unitMode === 'grams' ? 'is-active' : ''}" data-unit-mode="grams" aria-pressed="${state.unitMode === 'grams'}" title="Show weights in grams">g</button>
+                </div>
                 <div class="scaler-group" role="group" aria-label="Scale recipe servings">
                   ${[0.5, 1, 2].map((s) => `
                     <button type="button" class="scale-btn ${state.scale === s ? 'is-active' : ''}" data-scale="${s}" aria-pressed="${state.scale === s}">${s}×</button>
@@ -1569,8 +1838,15 @@
 
       <main class="grocery-wrap">
         <div class="grocery-header">
-          <h1 class="brand-title">Grocery List</h1>
-          <p class="grocery-sub">${resolved.length ? `${resolved.length} ${resolved.length === 1 ? 'recipe' : 'recipes'} · ${checkedItems} of ${totalItems} checked` : 'Multi-recipe shopping checklist'}</p>
+          <div>
+            <h1 class="brand-title">Grocery List</h1>
+            <p class="grocery-sub">${resolved.length ? `${resolved.length} ${resolved.length === 1 ? 'recipe' : 'recipes'} · ${checkedItems} of ${totalItems} checked` : 'Multi-recipe shopping checklist'}</p>
+          </div>
+          ${resolved.length ? `
+            <div class="unit-toggle-group" role="group" aria-label="Ingredient units">
+              <button type="button" class="unit-btn ${state.unitMode === 'us' ? 'is-active' : ''}" data-unit-mode="us" aria-pressed="${state.unitMode === 'us'}" title="Show original US measurements">US</button>
+              <button type="button" class="unit-btn ${state.unitMode === 'grams' ? 'is-active' : ''}" data-unit-mode="grams" aria-pressed="${state.unitMode === 'grams'}" title="Show weights in grams">g</button>
+            </div>` : ''}
         </div>
         ${bodyHtml}
       </main>`;
@@ -1868,6 +2144,8 @@
       });
     });
 
+    bindUnitToggleButtons();
+
     const addBtn = document.getElementById('grocery-add-btn');
     if (addBtn) addBtn.addEventListener('click', () => addOrUpdateGrocery(recipe.slug, state.scale));
 
@@ -1974,6 +2252,18 @@
     bindAuthButtons();
   }
 
+  function bindUnitToggleButtons() {
+    document.querySelectorAll('[data-unit-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.unitMode;
+        if ((next !== 'us' && next !== 'grams') || next === state.unitMode) return;
+        state.unitMode = next;
+        saveUnitMode();
+        render();
+      });
+    });
+  }
+
   function bindGroceryEvents() {
     const backBtn = document.getElementById('back-to-index');
     if (backBtn) {
@@ -1994,6 +2284,8 @@
 
     const clearAllBtn = document.getElementById('grocery-clear-all-btn');
     if (clearAllBtn) clearAllBtn.addEventListener('click', clearAllGrocery);
+
+    bindUnitToggleButtons();
 
     document.querySelectorAll('[data-remove-grocery]').forEach((btn) => {
       btn.addEventListener('click', () => removeFromGrocery(btn.dataset.removeGrocery));
