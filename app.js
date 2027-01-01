@@ -659,9 +659,9 @@
   }
 
   function cleanRedundantUsParens(rest) {
-    // Strip parentheticals that merely restate the leading weight/volume in another US unit, e.g. "(1/2 lb)", "(2 oz)", "(8tbsp)", "(whole stick)"
+    // Strip parentheticals that merely restate the leading weight/volume in another US unit, e.g. "(1/2 lb)", "(2 oz)", "(8tbsp)", "(3-4 cups)", "(whole stick)"
     return rest.replace(
-      /\s*\(\s*(?:whole\s+stick|(?:\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)\s*(?:lbs?|oz\.?|tbsp\.?|tsp\.?|cups?|sticks?))\s*\)/gi,
+      /\s*\(\s*(?:whole\s+stick|(?:\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)(?:\s*(?:-|–|to)\s*(?:\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?))?\s*(?:lbs?|oz\.?|tbsp\.?|tsp\.?|cups?|sticks?))\s*\)/gi,
       ''
     );
   }
