@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/build_recipes.py",
-  "count": 41,
+  "count": 42,
   "categories": [
     "Pasta & Risotto",
     "Mains, Burgers & Seafood",
@@ -1928,6 +1928,83 @@
       ],
       "notes": [
         "Non-Air-Fryer Method: Lay the chicken shawarma thighs on a baking sheet and bake at 425F for 20 minutes, flipping over halfway."
+      ]
+    },
+    {
+      "slug": "mushroom-spinach-gruyere-frittata",
+      "order": 42,
+      "title": "Mushroom, Spinach & Gruyère Skillet Frittata",
+      "category": "Mains, Burgers & Seafood",
+      "timeMinutes": 30,
+      "timeLabel": "30m",
+      "serves": "4",
+      "tags": [
+        "Vegetarian",
+        "Quick",
+        "Easy",
+        "Brunch",
+        "Dinner"
+      ],
+      "keyIngredients": [
+        "eggs",
+        "cremini mushrooms",
+        "baby spinach",
+        "Gruyère",
+        "shallot",
+        "heavy cream",
+        "chives"
+      ],
+      "equipment": "10-inch oven-safe skillet, medium bowl, whisk",
+      "wine": "Dry Crémant or Sancerre",
+      "wineNote": "Bright bubbles or crisp acidity cut through the custardy eggs and nutty melted Gruyère.",
+      "image": "images/mushroom-spinach-gruyere-frittata.jpg",
+      "altImage": "",
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "ingredients": [
+        "8 large eggs",
+        "1/4 cup heavy cream (or whole milk)",
+        "1/2 tsp kosher salt, plus more for the vegetables",
+        "1/2 tsp freshly cracked black pepper",
+        "1 tbsp olive oil",
+        "1 tbsp unsalted butter",
+        "8 oz cremini or maitake mushrooms, sliced",
+        "1 medium shallot (or 1/2 small yellow onion), thinly sliced",
+        "2 cloves garlic, minced",
+        "3 oz baby spinach (3 cups)",
+        "1 cup shredded Gruyère (or sharp white cheddar), divided",
+        "2 tbsp grated Parmigiano",
+        "2 tbsp chopped chives or parsley, for serving"
+      ],
+      "sections": [
+        {
+          "heading": "Prep & Whisk Eggs",
+          "steps": [
+            "Preheat oven to 375°F.",
+            "In a medium bowl, whisk together the eggs, heavy cream, 1/2 tsp kosher salt, black pepper, Parmigiano, and half of the shredded Gruyère until smooth."
+          ]
+        },
+        {
+          "heading": "Sauté Mushrooms & Spinach",
+          "steps": [
+            "Heat olive oil and butter in a 10-inch oven-safe skillet (cast iron or stainless steel) over medium-high heat.",
+            "Add sliced mushrooms with a pinch of salt and cook undisturbed for 3 minutes, then stir and cook 3-4 minutes more until deeply browned and dry (driving off moisture keeps the frittata from turning watery).",
+            "Reduce heat to medium. Add sliced shallot and cook 2 minutes until softened, then stir in minced garlic for 30 seconds until fragrant.",
+            "Add baby spinach and stir 1-2 minutes until completely wilted and no liquid pools in the pan. Spread vegetables into an even layer."
+          ]
+        },
+        {
+          "heading": "Set & Bake",
+          "steps": [
+            "Reduce heat to medium-low and pour the egg mixture evenly over the vegetables. Give the skillet one gentle shake, scatter the remaining Gruyère on top, and cook undisturbed on the stovetop for 2 minutes until the outer edges just begin to set.",
+            "Transfer skillet to the oven and bake 12-15 minutes, until the edges are lightly golden and the center barely jiggles when nudged (carryover heat finishes setting the center cleanly).",
+            "Let rest 5 minutes in the skillet, top with chopped chives or parsley, and slice into wedges."
+          ]
+        }
+      ],
+      "notes": [
+        "Easy swaps: browned Italian sausage, roasted red peppers, caramelized onions, or dollops of goat cheese or ricotta all drop right into the skillet before pouring in the eggs.",
+        "Great for brunch, lunch, or breakfast-for-dinner, and slices reheat cleanly for 3 days."
       ]
     },
     {

@@ -507,7 +507,7 @@
 
     // Cheeses
     [/\bparmesan\b|\bparmigiano\b|\bparmegiano\b|\bpecorino\b/i, 100],
-    [/\bcheddar\b|\bmozzarella\b|\bmozz\b|\bgruyere\b|\bswiss\b|\bcheese\b/i, 113],
+    [/\bcheddar\b|\bmozzarella\b|\bmozz\b|\bgruy[eè]re\b|\bswiss\b|\bcheese\b/i, 113],
 
     // Nuts, seeds, capers & dried fruit
     [/\bshredded\s+coconut\b|\bcoconut\s+flakes\b/i, 85],
