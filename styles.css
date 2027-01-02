@@ -4,67 +4,75 @@
 
 :root {
   color-scheme: light;
-  /* Light: Bright Citrus & Fresh Market */
-  --bg: hsl(42, 68%, 98%);
-  --surface: #ffffff;
-  --surface-subtle: hsl(39, 58%, 94%);
-  --surface-hover: hsl(33, 72%, 91%);
+  /* Light: Bowl Cream & San Marzano Tomato (aligned to app logo) */
+  --bg: #FEFCF4;
+  --surface: #FFFFFF;
+  --surface-subtle: #F6EFE1;
+  --surface-hover: #EFE3CE;
 
-  --ink: hsl(222, 34%, 15%);
-  --ink-secondary: hsl(218, 20%, 34%);
-  --ink-muted: hsl(216, 15%, 48%);
-  --ink-faint: hsl(215, 14%, 58%);
+  --ink: #2B211B;
+  --ink-secondary: #5B4A40;
+  --ink-muted: #7E6B60;
+  --ink-faint: #9A877B;
 
-  --hairline: hsl(36, 36%, 87%);
-  --hairline-strong: hsl(34, 34%, 78%);
+  --hairline: #E8DDCC;
+  --hairline-strong: #D9C9B3;
 
-  /* Fresh Basil Emerald */
-  --sage-bg: hsl(150, 68%, 90%);
-  --sage-border: hsl(150, 56%, 68%);
-  --sage-ink: hsl(154, 72%, 25%);
-  --sage-solid: hsl(154, 68%, 37%);
+  /* Tomato Header Bar (Logo Gradient) */
+  --header-bg: linear-gradient(135deg, #E3502F 0%, #D13E28 100%);
+  --header-border: rgba(160, 42, 22, 0.28);
+  --header-ink: #FEFCF4;
+  --header-pill-bg: rgba(254, 252, 244, 0.16);
+  --header-pill-border: rgba(254, 252, 244, 0.34);
+  --header-pill-hover: rgba(254, 252, 244, 0.26);
 
-  /* Zesty Tomato Coral */
-  --terracotta-bg: hsl(14, 94%, 93%);
-  --terracotta-border: hsl(13, 86%, 76%);
-  --terracotta-ink: hsl(10, 84%, 40%);
-  --terracotta-solid: hsl(11, 88%, 54%);
+  /* Garden Basil (Logo Leaf #299A62) */
+  --sage-bg: #E6F5ED;
+  --sage-border: #A3DCBE;
+  --sage-ink: #1A6E44;
+  --sage-solid: #299A62;
 
-  /* Sunny Saffron Amber */
-  --amber-bg: hsl(43, 98%, 89%);
-  --amber-border: hsl(38, 92%, 64%);
-  --amber-ink: hsl(30, 88%, 33%);
-  --amber-solid: hsl(35, 95%, 47%);
+  /* San Marzano Tomato (Logo Background #E3502F / #D13E28) */
+  --terracotta-bg: #FDECE8;
+  --terracotta-border: #F2B2A4;
+  --terracotta-ink: #B8331B;
+  --terracotta-solid: #DC472B;
 
-  /* Mediterranean Cerulean Sky */
-  --equip-bg: hsl(204, 88%, 94%);
-  --equip-border: hsl(204, 76%, 78%);
-  --equip-ink: hsl(208, 82%, 34%);
+  /* Penne Gold & Toasted Amber (Logo Pasta #F8B025 / #DA8316) */
+  --amber-bg: #FEF4DC;
+  --amber-border: #F5C869;
+  --amber-ink: #9C590A;
+  --amber-solid: #DA8316;
 
-  /* Bright Raspberry Rosé */
-  --wine-bg: hsl(342, 84%, 94%);
-  --wine-border: hsl(342, 72%, 79%);
-  --wine-ink: hsl(340, 76%, 39%);
+  /* Warm Slate Cerulean (Equipment) */
+  --equip-bg: #EDF4F8;
+  --equip-border: #C0D8E8;
+  --equip-ink: #255B7A;
+
+  /* Dusty Rosé (Wine Pairings) */
+  --wine-bg: #FBF0F2;
+  --wine-border: #EBC2CA;
+  --wine-ink: #943248;
 
   /* Trader Joe's Specialty Badge (Crimson) */
-  --tj-bg: #c81e1e;
-  --tj-border: #991b1b;
-  --tj-ink: #ffffff;
+  --tj-bg: #C81E1E;
+  --tj-border: #991B1B;
+  --tj-ink: #FFFFFF;
 
-  /* Category Accent Colors */
-  --cat-pasta: hsl(11, 86%, 50%);
-  --cat-mains: hsl(206, 86%, 42%);
-  --cat-curry: hsl(154, 72%, 33%);
-  --cat-sides: hsl(34, 92%, 43%);
-  --cat-sweets: hsl(340, 78%, 47%);
+  /* Category Accent Colors (harmonized with logo) */
+  --cat-pasta: #DC472B;
+  --cat-mains: #2B6E99;
+  --cat-curry: #299A62;
+  --cat-sides: #C97612;
+  --cat-sweets: #B83B5E;
 
-  --gold-star: hsl(39, 98%, 50%);
-  --pill-active-bg: hsl(11, 88%, 54%);
-  --pill-active-ink: #ffffff;
+  --gold-star: #F8B025;
+  --pill-active-bg: #DC472B;
+  --pill-active-ink: #FFFFFF;
 
-  --shadow-xs: 0 1px 2px hsla(220, 30%, 15%, 0.05);
-  --shadow-sm: 0 3px 10px hsla(220, 30%, 15%, 0.08);
-  --shadow-lg: 0 18px 40px hsla(220, 35%, 10%, 0.28);
+  --shadow-xs: 0 1px 2px rgba(43, 33, 27, 0.06);
+  --shadow-sm: 0 3px 10px rgba(43, 33, 27, 0.09);
+  --shadow-lg: 0 18px 40px rgba(28, 19, 14, 0.28);
 
   --font-serif: "Newsreader", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -81,66 +89,74 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  /* Dark: Luminous Midnight Bistro */
-  --bg: hsl(208, 34%, 11%);
-  --surface: hsl(208, 30%, 16%);
-  --surface-subtle: hsl(208, 28%, 21%);
-  --surface-hover: hsl(208, 28%, 25%);
+  /* Dark: Warm Espresso Skillet & Roasted Tomato */
+  --bg: #1A1513;
+  --surface: #241D1A;
+  --surface-subtle: #2F2622;
+  --surface-hover: #3B302B;
 
-  --ink: hsl(45, 55%, 97%);
-  --ink-secondary: hsl(204, 24%, 84%);
-  --ink-muted: hsl(204, 18%, 70%);
-  --ink-faint: hsl(205, 16%, 56%);
+  --ink: #FCF7EC;
+  --ink-secondary: #D9CCC0;
+  --ink-muted: #A8988C;
+  --ink-faint: #87776C;
 
-  --hairline: hsl(208, 24%, 25%);
-  --hairline-strong: hsl(207, 24%, 34%);
+  --hairline: #382E29;
+  --hairline-strong: #4C3F38;
 
-  /* Electric Fresh Basil Mint */
-  --sage-bg: hsl(156, 48%, 18%);
-  --sage-border: hsl(156, 66%, 40%);
-  --sage-ink: hsl(154, 92%, 70%);
-  --sage-solid: hsl(154, 78%, 45%);
+  /* Roasted Tomato Header Bar (Dark) */
+  --header-bg: linear-gradient(135deg, #C73F24 0%, #9E2C1B 100%);
+  --header-border: rgba(254, 252, 244, 0.14);
+  --header-ink: #FCF7EC;
+  --header-pill-bg: rgba(252, 247, 236, 0.14);
+  --header-pill-border: rgba(252, 247, 236, 0.3);
+  --header-pill-hover: rgba(252, 247, 236, 0.24);
 
-  /* Bright Coral Tangerine */
-  --terracotta-bg: hsl(14, 52%, 21%);
-  --terracotta-border: hsl(13, 76%, 46%);
-  --terracotta-ink: hsl(16, 100%, 75%);
-  --terracotta-solid: hsl(12, 92%, 57%);
+  /* Luminous Basil */
+  --sage-bg: #193326;
+  --sage-border: #2C7A54;
+  --sage-ink: #7AE3AE;
+  --sage-solid: #36B375;
 
-  /* Sunny Citrus Gold */
-  --amber-bg: hsl(38, 52%, 20%);
-  --amber-border: hsl(40, 80%, 44%);
-  --amber-ink: hsl(44, 100%, 74%);
-  --amber-solid: hsl(38, 96%, 52%);
+  /* Luminous Tomato */
+  --terracotta-bg: #3A201A;
+  --terracotta-border: #8C3523;
+  --terracotta-ink: #FF9E87;
+  --terracotta-solid: #E85A3C;
 
-  /* Bright Cerulean Sky */
-  --equip-bg: hsl(204, 50%, 19%);
-  --equip-border: hsl(202, 72%, 44%);
-  --equip-ink: hsl(198, 98%, 74%);
+  /* Penne Gold */
+  --amber-bg: #362914;
+  --amber-border: #87601B;
+  --amber-ink: #FFD475;
+  --amber-solid: #F8B025;
+
+  /* Warm Cerulean Sky */
+  --equip-bg: #1C2C36;
+  --equip-border: #35607A;
+  --equip-ink: #8FD0F5;
 
   /* Luminous Ruby Rosé */
-  --wine-bg: hsl(344, 46%, 20%);
-  --wine-border: hsl(344, 68%, 46%);
-  --wine-ink: hsl(344, 96%, 77%);
+  --wine-bg: #361D24;
+  --wine-border: #7D3549;
+  --wine-ink: #F79BB4;
 
   /* Trader Joe's Specialty Badge (Crimson) */
-  --tj-bg: #d92626;
-  --tj-border: #f87171;
-  --tj-ink: #ffffff;
+  --tj-bg: #D92626;
+  --tj-border: #F87171;
+  --tj-ink: #FFFFFF;
 
   /* Vibrant Dark Category Accents */
-  --cat-pasta: hsl(14, 98%, 68%);
-  --cat-mains: hsl(198, 98%, 68%);
-  --cat-curry: hsl(154, 88%, 64%);
-  --cat-sides: hsl(43, 100%, 66%);
-  --cat-sweets: hsl(344, 94%, 72%);
+  --cat-pasta: #F06A4D;
+  --cat-mains: #6CBCE8;
+  --cat-curry: #5CE09B;
+  --cat-sides: #FFCB57;
+  --cat-sweets: #F57FA2;
 
-  --gold-star: hsl(43, 100%, 58%);
-  --pill-active-bg: hsl(12, 92%, 57%);
-  --pill-active-ink: #ffffff;
+  --gold-star: #F8B025;
+  --pill-active-bg: #E85A3C;
+  --pill-active-ink: #FFFFFF;
 
-  --shadow-xs: 0 1px 3px hsla(210, 50%, 4%, 0.35);
-  --shadow-sm: 0 4px 14px hsla(210, 50%, 4%, 0.42);
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.42);
 }
 
 /* Reset & Base */
@@ -207,32 +223,97 @@ a {
   color: var(--ink-muted);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ==========================================================================
    Index View (Home Screen)
    ========================================================================== */
 
-.index-wrap {
-  max-width: var(--max-index);
-  margin: 0 auto;
-  padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 56px;
+.top-header-band {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+  color: var(--header-ink);
+  padding-top: env(safe-area-inset-top, 0px);
+  box-shadow: 0 2px 10px rgba(160, 42, 22, 0.16);
 }
 
-@media (min-width: 640px) {
-  .index-wrap {
-    padding: 32px 28px 72px;
-  }
+.top-header-band button:focus-visible,
+.top-header-band a:focus-visible {
+  outline: 2px solid var(--header-ink);
+  outline-offset: 2px;
 }
 
 .top-header {
+  max-width: var(--max-index);
+  margin: 0 auto;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+}
+
+@media (min-width: 640px) {
+  .top-header {
+    padding: 12px 28px;
+  }
+}
+
+.index-wrap {
+  max-width: var(--max-index);
+  margin: 0 auto;
+  padding: 12px 16px 56px;
+}
+
+@media (min-width: 640px) {
+  .index-wrap {
+    padding: 18px 28px 72px;
+  }
 }
 
 .brand-group {
+  display: flex;
+  align-items: center;
   min-width: 0;
+}
+
+.brand-logo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(254, 252, 244, 0.13);
+  border: 1px solid rgba(254, 252, 244, 0.28);
+  padding: 2px;
+  transition: transform 0.15s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.brand-logo-btn:hover {
+  background: rgba(254, 252, 244, 0.22);
+  border-color: rgba(254, 252, 244, 0.44);
+  transform: translateY(-1px);
+}
+
+.brand-logo-btn:active {
+  transform: scale(0.95);
+}
+
+.brand-logo-svg {
+  width: 36px;
+  height: 36px;
+  display: block;
 }
 
 .brand-title {
@@ -277,6 +358,26 @@ a {
   transform: scale(0.97);
 }
 
+.top-header-band .surprise-btn {
+  background: #FEFCF4;
+  border-color: #FEFCF4;
+  color: #B8331B;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(120, 26, 12, 0.18);
+}
+
+.top-header-band .surprise-btn:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(120, 26, 12, 0.24);
+}
+
+[data-theme="dark"] .top-header-band .surprise-btn {
+  background: #FCF7EC;
+  border-color: #FCF7EC;
+  color: #9E2C1B;
+}
+
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -293,6 +394,17 @@ a {
 .icon-btn:hover {
   background: var(--surface-subtle);
   color: var(--ink);
+}
+
+.top-header-band .icon-btn {
+  background: var(--header-pill-bg);
+  border-color: var(--header-pill-border);
+  color: var(--header-ink);
+}
+
+.top-header-band .icon-btn:hover {
+  background: var(--header-pill-hover);
+  color: #FFFFFF;
 }
 
 /* Sticky Search & Filter Bar */
@@ -748,9 +860,17 @@ a {
   position: sticky;
   top: 0;
   z-index: 25;
-  background: var(--bg);
-  border-bottom: 1px solid var(--hairline);
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+  color: var(--header-ink);
   padding-top: env(safe-area-inset-top, 0px);
+  box-shadow: 0 2px 10px rgba(160, 42, 22, 0.16);
+}
+
+.detail-topbar button:focus-visible,
+.detail-topbar a:focus-visible {
+  outline: 2px solid var(--header-ink);
+  outline-offset: 2px;
 }
 
 .detail-topbar-inner {
@@ -778,13 +898,13 @@ a {
   border-radius: var(--radius-pill);
   font-size: 14px;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--header-ink);
   text-decoration: none;
   transition: background-color 0.14s ease;
 }
 
 .back-btn:hover {
-  background: var(--surface-subtle);
+  background: var(--header-pill-bg);
 }
 
 .detail-actions {
@@ -800,23 +920,41 @@ a {
   padding: 6px 12px;
   min-height: 36px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--hairline-strong);
-  background: var(--surface);
-  color: var(--ink-secondary);
+  border: 1px solid var(--header-pill-border);
+  background: var(--header-pill-bg);
+  color: var(--header-ink);
   font-size: 12.5px;
   font-weight: 500;
   transition: all 0.15s ease;
 }
 
 .awake-btn:hover {
-  background: var(--surface-subtle);
-  color: var(--ink);
+  background: var(--header-pill-hover);
+  color: #FFFFFF;
 }
 
 .awake-btn.is-on {
-  background: var(--sage-bg);
-  border-color: var(--sage-border);
-  color: var(--sage-ink);
+  background: #FEFCF4;
+  border-color: #FEFCF4;
+  color: #1A6E44;
+  font-weight: 600;
+}
+
+.detail-topbar .icon-btn {
+  background: var(--header-pill-bg);
+  border-color: var(--header-pill-border);
+  color: var(--header-ink);
+}
+
+.detail-topbar .icon-btn:hover {
+  background: var(--header-pill-hover);
+  color: #FFFFFF;
+}
+
+.detail-topbar .star-btn.is-saved {
+  background: rgba(254, 252, 244, 0.24);
+  border-color: rgba(248, 176, 37, 0.65);
+  color: #FFD15C;
 }
 
 .surprise-ribbon {
@@ -1511,9 +1649,9 @@ body.has-timers .toast {
   padding: 6px 11px;
   min-height: 34px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--hairline-strong);
-  background: var(--surface);
-  color: var(--ink-secondary);
+  border: 1px solid var(--header-pill-border);
+  background: var(--header-pill-bg);
+  color: var(--header-ink);
   font-size: 12.5px;
   font-weight: 500;
   text-decoration: none;
@@ -1521,14 +1659,14 @@ body.has-timers .toast {
 }
 
 .grocery-header-btn:hover {
-  background: var(--surface-subtle);
-  color: var(--ink);
+  background: var(--header-pill-hover);
+  color: #FFFFFF;
 }
 
 .grocery-header-btn.has-items {
-  background: var(--equip-bg);
-  border-color: var(--equip-border);
-  color: var(--equip-ink);
+  background: rgba(254, 252, 244, 0.24);
+  border-color: rgba(254, 252, 244, 0.48);
+  color: #FFFFFF;
 }
 
 .grocery-count-dot {
@@ -1539,15 +1677,11 @@ body.has-timers .toast {
   height: 18px;
   padding: 0 5px;
   border-radius: var(--radius-pill);
-  background: var(--equip-ink);
-  color: #fff;
+  background: #F8B025;
+  color: #2B211B;
   font-family: var(--font-mono);
   font-size: 10.5px;
-  font-weight: 600;
-}
-
-[data-theme="dark"] .grocery-count-dot {
-  color: hsl(208, 34%, 11%);
+  font-weight: 700;
 }
 
 @media (max-width: 430px) {
@@ -1555,21 +1689,18 @@ body.has-timers .toast {
     gap: 8px;
   }
 
-  .brand-title {
-    font-size: 1.25rem;
-    white-space: nowrap;
-  }
-
   .header-actions {
-    gap: 5px;
+    gap: 6px;
   }
 
   .surprise-btn,
   .grocery-header-btn {
-    padding: 5px 9px;
+    padding: 5px 10px;
     font-size: 12px;
   }
+}
 
+@media (max-width: 345px) {
   .surprise-label-extra {
     display: none;
   }

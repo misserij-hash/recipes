@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Recipe Index — Kitchen Reference</title>
   <meta name="description" content="Personal text-forward recipe index and mobile kitchen reference. Search by ingredient, save favorites, scale servings, and cook offline." />
-  <meta name="theme-color" content="#FFFCF5" id="meta-theme-color" />
+  <meta name="theme-color" content="#E3502F" id="meta-theme-color" />
 
   <!-- PWA & iOS Home Screen Shortcut -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icons/favicon-64.png?v=2" type="image/png" sizes="64x64" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/app-icon-180.png?v=2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Recipes" />
 
   <!-- Refined Editorial Typography (gracefully falls back offline) -->
@@ -27,6 +27,8 @@
         var saved = localStorage.getItem('recipe-index-theme');
         if (saved === 'dark') {
           document.documentElement.dataset.theme = 'dark';
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', '#C73F24');
         }
       } catch (e) {}
     })();

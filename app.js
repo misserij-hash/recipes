@@ -1217,7 +1217,7 @@
     if (next === 'dark') document.documentElement.dataset.theme = 'dark';
     else delete document.documentElement.dataset.theme;
     const meta = document.getElementById('meta-theme-color');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#121D26' : '#FFFCF5');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#C73F24' : '#E3502F');
     try {
       localStorage.setItem(STORAGE_KEYS.theme, next);
     } catch (_) {}
@@ -1245,6 +1245,7 @@
   /* ---------------- Icons (Inline SVG) ---------------- */
 
   const ICONS = {
+    logoMark: '<svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M25 22c-2-3 2-5 0-8M32 20c-2-3.5 2-6 0-9.5M39 22c-2-3 2-5 0-8" stroke="#FEFCF4" stroke-width="2.6" stroke-linecap="round"/><g stroke="#D13E28" stroke-width="1.4" stroke-linejoin="round"><path d="M12 36l9-5.5 11 5.5-9 3.2z" fill="#F8B025"/><ellipse cx="16.8" cy="34.5" rx="3.4" ry="1.5" transform="rotate(-24 16.8 34.5)" fill="#DA8316"/><path d="M22 28l11 6.5-5 4.8-9-5.5z" fill="#F8B025"/><ellipse cx="23.5" cy="31.3" rx="1.6" ry="3.5" transform="rotate(-14 23.5 31.3)" fill="#DA8316"/><path d="M28 26.5l13 5.8-4.5 5.2-11-6z" fill="#F8B025"/><ellipse cx="30.5" cy="28.3" rx="3.5" ry="1.5" transform="rotate(14 30.5 28.3)" fill="#DA8316"/><path d="M36 37.5l11-6.2 5 3.6-10 4.6z" fill="#F8B025"/><ellipse cx="47.4" cy="34.5" rx="3.2" ry="1.4" transform="rotate(-12 47.4 34.5)" fill="#DA8316"/><path d="M25 38l11-6 7 3.8-8 3.7z" fill="#F8B025"/><ellipse cx="36.2" cy="34.7" rx="3.3" ry="1.4" transform="rotate(-8 36.2 34.7)" fill="#DA8316"/></g><path d="M39 32c-.8-5.5 3.8-10.2 9.5-10.5.4 5.7-3.4 10.6-9.5 10.5z" fill="#299A62"/><rect x="10" y="38.5" width="44" height="3.2" rx="1.6" fill="#FEFCF4"/><path d="M11 43.8h42c-1.5 10-10.2 16.2-21 16.2S12.5 53.8 11 43.8z" fill="#FEFCF4"/></svg>',
     search: '<svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>',
     sparkle: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></svg>',
     bag: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
@@ -1519,10 +1520,13 @@
     }).join('');
 
     return `
-      <main class="index-wrap">
-        <header class="top-header">
+      <header class="top-header-band">
+        <div class="top-header">
           <div class="brand-group">
-            <h1 class="brand-title">Recipe Index</h1>
+            <h1 class="sr-only">Recipe Index</h1>
+            <button type="button" id="brand-home-btn" class="brand-logo-btn" aria-label="Recipe Index — Show all recipes" title="Recipe Index">
+              ${ICONS.logoMark}
+            </button>
           </div>
           <div class="header-actions">
             <a href="#/grocery" id="grocery-btn" class="grocery-header-btn ${groceryCount ? 'has-items' : ''}" aria-label="Grocery List (${groceryCount} recipes)">
@@ -1538,7 +1542,10 @@
               ${isDark ? ICONS.sun : ICONS.moon}
             </button>
           </div>
-        </header>
+        </div>
+      </header>
+
+      <main class="index-wrap">
 
         <div class="controls-sticky">
           <div class="search-box">
@@ -2241,6 +2248,17 @@
         render();
       });
     });
+
+    const brandHomeBtn = document.getElementById('brand-home-btn');
+    if (brandHomeBtn) {
+      brandHomeBtn.addEventListener('click', () => {
+        const hadFilters = Boolean(state.query || state.filter !== 'All');
+        state.query = '';
+        state.filter = 'All';
+        if (hadFilters) render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     const surpriseBtn = document.getElementById('surprise-btn');
     if (surpriseBtn) surpriseBtn.addEventListener('click', pickSurpriseRecipe);
@@ -3092,7 +3110,7 @@
     initCookDialogs();
     if (document.documentElement.dataset.theme === 'dark') {
       const meta = document.getElementById('meta-theme-color');
-      if (meta) meta.setAttribute('content', '#121D26');
+      if (meta) meta.setAttribute('content', '#C73F24');
     }
 
     try {
